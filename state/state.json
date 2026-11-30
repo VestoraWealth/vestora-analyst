@@ -1,7 +1,20 @@
 {
- "asof": "2026-11-27",
+ "asof": "2026-11-30",
  "regime": "OVERHEATED",
  "watchlist": [
+  "DRREDDY",
+  "KOTAKBANK",
+  "BHARTIARTL",
+  "TECHM",
+  "ICICIBANK",
+  "ETERNAL",
+  "BSE",
+  "ADANIPORTS",
+  "INDIGO",
+  "HCLTECH",
+  "APOLLOHOSP"
+ ],
+ "prev_watchlist": [
   "DRREDDY",
   "KOTAKBANK",
   "TECHM",
@@ -13,19 +26,6 @@
   "INDIGO",
   "APOLLOHOSP",
   "HCLTECH"
- ],
- "prev_watchlist": [
-  "DRREDDY",
-  "TECHM",
-  "KOTAKBANK",
-  "ADANIPORTS",
-  "ETERNAL",
-  "ICICIBANK",
-  "BHARTIARTL",
-  "BSE",
-  "INDIGO",
-  "HCLTECH",
-  "APOLLOHOSP"
  ],
  "constituents": [
   "ADANIENT",
@@ -1163,6 +1163,13 @@
    "type": "summary",
    "title": "Close: OVERHEATED — DON'T CHASE · 86% above 50 DMA",
    "text": "*VESTORA ANALYST — 27 Nov 2026 close*\n🟠 Mode: *OVERHEATED — DON'T CHASE* (score 59)\nNifty 50 above 50 DMA: *43/50 (86%)* ▼6 pts in 5 days\nAbove 200 DMA: 38/50 (76%)\nStrong sectors: FMCG 4/4, Services 2/2, Financials 11/12\nWatchlist (11): DRREDDY, KOTAKBANK, TECHM, ICICIBANK, ETERNAL, ADANIPORTS, BHARTIARTL, BSE, INDIGO, APOLLOHOSP, HCLTECH\nDashboard: https://vestorawealth.github.io/vestora-analyst/",
+   "sent": false
+  },
+  {
+   "date": "2026-11-30",
+   "type": "summary",
+   "title": "Close: OVERHEATED — DON'T CHASE · 88% above 50 DMA",
+   "text": "*VESTORA ANALYST — 30 Nov 2026 close*\n🟠 Mode: *OVERHEATED — DON'T CHASE* (score 64)\nNifty 50 above 50 DMA: *44/50 (88%)* ▲0 pts in 5 days\nAbove 200 DMA: 39/50 (78%)\nStrong sectors: FMCG 4/4, Financials 11/12, Consumer Services 2/2\nWatchlist (11): DRREDDY, KOTAKBANK, BHARTIARTL, TECHM, ICICIBANK, ETERNAL, BSE, ADANIPORTS, INDIGO, HCLTECH, APOLLOHOSP\nDashboard: https://vestorawealth.github.io/vestora-analyst/",
    "sent": false
   }
  ],

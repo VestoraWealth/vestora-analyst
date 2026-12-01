@@ -1,7 +1,21 @@
 {
- "asof": "2026-11-30",
+ "asof": "2026-12-01",
  "regime": "OVERHEATED",
  "watchlist": [
+  "DRREDDY",
+  "KOTAKBANK",
+  "TECHM",
+  "ETERNAL",
+  "BHARTIARTL",
+  "ICICIBANK",
+  "BSE",
+  "ULTRACEMCO",
+  "ADANIPORTS",
+  "INDIGO",
+  "HCLTECH",
+  "APOLLOHOSP"
+ ],
+ "prev_watchlist": [
   "DRREDDY",
   "KOTAKBANK",
   "BHARTIARTL",
@@ -13,19 +27,6 @@
   "INDIGO",
   "HCLTECH",
   "APOLLOHOSP"
- ],
- "prev_watchlist": [
-  "DRREDDY",
-  "KOTAKBANK",
-  "TECHM",
-  "ICICIBANK",
-  "ETERNAL",
-  "ADANIPORTS",
-  "BHARTIARTL",
-  "BSE",
-  "INDIGO",
-  "APOLLOHOSP",
-  "HCLTECH"
  ],
  "constituents": [
   "ADANIENT",
@@ -1015,6 +1016,84 @@
    },
    "pledge_source": "NSE pledge disclosures",
    "checked": "2026-11-25"
+  },
+  "ULTRACEMCO": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.31,
+     "display": "0.31",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 11.9,
+     "display": "11.9%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": 0.52,
+     "display": "0.52%",
+     "status": "fail",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 8166.0,
+     "display": "₹8,166 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 17.3,
+     "display": "17.3%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 7,
+     "display": "7/9",
+     "status": "pass",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 370698.0,
+     "display": "₹3.71 L Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 5,
+   "failed": 2,
+   "to_check": 0,
+   "applicable": 7,
+   "verdict": "PARTIAL",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": true,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": true,
+    "Current ratio improving": true,
+    "No new shares issued": true,
+    "Gross margin improving": false,
+    "Asset turnover improving": false
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-01"
   }
  },
  "alerts_log": [
@@ -1171,6 +1250,20 @@
    "title": "Close: OVERHEATED — DON'T CHASE · 88% above 50 DMA",
    "text": "*VESTORA ANALYST — 30 Nov 2026 close*\n🟠 Mode: *OVERHEATED — DON'T CHASE* (score 64)\nNifty 50 above 50 DMA: *44/50 (88%)* ▲0 pts in 5 days\nAbove 200 DMA: 39/50 (78%)\nStrong sectors: FMCG 4/4, Financials 11/12, Consumer Services 2/2\nWatchlist (11): DRREDDY, KOTAKBANK, BHARTIARTL, TECHM, ICICIBANK, ETERNAL, BSE, ADANIPORTS, INDIGO, HCLTECH, APOLLOHOSP\nDashboard: https://vestorawealth.github.io/vestora-analyst/",
    "sent": false
+  },
+  {
+   "date": "2026-12-01",
+   "type": "new_stock",
+   "title": "New in watchlist: ULTRACEMCO",
+   "text": "*VESTORA ANALYST* · 01 Dec 2026\n⭐ *New stock in watchlist: ULTRACEMCO*\nUltraTech Cement Ltd. · Cement & Materials\n₹12,606 | +9.7% vs 50 DMA | RS +0.1% vs Nifty (3M) | 2.6% off 52W high\n\nFundamentals: *5/7 passed* — PARTIAL\n✅ Debt / Equity: 0.31\n❌ Sales growth (3Y CAGR): 11.9%\n❌ Promoter pledge: 0.52%\n✅ Profitable: ₹8,166 Cr profit\n✅ Profit growth (3Y CAGR): 17.3%\n✅ Piotroski score: 7/9\n✅ Market cap: ₹3.71 L Cr\n\nMarket mode: OVERHEATED — DON'T CHASE",
+   "sent": false
+  },
+  {
+   "date": "2026-12-01",
+   "type": "summary",
+   "title": "Close: OVERHEATED — DON'T CHASE · 86% above 50 DMA",
+   "text": "*VESTORA ANALYST — 01 Dec 2026 close*\n🟠 Mode: *OVERHEATED — DON'T CHASE* (score 64)\nNifty 50 above 50 DMA: *43/50 (86%)* ▲2 pts in 5 days\nAbove 200 DMA: 37/50 (74%)\nStrong sectors: FMCG 4/4, Financials 11/12, Consumer Services 2/2\nWatchlist (12): DRREDDY, KOTAKBANK, TECHM, ETERNAL, BHARTIARTL, ICICIBANK, BSE, ULTRACEMCO, ADANIPORTS, INDIGO, HCLTECH, APOLLOHOSP\nDashboard: https://vestorawealth.github.io/vestora-analyst/",
+   "sent": false
   }
  ],
  "first_seen": {
@@ -1184,6 +1277,7 @@
   "INDIGO": "2026-11-12",
   "DRREDDY": "2026-11-18",
   "BSE": "2026-11-25",
-  "APOLLOHOSP": "2026-11-25"
+  "APOLLOHOSP": "2026-11-25",
+  "ULTRACEMCO": "2026-12-01"
  }
 }

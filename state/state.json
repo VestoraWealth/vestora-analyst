@@ -1,32 +1,33 @@
 {
- "asof": "2026-12-03",
+ "asof": "2026-12-04",
  "regime": "FADING",
  "watchlist": [
   "DRREDDY",
   "KOTAKBANK",
+  "AXISBANK",
   "ETERNAL",
-  "ADANIPORTS",
-  "BHARTIARTL",
   "TECHM",
+  "ADANIPORTS",
   "ICICIBANK",
   "BSE",
-  "ULTRACEMCO",
-  "APOLLOHOSP",
   "INDIGO",
+  "BHARTIARTL",
+  "APOLLOHOSP",
+  "ULTRACEMCO",
   "HCLTECH"
  ],
  "prev_watchlist": [
   "DRREDDY",
   "KOTAKBANK",
   "ETERNAL",
-  "ICICIBANK",
-  "TECHM",
   "ADANIPORTS",
   "BHARTIARTL",
-  "ULTRACEMCO",
+  "TECHM",
+  "ICICIBANK",
   "BSE",
-  "INDIGO",
+  "ULTRACEMCO",
   "APOLLOHOSP",
+  "INDIGO",
   "HCLTECH"
  ],
  "constituents": [
@@ -103,9 +104,9 @@
     {
      "key": "pledge",
      "label": "Promoter pledge",
-     "value": 0.68,
-     "display": "0.68%",
-     "status": "fail",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
      "rule": "0%"
     },
     {
@@ -135,17 +136,17 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 497445.0,
-     "display": "₹4.97 L Cr",
-     "status": "pass",
+     "value": null,
+     "display": "no data",
+     "status": "check",
      "rule": "above ₹10,000 Cr"
     }
    ],
-   "passed": 3,
-   "failed": 3,
-   "to_check": 0,
+   "passed": 2,
+   "failed": 2,
+   "to_check": 2,
    "applicable": 6,
-   "verdict": "WEAK",
+   "verdict": "PARTIAL",
    "piotroski_tests": {
     "Return on assets positive": true,
     "Operating cash flow positive": true,
@@ -157,8 +158,8 @@
     "Gross margin improving": null,
     "Asset turnover improving": false
    },
-   "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-11-27"
+   "pledge_source": "NSE returned 403",
+   "checked": "2026-12-04"
   },
   "ADANIPORTS": {
    "checks": [
@@ -181,9 +182,9 @@
     {
      "key": "pledge",
      "label": "Promoter pledge",
-     "value": 0.65,
-     "display": "0.65%",
-     "status": "fail",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
      "rule": "0%"
     },
     {
@@ -213,15 +214,15 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 433144.0,
-     "display": "₹4.33 L Cr",
-     "status": "pass",
+     "value": null,
+     "display": "no data",
+     "status": "check",
      "rule": "above ₹10,000 Cr"
     }
    ],
-   "passed": 5,
-   "failed": 2,
-   "to_check": 0,
+   "passed": 4,
+   "failed": 1,
+   "to_check": 2,
    "applicable": 7,
    "verdict": "PARTIAL",
    "piotroski_tests": {
@@ -235,8 +236,8 @@
     "Gross margin improving": true,
     "Asset turnover improving": true
    },
-   "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-11-27"
+   "pledge_source": "NSE returned 403",
+   "checked": "2026-12-04"
   },
   "ETERNAL": {
    "checks": [
@@ -259,9 +260,9 @@
     {
      "key": "pledge",
      "label": "Promoter pledge",
-     "value": 0.0,
-     "display": "0.00%",
-     "status": "pass",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
      "rule": "0%"
     },
     {
@@ -291,15 +292,15 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 334424.0,
-     "display": "₹3.34 L Cr",
-     "status": "pass",
+     "value": null,
+     "display": "no data",
+     "status": "check",
      "rule": "above ₹10,000 Cr"
     }
    ],
-   "passed": 5,
+   "passed": 3,
    "failed": 1,
-   "to_check": 1,
+   "to_check": 3,
    "applicable": 7,
    "verdict": "PARTIAL",
    "piotroski_tests": {
@@ -313,8 +314,8 @@
     "Gross margin improving": false,
     "Asset turnover improving": true
    },
-   "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-11-27"
+   "pledge_source": "NSE returned 403",
+   "checked": "2026-12-04"
   },
   "TECHM": {
    "checks": [
@@ -337,9 +338,9 @@
     {
      "key": "pledge",
      "label": "Promoter pledge",
-     "value": 0.58,
-     "display": "0.58%",
-     "status": "fail",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
      "rule": "0%"
     },
     {
@@ -369,17 +370,17 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 160788.0,
-     "display": "₹1.61 L Cr",
-     "status": "pass",
+     "value": null,
+     "display": "no data",
+     "status": "check",
      "rule": "above ₹10,000 Cr"
     }
    ],
-   "passed": 4,
-   "failed": 3,
-   "to_check": 0,
+   "passed": 3,
+   "failed": 2,
+   "to_check": 2,
    "applicable": 7,
-   "verdict": "WEAK",
+   "verdict": "PARTIAL",
    "piotroski_tests": {
     "Return on assets positive": true,
     "Operating cash flow positive": true,
@@ -391,8 +392,8 @@
     "Gross margin improving": true,
     "Asset turnover improving": true
    },
-   "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-11-27"
+   "pledge_source": "NSE returned 403",
+   "checked": "2026-12-04"
   },
   "JSWSTEEL": {
    "checks": [
@@ -493,9 +494,9 @@
     {
      "key": "pledge",
      "label": "Promoter pledge",
-     "value": 0.29,
-     "display": "0.29%",
-     "status": "fail",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
      "rule": "0%"
     },
     {
@@ -525,17 +526,17 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 385451.0,
-     "display": "₹3.85 L Cr",
-     "status": "pass",
+     "value": null,
+     "display": "no data",
+     "status": "check",
      "rule": "above ₹10,000 Cr"
     }
    ],
-   "passed": 4,
-   "failed": 3,
-   "to_check": 0,
+   "passed": 3,
+   "failed": 2,
+   "to_check": 2,
    "applicable": 7,
-   "verdict": "WEAK",
+   "verdict": "PARTIAL",
    "piotroski_tests": {
     "Return on assets positive": true,
     "Operating cash flow positive": true,
@@ -547,8 +548,8 @@
     "Gross margin improving": false,
     "Asset turnover improving": true
    },
-   "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-11-27"
+   "pledge_source": "NSE returned 403",
+   "checked": "2026-12-04"
   },
   "ICICIBANK": {
    "checks": [
@@ -571,9 +572,9 @@
     {
      "key": "pledge",
      "label": "Promoter pledge",
-     "value": 0.83,
-     "display": "0.83%",
-     "status": "fail",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
      "rule": "0%"
     },
     {
@@ -603,15 +604,15 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 1144798.0,
-     "display": "₹11.45 L Cr",
-     "status": "pass",
+     "value": null,
+     "display": "no data",
+     "status": "check",
      "rule": "above ₹10,000 Cr"
     }
    ],
-   "passed": 4,
-   "failed": 2,
-   "to_check": 0,
+   "passed": 3,
+   "failed": 1,
+   "to_check": 2,
    "applicable": 6,
    "verdict": "PARTIAL",
    "piotroski_tests": {
@@ -625,8 +626,8 @@
     "Gross margin improving": null,
     "Asset turnover improving": false
    },
-   "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-11-27"
+   "pledge_source": "NSE returned 403",
+   "checked": "2026-12-04"
   },
   "BHARTIARTL": {
    "checks": [
@@ -1095,6 +1096,84 @@
    },
    "pledge_source": "NSE pledge disclosures",
    "checked": "2026-12-01"
+  },
+  "AXISBANK": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": null,
+     "display": "N/A (lender)",
+     "status": "na",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 12.2,
+     "display": "12.2%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 26385.0,
+     "display": "₹26,385 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 34.6,
+     "display": "34.6%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 1,
+     "display": "1/7 (adj.)",
+     "status": "fail",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": null,
+     "display": "no data",
+     "status": "check",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 2,
+   "failed": 2,
+   "to_check": 2,
+   "applicable": 6,
+   "verdict": "PARTIAL",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": false,
+    "Return on assets improving": false,
+    "Cash flow above net profit": false,
+    "Long-term debt ratio falling": false,
+    "Current ratio improving": null,
+    "No new shares issued": false,
+    "Gross margin improving": null,
+    "Asset turnover improving": false
+   },
+   "pledge_source": "NSE returned 403",
+   "checked": "2026-12-04"
   }
  },
  "alerts_log": [
@@ -1286,6 +1365,20 @@
    "title": "Close: FADING — TIGHTEN STOPS · 80% above 50 DMA",
    "text": "*VESTORA ANALYST — 03 Dec 2026 close*\n🟠 Mode: *FADING — TIGHTEN STOPS* (score 70)\nNifty 50 above 50 DMA: *40/50 (80%)* ▼8 pts in 5 days\nAbove 200 DMA: 36/50 (72%)\nStrong sectors: FMCG 4/4, Healthcare 5/5, Capital Goods 1/1\nWatchlist (12): DRREDDY, KOTAKBANK, ETERNAL, ADANIPORTS, BHARTIARTL, TECHM, ICICIBANK, BSE, ULTRACEMCO, APOLLOHOSP, INDIGO, HCLTECH\nDashboard: https://vestorawealth.github.io/vestora-analyst/",
    "sent": false
+  },
+  {
+   "date": "2026-12-04",
+   "type": "new_stock",
+   "title": "New in watchlist: AXISBANK",
+   "text": "*VESTORA ANALYST* · 04 Dec 2026\n⭐ *New stock in watchlist: AXISBANK*\nAxis Bank Ltd. · Financials\n₹1,443 | +11.9% vs 50 DMA | RS +7.9% vs Nifty (3M) | 0.2% off 52W high\n\nFundamentals: *2/6 passed* — PARTIAL\n➖ Debt / Equity: N/A (lender)\n❌ Sales growth (3Y CAGR): 12.2%\n⚠️ Promoter pledge: verify on NSE\n✅ Profitable: ₹26,385 Cr profit\n✅ Profit growth (3Y CAGR): 34.6%\n❌ Piotroski score: 1/7 (adj.)\n⚠️ Market cap: no data\n\nMarket mode: FADING — TIGHTEN STOPS",
+   "sent": false
+  },
+  {
+   "date": "2026-12-04",
+   "type": "summary",
+   "title": "Close: FADING — TIGHTEN STOPS · 78% above 50 DMA",
+   "text": "*VESTORA ANALYST — 04 Dec 2026 close*\n🟠 Mode: *FADING — TIGHTEN STOPS* (score 69)\nNifty 50 above 50 DMA: *39/50 (78%)* ▼8 pts in 5 days\nAbove 200 DMA: 36/50 (72%)\nStrong sectors: Healthcare 5/5, Capital Goods 1/1, FMCG 4/4\nWatchlist (13): DRREDDY, KOTAKBANK, AXISBANK, ETERNAL, TECHM, ADANIPORTS, ICICIBANK, BSE, INDIGO, BHARTIARTL, APOLLOHOSP, ULTRACEMCO\nDashboard: https://vestorawealth.github.io/vestora-analyst/",
+   "sent": false
   }
  ],
  "first_seen": {
@@ -1300,6 +1393,7 @@
   "DRREDDY": "2026-11-18",
   "BSE": "2026-11-25",
   "APOLLOHOSP": "2026-11-25",
-  "ULTRACEMCO": "2026-12-01"
+  "ULTRACEMCO": "2026-12-01",
+  "AXISBANK": "2026-12-04"
  }
 }

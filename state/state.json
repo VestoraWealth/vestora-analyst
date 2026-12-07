@@ -1,7 +1,22 @@
 {
- "asof": "2026-12-04",
+ "asof": "2026-12-07",
  "regime": "FADING",
  "watchlist": [
+  "DRREDDY",
+  "ETERNAL",
+  "TECHM",
+  "KOTAKBANK",
+  "BSE",
+  "ADANIPORTS",
+  "ICICIBANK",
+  "AXISBANK",
+  "HCLTECH",
+  "INDIGO",
+  "BHARTIARTL",
+  "APOLLOHOSP",
+  "ULTRACEMCO"
+ ],
+ "prev_watchlist": [
   "DRREDDY",
   "KOTAKBANK",
   "AXISBANK",
@@ -14,20 +29,6 @@
   "BHARTIARTL",
   "APOLLOHOSP",
   "ULTRACEMCO",
-  "HCLTECH"
- ],
- "prev_watchlist": [
-  "DRREDDY",
-  "KOTAKBANK",
-  "ETERNAL",
-  "ADANIPORTS",
-  "BHARTIARTL",
-  "TECHM",
-  "ICICIBANK",
-  "BSE",
-  "ULTRACEMCO",
-  "APOLLOHOSP",
-  "INDIGO",
   "HCLTECH"
  ],
  "constituents": [
@@ -1378,6 +1379,13 @@
    "type": "summary",
    "title": "Close: FADING — TIGHTEN STOPS · 78% above 50 DMA",
    "text": "*VESTORA ANALYST — 04 Dec 2026 close*\n🟠 Mode: *FADING — TIGHTEN STOPS* (score 69)\nNifty 50 above 50 DMA: *39/50 (78%)* ▼8 pts in 5 days\nAbove 200 DMA: 36/50 (72%)\nStrong sectors: Healthcare 5/5, Capital Goods 1/1, FMCG 4/4\nWatchlist (13): DRREDDY, KOTAKBANK, AXISBANK, ETERNAL, TECHM, ADANIPORTS, ICICIBANK, BSE, INDIGO, BHARTIARTL, APOLLOHOSP, ULTRACEMCO\nDashboard: https://vestorawealth.github.io/vestora-analyst/",
+   "sent": false
+  },
+  {
+   "date": "2026-12-07",
+   "type": "summary",
+   "title": "Close: FADING — TIGHTEN STOPS · 86% above 50 DMA",
+   "text": "*VESTORA ANALYST — 07 Dec 2026 close*\n🟠 Mode: *FADING — TIGHTEN STOPS* (score 61)\nNifty 50 above 50 DMA: *43/50 (86%)* ▼2 pts in 5 days\nAbove 200 DMA: 37/50 (74%)\nStrong sectors: Healthcare 5/5, Consumer Services 2/2, FMCG 4/4\nWatchlist (13): DRREDDY, ETERNAL, TECHM, KOTAKBANK, BSE, ADANIPORTS, ICICIBANK, AXISBANK, HCLTECH, INDIGO, BHARTIARTL, APOLLOHOSP\nDashboard: https://vestorawealth.github.io/vestora-analyst/",
    "sent": false
   }
  ],

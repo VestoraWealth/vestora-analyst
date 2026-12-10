@@ -1,16 +1,16 @@
 {
- "asof": "2026-12-08",
+ "asof": "2026-12-09",
  "regime": "OVERHEATED",
  "watchlist": [
   "DRREDDY",
-  "ETERNAL",
-  "KOTAKBANK",
   "TECHM",
-  "BSE",
+  "KOTAKBANK",
+  "ETERNAL",
   "ICICIBANK",
-  "HCLTECH",
   "INDIGO",
   "AXISBANK",
+  "HCLTECH",
+  "BSE",
   "ADANIPORTS",
   "BHARTIARTL",
   "APOLLOHOSP",
@@ -19,14 +19,14 @@
  "prev_watchlist": [
   "DRREDDY",
   "ETERNAL",
-  "TECHM",
   "KOTAKBANK",
+  "TECHM",
   "BSE",
-  "ADANIPORTS",
   "ICICIBANK",
-  "AXISBANK",
   "HCLTECH",
   "INDIGO",
+  "AXISBANK",
+  "ADANIPORTS",
   "BHARTIARTL",
   "APOLLOHOSP",
   "ULTRACEMCO"
@@ -729,9 +729,9 @@
     {
      "key": "pledge",
      "label": "Promoter pledge",
-     "value": null,
-     "display": "verify on NSE",
-     "status": "check",
+     "value": 0.0,
+     "display": "0.00%",
+     "status": "pass",
      "rule": "0%"
     },
     {
@@ -761,15 +761,15 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 212628.0,
-     "display": "₹2.13 L Cr",
+     "value": 218661.0,
+     "display": "₹2.19 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
    ],
-   "passed": 2,
+   "passed": 3,
    "failed": 4,
-   "to_check": 1,
+   "to_check": 0,
    "applicable": 7,
    "verdict": "WEAK",
    "piotroski_tests": {
@@ -783,8 +783,8 @@
     "Gross margin improving": true,
     "Asset turnover improving": false
    },
-   "pledge_source": "NSE returned 403",
-   "checked": "2026-12-03"
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-10"
   },
   "DRREDDY": {
    "checks": [
@@ -1400,6 +1400,13 @@
    "type": "summary",
    "title": "Close: OVERHEATED — DON'T CHASE · 86% above 50 DMA",
    "text": "*VESTORA ANALYST — 08 Dec 2026 close*\n🟠 Mode: *OVERHEATED — DON'T CHASE* (score 62)\nNifty 50 above 50 DMA: *43/50 (86%)* ▲0 pts in 5 days\nAbove 200 DMA: 37/50 (74%)\nStrong sectors: Healthcare 5/5, FMCG 4/4, Consumer Services 2/2\nWatchlist (13): DRREDDY, ETERNAL, KOTAKBANK, TECHM, BSE, ICICIBANK, HCLTECH, INDIGO, AXISBANK, ADANIPORTS, BHARTIARTL, APOLLOHOSP\nDashboard: https://vestorawealth.github.io/vestora-analyst/",
+   "sent": false
+  },
+  {
+   "date": "2026-12-09",
+   "type": "summary",
+   "title": "Close: OVERHEATED — DON'T CHASE · 86% above 50 DMA",
+   "text": "*VESTORA ANALYST — 09 Dec 2026 close*\n🟠 Mode: *OVERHEATED — DON'T CHASE* (score 67)\nNifty 50 above 50 DMA: *43/50 (86%)* ▲8 pts in 5 days\nAbove 200 DMA: 36/50 (72%)\nStrong sectors: Healthcare 5/5, FMCG 4/4, IT 4/4\nWatchlist (13): DRREDDY, TECHM, KOTAKBANK, ETERNAL, ICICIBANK, INDIGO, AXISBANK, HCLTECH, BSE, ADANIPORTS, BHARTIARTL, APOLLOHOSP\nDashboard: https://vestorawealth.github.io/vestora-analyst/",
    "sent": false
   }
  ],

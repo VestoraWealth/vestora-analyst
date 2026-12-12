@@ -2,16 +2,17 @@
  "asof": "2026-12-11",
  "regime": "BEST",
  "watchlist": [
-  "TECHM",
-  "DRREDDY",
-  "ICICIBANK",
   "KOTAKBANK",
+  "TECHM",
+  "AXISBANK",
   "ETERNAL",
   "INDIGO",
-  "BSE",
-  "AXISBANK",
-  "HDFCBANK",
+  "ICICIBANK",
+  "DRREDDY",
   "HCLTECH",
+  "SBIN",
+  "BSE",
+  "HDFCBANK",
   "ULTRACEMCO",
   "ADANIPORTS",
   "BHARTIARTL",
@@ -106,9 +107,9 @@
     {
      "key": "pledge",
      "label": "Promoter pledge",
-     "value": 0.68,
-     "display": "0.68%",
-     "status": "fail",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
      "rule": "0%"
     },
     {
@@ -138,17 +139,17 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 506399.0,
-     "display": "₹5.06 L Cr",
+     "value": 517907.0,
+     "display": "₹5.18 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
    ],
    "passed": 3,
-   "failed": 3,
-   "to_check": 0,
+   "failed": 2,
+   "to_check": 1,
    "applicable": 6,
-   "verdict": "WEAK",
+   "verdict": "PARTIAL",
    "piotroski_tests": {
     "Return on assets positive": true,
     "Operating cash flow positive": true,
@@ -161,7 +162,8 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "v": 2
   },
   "ADANIPORTS": {
    "checks": [
@@ -184,9 +186,9 @@
     {
      "key": "pledge",
      "label": "Promoter pledge",
-     "value": 0.69,
-     "display": "0.69%",
-     "status": "fail",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
      "rule": "0%"
     },
     {
@@ -216,15 +218,15 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 432684.0,
-     "display": "₹4.33 L Cr",
+     "value": 431439.0,
+     "display": "₹4.31 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
    ],
    "passed": 5,
-   "failed": 2,
-   "to_check": 0,
+   "failed": 1,
+   "to_check": 1,
    "applicable": 7,
    "verdict": "PARTIAL",
    "piotroski_tests": {
@@ -239,7 +241,8 @@
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "v": 2
   },
   "ETERNAL": {
    "checks": [
@@ -262,9 +265,9 @@
     {
      "key": "pledge",
      "label": "Promoter pledge",
-     "value": 0.0,
-     "display": "0.00%",
-     "status": "pass",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
      "rule": "0%"
     },
     {
@@ -294,15 +297,15 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 370169.0,
-     "display": "₹3.70 L Cr",
+     "value": 375881.0,
+     "display": "₹3.76 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
    ],
-   "passed": 5,
+   "passed": 4,
    "failed": 1,
-   "to_check": 1,
+   "to_check": 2,
    "applicable": 7,
    "verdict": "PARTIAL",
    "piotroski_tests": {
@@ -317,7 +320,8 @@
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "v": 2
   },
   "TECHM": {
    "checks": [
@@ -340,9 +344,9 @@
     {
      "key": "pledge",
      "label": "Promoter pledge",
-     "value": 0.57,
-     "display": "0.57%",
-     "status": "fail",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
      "rule": "0%"
     },
     {
@@ -372,17 +376,17 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 175897.0,
-     "display": "₹1.76 L Cr",
+     "value": 178399.0,
+     "display": "₹1.78 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
    ],
    "passed": 4,
-   "failed": 3,
-   "to_check": 0,
+   "failed": 2,
+   "to_check": 1,
    "applicable": 7,
-   "verdict": "WEAK",
+   "verdict": "PARTIAL",
    "piotroski_tests": {
     "Return on assets positive": true,
     "Operating cash flow positive": true,
@@ -395,7 +399,8 @@
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "v": 2
   },
   "JSWSTEEL": {
    "checks": [
@@ -496,9 +501,9 @@
     {
      "key": "pledge",
      "label": "Promoter pledge",
-     "value": 0.28,
-     "display": "0.28%",
-     "status": "fail",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
      "rule": "0%"
     },
     {
@@ -528,17 +533,17 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 416712.0,
-     "display": "₹4.17 L Cr",
+     "value": 415765.0,
+     "display": "₹4.16 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
    ],
    "passed": 4,
-   "failed": 3,
-   "to_check": 0,
+   "failed": 2,
+   "to_check": 1,
    "applicable": 7,
-   "verdict": "WEAK",
+   "verdict": "PARTIAL",
    "piotroski_tests": {
     "Return on assets positive": true,
     "Operating cash flow positive": true,
@@ -551,7 +556,8 @@
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "v": 2
   },
   "ICICIBANK": {
    "checks": [
@@ -574,9 +580,9 @@
     {
      "key": "pledge",
      "label": "Promoter pledge",
-     "value": 0.85,
-     "display": "0.85%",
-     "status": "fail",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
      "rule": "0%"
     },
     {
@@ -606,15 +612,15 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 1188475.0,
-     "display": "₹11.88 L Cr",
+     "value": 1203109.0,
+     "display": "₹12.03 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
    ],
    "passed": 4,
-   "failed": 2,
-   "to_check": 0,
+   "failed": 1,
+   "to_check": 1,
    "applicable": 6,
    "verdict": "PARTIAL",
    "piotroski_tests": {
@@ -629,7 +635,8 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "v": 2
   },
   "BHARTIARTL": {
    "checks": [
@@ -652,9 +659,9 @@
     {
      "key": "pledge",
      "label": "Promoter pledge",
-     "value": 0.47,
-     "display": "0.47%",
-     "status": "fail",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
      "rule": "0%"
     },
     {
@@ -684,17 +691,17 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 1268979.0,
-     "display": "₹12.69 L Cr",
+     "value": 1262864.0,
+     "display": "₹12.63 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
    ],
    "passed": 4,
-   "failed": 3,
-   "to_check": 0,
+   "failed": 2,
+   "to_check": 1,
    "applicable": 7,
-   "verdict": "WEAK",
+   "verdict": "PARTIAL",
    "piotroski_tests": {
     "Return on assets positive": true,
     "Operating cash flow positive": true,
@@ -707,7 +714,8 @@
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-09"
+   "checked": "2026-12-12",
+   "v": 2
   },
   "INDIGO": {
    "checks": [
@@ -730,9 +738,9 @@
     {
      "key": "pledge",
      "label": "Promoter pledge",
-     "value": 0.0,
-     "display": "0.00%",
-     "status": "pass",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
      "rule": "0%"
     },
     {
@@ -762,15 +770,15 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 218661.0,
-     "display": "₹2.19 L Cr",
+     "value": 225041.0,
+     "display": "₹2.25 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
    ],
-   "passed": 3,
+   "passed": 2,
    "failed": 4,
-   "to_check": 0,
+   "to_check": 1,
    "applicable": 7,
    "verdict": "WEAK",
    "piotroski_tests": {
@@ -785,7 +793,8 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-10"
+   "checked": "2026-12-12",
+   "v": 2
   },
   "DRREDDY": {
    "checks": [
@@ -808,9 +817,9 @@
     {
      "key": "pledge",
      "label": "Promoter pledge",
-     "value": 0.6,
-     "display": "0.60%",
-     "status": "fail",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
      "rule": "0%"
     },
     {
@@ -840,15 +849,15 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 120616.0,
-     "display": "₹1.21 L Cr",
+     "value": 114032.0,
+     "display": "₹1.14 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
    ],
    "passed": 3,
-   "failed": 4,
-   "to_check": 0,
+   "failed": 3,
+   "to_check": 1,
    "applicable": 7,
    "verdict": "WEAK",
    "piotroski_tests": {
@@ -863,7 +872,8 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-09"
+   "checked": "2026-12-12",
+   "v": 2
   },
   "BSE": {
    "checks": [
@@ -886,9 +896,9 @@
     {
      "key": "pledge",
      "label": "Promoter pledge",
-     "value": 0.0,
-     "display": "0.00%",
-     "status": "pass",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
      "rule": "0%"
     },
     {
@@ -918,17 +928,17 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 164401.0,
-     "display": "₹1.64 L Cr",
+     "value": 165904.0,
+     "display": "₹1.66 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
    ],
-   "passed": 6,
+   "passed": 5,
    "failed": 0,
-   "to_check": 0,
+   "to_check": 1,
    "applicable": 6,
-   "verdict": "STRONG",
+   "verdict": "STRONG*",
    "piotroski_tests": {
     "Return on assets positive": true,
     "Operating cash flow positive": true,
@@ -941,7 +951,8 @@
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-09"
+   "checked": "2026-12-12",
+   "v": 2
   },
   "APOLLOHOSP": {
    "checks": [
@@ -964,9 +975,9 @@
     {
      "key": "pledge",
      "label": "Promoter pledge",
-     "value": 1.24,
-     "display": "1.24%",
-     "status": "fail",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
      "rule": "0%"
     },
     {
@@ -996,17 +1007,17 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 134439.0,
-     "display": "₹1.34 L Cr",
+     "value": 134582.0,
+     "display": "₹1.35 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
    ],
    "passed": 4,
-   "failed": 3,
-   "to_check": 0,
+   "failed": 2,
+   "to_check": 1,
    "applicable": 7,
-   "verdict": "WEAK",
+   "verdict": "PARTIAL",
    "piotroski_tests": {
     "Return on assets positive": true,
     "Operating cash flow positive": true,
@@ -1019,7 +1030,8 @@
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-09"
+   "checked": "2026-12-12",
+   "v": 2
   },
   "ULTRACEMCO": {
    "checks": [
@@ -1042,9 +1054,9 @@
     {
      "key": "pledge",
      "label": "Promoter pledge",
-     "value": 0.54,
-     "display": "0.54%",
-     "status": "fail",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
      "rule": "0%"
     },
     {
@@ -1074,15 +1086,15 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 361905.0,
-     "display": "₹3.62 L Cr",
+     "value": 358759.0,
+     "display": "₹3.59 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
    ],
    "passed": 5,
-   "failed": 2,
-   "to_check": 0,
+   "failed": 1,
+   "to_check": 1,
    "applicable": 7,
    "verdict": "PARTIAL",
    "piotroski_tests": {
@@ -1097,7 +1109,8 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-09"
+   "checked": "2026-12-12",
+   "v": 2
   },
   "AXISBANK": {
    "checks": [
@@ -1120,9 +1133,9 @@
     {
      "key": "pledge",
      "label": "Promoter pledge",
-     "value": 1.2,
-     "display": "1.20%",
-     "status": "fail",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
      "rule": "0%"
     },
     {
@@ -1152,17 +1165,17 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 446768.0,
-     "display": "₹4.47 L Cr",
+     "value": 457269.0,
+     "display": "₹4.57 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
    ],
    "passed": 3,
-   "failed": 3,
-   "to_check": 0,
+   "failed": 2,
+   "to_check": 1,
    "applicable": 6,
-   "verdict": "WEAK",
+   "verdict": "PARTIAL",
    "piotroski_tests": {
     "Return on assets positive": true,
     "Operating cash flow positive": false,
@@ -1175,7 +1188,8 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "v": 2
   },
   "HDFCBANK": {
    "checks": [
@@ -1198,9 +1212,9 @@
     {
      "key": "pledge",
      "label": "Promoter pledge",
-     "value": 1.73,
-     "display": "1.73%",
-     "status": "fail",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
      "rule": "0%"
     },
     {
@@ -1230,17 +1244,17 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 1320533.0,
-     "display": "₹13.21 L Cr",
+     "value": 1339209.0,
+     "display": "₹13.39 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
    ],
    "passed": 3,
-   "failed": 3,
-   "to_check": 0,
+   "failed": 2,
+   "to_check": 1,
    "applicable": 6,
-   "verdict": "WEAK",
+   "verdict": "PARTIAL",
    "piotroski_tests": {
     "Return on assets positive": true,
     "Operating cash flow positive": true,
@@ -1253,7 +1267,87 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-11"
+   "checked": "2026-12-12",
+   "v": 2
+  },
+  "SBIN": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": null,
+     "display": "N/A (lender)",
+     "status": "na",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 10.6,
+     "display": "10.6%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 83299.0,
+     "display": "₹83,299 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 14.4,
+     "display": "14.4%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 2,
+     "display": "2/7 (adj.)",
+     "status": "fail",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 1053213.0,
+     "display": "₹10.53 L Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 2,
+   "failed": 3,
+   "to_check": 1,
+   "applicable": 6,
+   "verdict": "WEAK",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": false,
+    "Cash flow above net profit": false,
+    "Long-term debt ratio falling": false,
+    "Current ratio improving": null,
+    "No new shares issued": false,
+    "Gross margin improving": null,
+    "Asset turnover improving": false
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-12",
+   "v": 2
   }
  },
  "alerts_log": [
@@ -1524,6 +1618,7 @@
   "APOLLOHOSP": "2026-11-25",
   "ULTRACEMCO": "2026-12-01",
   "AXISBANK": "2026-12-04",
-  "HDFCBANK": "2026-12-11"
+  "HDFCBANK": "2026-12-11",
+  "SBIN": "2026-12-11"
  }
 }

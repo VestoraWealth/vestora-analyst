@@ -20,7 +20,7 @@ from pathlib import Path
 import yaml
 
 from vestora import dashboard, notify
-from vestora.market import analyse, build_watchlist
+from vestora.market import analyse, build_watchlist, trim_incomplete
 from vestora.universe import fallback_constituents, load_constituents
 
 ROOT = Path(__file__).resolve().parent
@@ -63,7 +63,23 @@ def run_once(close, nifty, constituents, state, cfg, fund_fn, *, today: date,
              dry_run: bool, force: bool = False, url: str = "", sources: dict | None = None):
     """One analyser pass. Returns (new_state, dashboard_data, messages)."""
     res = analyse(close, nifty, constituents, cfg)
-    new_session = force or res["asof"] != state.get("asof")
+    prev_asof = state.get("asof")
+    if prev_asof and res["asof"] < prev_asof and not force:
+        # data source is behind what we already processed: refresh the dashboard, keep memory as it is
+        log.warning("Latest complete data (%s) is older than the last processed session (%s).", res["asof"], prev_asof)
+        res["watchlist"], res["by_sector"] = build_watchlist(res["stocks"], res["sectors"], state.get("watchlist"))
+        data = dict(res)
+        cache = state.get("fundamentals") or {}
+        data["fundamentals"] = {s: cache[s] for s in res["watchlist"] if s in cache}
+        data["first_seen"] = state.get("first_seen") or {}
+        data["alerts"] = (state.get("alerts_log") or [])[-40:][::-1]
+        data["generated_at"] = datetime.now(IST).strftime("%d %b %Y, %I:%M %p IST")
+        data["sources"] = sources or {}
+        data["dashboard_url"] = url
+        data["settings"] = {"breadth": cfg["breadth"], "sectors": cfg["sectors"], "leaders": cfg["leaders"],
+                            "fundamentals": {k: v for k, v in cfg["fundamentals"].items() if k != "pledge_overrides"}}
+        return state, data, []
+    new_session = force or res["asof"] != prev_asof
     # re-apply watchlist with the previous list so holdings don't flip-flop
     prev_list = state.get("watchlist") if res["asof"] != state.get("asof") else state.get("prev_watchlist")
     res["watchlist"], res["by_sector"] = build_watchlist(res["stocks"], res["sectors"], prev_list)
@@ -188,6 +204,9 @@ def main(argv=None) -> int:
         sess = requests.Session()
         constituents, csrc = load_constituents(sess)
         close, nifty = fetch_prices([c["symbol"] for c in constituents])
+        close, nifty, notes = trim_incomplete(close, nifty, datetime.now(IST))
+        for n in notes:
+            log.warning("Price data: %s", n)
         nse = nse_session()
         fund_fn = lambda s, sec: fetch_fundamentals(s, sec, cfg, nse)  # noqa: E731
         sources = {"prices": "Yahoo Finance (daily, adjusted)", "constituents": csrc,

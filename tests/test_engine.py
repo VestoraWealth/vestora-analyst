@@ -360,3 +360,35 @@ def test_whatsapp_failure_still_delivered_by_email(monkeypatch):
     out = notify.deliver(["a", "b"], CFG)
     assert [r["ok"] for r in out] == [True, True]
     assert "whatsapp: failed" in out[0]["detail"] and "email: sent" in out[0]["detail"]
+
+
+def test_trim_incomplete_rows():
+    from datetime import datetime as _dt
+    from vestora.market import trim_incomplete
+    idx = pd.bdate_range("2026-12-01", periods=9)  # last = 2026-12-11 (Fri)
+    close = pd.DataFrame(np.arange(9 * 10, dtype=float).reshape(9, 10) + 100, index=idx, columns=list("ABCDEFGHIJ"))
+    nifty = pd.Series(np.arange(9, dtype=float) + 25000, index=idx)
+    # stale copy: last row equals the previous one
+    stale = close.copy(); stale.iloc[-1] = stale.iloc[-2]
+    c, n, notes = trim_incomplete(stale, nifty)
+    assert c.index[-1] == idx[-2] and n.index[-1] == idx[-2] and "stale" in notes[0]
+    # mostly missing last row
+    holes = close.copy(); holes.iloc[-1, :5] = np.nan
+    c, _, notes = trim_incomplete(holes, nifty)
+    assert c.index[-1] == idx[-2] and "priced" in notes[0]
+    # run during market hours on the same day drops today's bar; after 3:45 PM keeps it
+    c, _, notes = trim_incomplete(close, nifty, _dt(2026, 12, 11, 9, 22))
+    assert c.index[-1] == idx[-2] and "market still open" in notes[0]
+    c, _, notes = trim_incomplete(close, nifty, _dt(2026, 12, 11, 16, 5))
+    assert c.index[-1] == idx[-1] and notes == []
+
+
+def test_run_once_never_steps_back(tmp_path):
+    import run
+    cons = fallback_constituents()
+    close, nifty = synthetic_prices(cons, end="2026-11-05")
+    fund_fn = lambda s, sec: synthetic_fundamentals(s, sec, CFG)  # noqa: E731
+    today = date(2026, 11, 5)
+    st, _, _ = run.run_once(close, nifty, cons, {}, CFG, fund_fn, today=today, dry_run=True)
+    st2, data, msgs = run.run_once(close.iloc[:-1], nifty.iloc[:-1], cons, st, CFG, fund_fn, today=today, dry_run=True)
+    assert msgs == [] and st2 is st and data["asof"] < st["asof"]

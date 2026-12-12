@@ -2,9 +2,13 @@ name: Vestora Analyst
 
 on:
   schedule:
-    # 10:45 UTC = 4:15 PM IST, Monday to Friday (after NSE closes at 3:30 PM).
-    # NSE holidays are detected automatically: no new session = no alerts.
-    - cron: "45 10 * * 1-5"
+    # After NSE closes (3:30 PM IST), Monday to Friday. GitHub sometimes starts scheduled runs
+    # hours late, so there are backup times: only the first run after a new close sends alerts.
+    # 10:17 UTC = 3:47 PM IST, 11:37 UTC = 5:07 PM IST, 13:23 UTC = 6:53 PM IST, 15:41 UTC = 9:11 PM IST
+    - cron: "17 10 * * 1-5"
+    - cron: "37 11 * * 1-5"
+    - cron: "23 13 * * 1-5"
+    - cron: "41 15 * * 1-5"
   workflow_dispatch:
     inputs:
       mode:
@@ -16,6 +20,7 @@ on:
           - test-alerts
           - send-now
           - dry-run
+          - debug
 
 permissions:
   contents: write
@@ -62,12 +67,13 @@ jobs:
           case "${{ inputs.mode }}" in
             test-alerts|test-whatsapp) python run.py --test-alerts ;;
             send-now)      python run.py --force ;;
+            debug)         python -m vestora.debug_pledge TECHM HDFCBANK ADANIENT ICICIBANK ADANIPORTS ;;
             dry-run)       python run.py --dry-run --force ;;
             *)             python run.py ;;
           esac
 
       - name: Save the analyser's memory (state + dashboard)
-        if: inputs.mode != 'test-alerts' && inputs.mode != 'dry-run'
+        if: inputs.mode != 'test-alerts' && inputs.mode != 'dry-run' && inputs.mode != 'debug'
         run: |
           git config user.name "vestora-analyst-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -80,16 +86,16 @@ jobs:
           fi
 
       - name: Prepare dashboard for GitHub Pages
-        if: inputs.mode != 'test-alerts'
+        if: inputs.mode != 'test-alerts' && inputs.mode != 'debug'
         uses: actions/configure-pages@v5
 
       - name: Upload dashboard
-        if: inputs.mode != 'test-alerts'
+        if: inputs.mode != 'test-alerts' && inputs.mode != 'debug'
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs
 
       - name: Publish dashboard
-        if: inputs.mode != 'test-alerts'
+        if: inputs.mode != 'test-alerts' && inputs.mode != 'debug'
         id: deployment
         uses: actions/deploy-pages@v4

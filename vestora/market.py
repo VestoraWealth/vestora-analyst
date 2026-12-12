@@ -126,6 +126,37 @@ def fetch_prices(symbols: list[str], period: str = "2y", retries: int = 3) -> tu
     raise RuntimeError(f"Could not download prices: {last_exc}")
 
 
+def trim_incomplete(close: pd.DataFrame, nifty: pd.Series, now_ist=None, min_coverage: float = 0.9):
+    """Drop trailing price rows that aren't a finished trading day.
+
+    * today's bar when the run happens before 3:45 PM IST (the market is still open)
+    * a last row where fewer than 90% of stocks have a price (Yahoo hasn't filled it in yet)
+    * a last row that repeats the previous day's prices for 90%+ of stocks (stale copy)
+    Returns (close, nifty, notes).
+    """
+    from datetime import time as _time
+    notes = []
+    if now_ist is not None and len(close):
+        last = close.index[-1]
+        if last.date() == now_ist.date() and now_ist.time() < _time(15, 45):
+            close = close.iloc[:-1]
+            notes.append(f"dropped {last.date()} (market still open at run time)")
+    while len(close) > 1 and close.iloc[-1].notna().mean() < min_coverage:
+        notes.append(f"dropped {close.index[-1].date()} (only {close.iloc[-1].notna().mean():.0%} of stocks priced)")
+        close = close.iloc[:-1]
+    while len(close) > 1:
+        a, b = close.iloc[-1], close.iloc[-2]
+        both = a.notna() & b.notna()
+        if both.sum() and (a[both] == b[both]).mean() >= 0.9:
+            notes.append(f"dropped {close.index[-1].date()} (stale copy of the previous day)")
+            close = close.iloc[:-1]
+        else:
+            break
+    if len(close):
+        nifty = nifty[nifty.index <= close.index[-1]]
+    return close, nifty, notes
+
+
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------

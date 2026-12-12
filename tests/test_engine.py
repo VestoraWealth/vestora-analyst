@@ -171,9 +171,11 @@ def test_evaluate_thresholds_and_special_cases():
 
 
 def test_pledge_payload_parsing():
-    assert fu.parse_pledge_payload({"data": []}) == 0.0
-    assert fu.parse_pledge_payload({"data": [{"comName": "X", "percSharesPledged": "12.5", "totPromoterHolding": "60"}]}) == 12.5
-    assert fu.parse_pledge_payload({"data": [{"comName": "X", "encumbered_pct": "0.00"}]}) == 0.0
+    assert fu.parse_pledge_payload({"data": []}) is None  # NSE also answers empty when it blocks us
+    assert fu.parse_pledge_payload({"data": [{"comName": "X", "percPromoterSharesPledged": "12.5", "totPromoterHolding": "60"}]}) == 12.5
+    assert fu.parse_pledge_payload({"data": [{"comName": "X", "promoterEncumbered_pct": "0.00"}]}) == 0.0
+    # shares pledged by all holders through depositories are not promoter pledging
+    assert fu.parse_pledge_payload({"data": [{"comName": "X", "percSharesPledgedDepository": "1.73"}]}) is None
     assert fu.parse_pledge_payload({"data": [{"comName": "X", "promoterHolding": "55"}]}) is None
     assert fu.parse_pledge_payload(None) is None
 

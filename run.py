@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parent
 STATE_FILE = ROOT / "state" / "state.json"
 DOCS = ROOT / "docs"
 IST = timezone(timedelta(hours=5, minutes=30))
+FUND_VERSION = 2  # bump to force every stock's fundamentals to be checked again
 
 log = logging.getLogger("vestora")
 
@@ -91,7 +92,7 @@ def run_once(close, nifty, constituents, state, cfg, fund_fn, *, today: date,
     for sym in res["watchlist"]:
         hit = cache.get(sym)
         fresh = False
-        if hit and hit.get("checked"):
+        if hit and hit.get("checked") and hit.get("v") == FUND_VERSION:
             try:
                 age = (today - date.fromisoformat(hit["checked"])).days
                 fresh = age < int(fc.get("cache_days", 7))
@@ -103,6 +104,7 @@ def run_once(close, nifty, constituents, state, cfg, fund_fn, *, today: date,
         try:
             f = fund_fn(sym, sector_of[sym])
             f["checked"] = today.isoformat()
+            f["v"] = FUND_VERSION
             cache[sym] = f
         except Exception as exc:
             log.warning("Fundamentals failed for %s: %s", sym, exc)

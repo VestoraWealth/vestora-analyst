@@ -160,6 +160,7 @@ def cagr(new, old, years):
 # ---------------------------------------------------------------------------
 _PLEDGE_KEY = re.compile(r"(pledg|encumb)", re.I)
 _PCT_KEY = re.compile(r"(per|pct|%)", re.I)
+_PROMOTER_KEY = re.compile(r"prom", re.I)
 
 
 def nse_session():
@@ -177,21 +178,21 @@ def nse_session():
 def parse_pledge_payload(payload) -> float | None:
     """Promoter pledge % from NSE's pledge-data JSON. Tolerant of field-name changes.
 
-    Returns 0.0 when NSE has no pledge filings for the company, None when unknown.
+    Only promoter fields count: NSE also reports shares pledged by *all* holders through
+    the depositories, which is not promoter pledging. Returns None when unknown (including
+    an empty answer, which NSE also gives when it refuses the request quietly).
     """
     if payload is None:
         return None
     records = payload.get("data") if isinstance(payload, dict) else payload
-    if records is None:
+    if not records:
         return None
-    if isinstance(records, list) and len(records) == 0:
-        return 0.0
     rec = records[0] if isinstance(records, list) else records
     if not isinstance(rec, dict):
         return None
     vals = []
     for k, v in rec.items():
-        if _PLEDGE_KEY.search(k) and _PCT_KEY.search(k):
+        if _PROMOTER_KEY.search(k) and _PLEDGE_KEY.search(k) and _PCT_KEY.search(k):
             n = _num(str(v).replace("%", "").replace(",", "")) if v not in (None, "", "-") else None
             if n is not None and 0 <= n <= 100:
                 vals.append(n)

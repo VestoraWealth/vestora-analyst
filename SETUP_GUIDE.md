@@ -4,8 +4,8 @@ About 20 minutes, no coding. You need the company phone (WhatsApp 9048595965), y
 
 When it's done:
 
-- Every trading day at about **4:15 PM IST** the analyser downloads Nifty 50 prices, works out market breadth, picks the strongest sectors and stocks, and checks the fundamentals of any new pick.
-- You get a **WhatsApp message** when the market mode changes, when a stock enters or leaves the watchlist (with its fundamental check), when the Nifty 50 adds or drops a company, and a short end-of-day summary.
+- Every trading day at about **4:15 PM IST** the analyser downloads Nifty 500 prices, works out market breadth, picks the strongest sectors and stocks, and checks the fundamentals of any new pick.
+- You get a **WhatsApp message** when the market mode changes, when a stock enters or leaves the watchlist (with its fundamental check), when the Nifty 500 adds or drops a company, and a short end-of-day summary.
 - The **dashboard** is updated at `https://<your-github-name>.github.io/vestora-analyst/`.
 
 It runs on GitHub's free servers, so your computer doesn't need to be on.
@@ -103,7 +103,7 @@ All thresholds are in **`config.yaml`**. Open it on GitHub, click the pencil ico
 | Breadth thrust | Breadth jumps from oversold (≤25%) to 60%+ within 10 sessions. Rare and strong |
 | New stock in watchlist | A stock passes the leader rules in a sector with good breadth. Includes the 7-point fundamental check |
 | Dropped from watchlist | A listed stock closes below its 50 DMA or its sector's breadth collapses |
-| Nifty 50 constituents changed | NSE adds or removes a company from the index |
+| Nifty 500 constituents changed | NSE adds or removes a company from the index |
 | Daily summary | Every trading day at close |
 
 ## About the data

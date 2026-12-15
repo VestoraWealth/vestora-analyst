@@ -71,14 +71,27 @@ def _header(res):
     return f"*VESTORA ANALYST* · {_date(res['asof'])}"
 
 
+def _uname(res):
+    return (res.get("universe") or {}).get("name", "Nifty 50")
+
+
+def _bname(res):
+    return (res.get("universe") or {}).get("benchmark_name", "Nifty")
+
+
+def _names(items, n=15):
+    items = list(items)
+    return ", ".join(items[:n]) + (f" and {len(items) - n} more" if len(items) > n else "")
+
+
 def _breadth_lines(res):
     m = res["market"]
     lines = [
-        f"Nifty 50 above 50 DMA: *{m['above50']}/{m['valid50']} ({m['b50']:.0f}%)* "
+        f"{_uname(res)} above 50 DMA: *{m['above50']}/{m['valid50']} ({m['b50']:.0f}%)* "
         f"{'▲' if (m['d5'] or 0) >= 0 else '▼'}{abs(m['d5'] or 0):.0f} pts in 5 days",
         f"Above 200 DMA: {m['above200']}/{m['valid200']} ({(m['b200'] or 0):.0f}%)",
         f"Swing score: *{m['score']:.0f}/100*",
-        f"Nifty: {m['nifty']:,.0f} ({_signed(m['nifty_chg'], 2)}), "
+        f"{_bname(res)}: {m['nifty']:,.0f} ({_signed(m['nifty_chg'], 2)}), "
         f"{'above' if m['nifty_above50'] else 'below'} 50 DMA",
     ]
     return lines
@@ -135,7 +148,7 @@ def compose(events: list[dict], res: dict, fundamentals: dict, cfg: dict,
                 f"{TONE_EMOJI[m['regime_tone']]} Market mode: *{m['regime_label']}*",
                 *_breadth_lines(res), "",
                 f"Strong sectors: {_top_sectors(res)}",
-                f"Watchlist ({len(res['watchlist'])}): {', '.join(res['watchlist'][:12]) or 'none yet'}",
+                f"Watchlist ({len(res['watchlist'])}): {_names(res['watchlist'], 12) or 'none yet'}",
             ])
         elif t == "mode_change":
             old = regimes.get(ev["old"], {}).get("label", ev["old"])
@@ -150,7 +163,7 @@ def compose(events: list[dict], res: dict, fundamentals: dict, cfg: dict,
         elif t == "thrust":
             add(t, "Breadth thrust", [
                 _header(res),
-                "🚀 *BREADTH THRUST* — Nifty 50 breadth jumped from oversold to "
+                f"🚀 *BREADTH THRUST* — {_uname(res)} breadth jumped from oversold to "
                 f"{m['b50']:.0f}% within {cfg['breadth']['thrust_window']} sessions.",
                 "Rare signal: broad buying across the index. Review the watchlist for swing entries.",
             ])
@@ -167,18 +180,18 @@ def compose(events: list[dict], res: dict, fundamentals: dict, cfg: dict,
                 f"Market mode: {m['regime_label']}",
             ])
         elif t == "exits":
-            names = ", ".join(ev["symbols"])
+            names = _names(ev["symbols"], 20)
             add(t, f"Dropped: {names}", [
                 _header(res), f"↘️ Dropped from watchlist: *{names}*",
                 "(no longer meets the 50 DMA / strength / sector-breadth rules)",
             ])
         elif t == "index_change":
-            parts = [_header(res), "📋 *Nifty 50 constituents changed*"]
+            parts = [_header(res), f"📋 *{_uname(res)} constituents changed*"]
             if ev["added"]:
-                parts.append(f"Added: {', '.join(ev['added'])}")
+                parts.append(f"Added ({len(ev['added'])}): {_names(ev['added'])}")
             if ev["removed"]:
-                parts.append(f"Removed: {', '.join(ev['removed'])}")
-            add(t, "Nifty 50 constituents changed", parts)
+                parts.append(f"Removed ({len(ev['removed'])}): {_names(ev['removed'])}")
+            add(t, f"{_uname(res)} constituents changed", parts)
 
     if cfg["alerts"].get("daily_summary", True) and new_session and not any(e["type"] == "welcome" for e in events):
         lines = [
@@ -186,7 +199,7 @@ def compose(events: list[dict], res: dict, fundamentals: dict, cfg: dict,
             f"{TONE_EMOJI[m['regime_tone']]} Mode: *{m['regime_label']}* (score {m['score']:.0f})",
             *_breadth_lines(res)[:2],
             f"Strong sectors: {_top_sectors(res)}",
-            f"Watchlist ({len(res['watchlist'])}): {', '.join(res['watchlist'][:12]) or 'none'}",
+            f"Watchlist ({len(res['watchlist'])}): {_names(res['watchlist'], 12) or 'none'}",
         ]
         if dashboard_url:
             lines.append(f"Dashboard: {dashboard_url}")

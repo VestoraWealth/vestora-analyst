@@ -4,7 +4,14 @@
 #  are notes and are ignored. Keep the spacing (indentation) as it is.
 # =====================================================================
 
-# ---------- Swing-timing model (market breadth of the Nifty 50) ----------
+# ---------- Which stocks to analyse ----------
+universe:
+  index: nifty500              # nifty500 (default) or nifty50 / nifty100 / nifty200
+  name: Nifty 500              # shown on the dashboard and in alerts
+  benchmark: ^CRSLDX           # Yahoo ticker of the index for strength and the chart (^NSEI = Nifty 50)
+  benchmark_name: Nifty 500
+
+# ---------- Swing-timing model (market breadth of the index above) ----------
 breadth:
   dma_short: 50            # main breadth line: % of stocks above this DMA
   dma_long: 200            # trend-health line: % of stocks above this DMA
@@ -34,6 +41,9 @@ leaders:
   extended_above_50dma_pct: 12 # more than this % above 50 DMA = "extended, wait for pullback"
   fresh_cross_days: 5          # crossed above 50 DMA within this many sessions = "fresh breakout"
   exit_buffer_pct: 1           # a watchlist stock is dropped when it closes this % below its 50 DMA
+  max_watchlist: 30            # at most this many new picks (the strongest first)
+  max_per_sector: 5            # and at most this many from one sector
+  max_holds: 10                # earlier picks still holding their 50 DMA can stay on top of that
 
 # ---------- Fundamental screen (run on every stock that enters the list) ----------
 fundamentals:
@@ -66,7 +76,7 @@ alerts:
   on_breadth_thrust: true      # rare, powerful buy signal
   on_new_stock: true           # a new stock enters the Vestora watchlist (with fundamentals)
   on_stock_exit: true          # a stock drops out of the watchlist
-  on_index_change: true        # Nifty 50 adds or removes a company
+  on_index_change: true        # the index adds or removes a company
   daily_summary: true          # one end-of-day summary message
   max_message_chars: 1400
 

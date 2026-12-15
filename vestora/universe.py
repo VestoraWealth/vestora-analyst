@@ -1,8 +1,9 @@
-"""Nifty 50 constituents.
+"""Index constituents (Nifty 500 by default, or Nifty 50).
 
 The live list is downloaded from NSE / Nifty Indices on every run, so index
-changes are picked up automatically. If both downloads fail, the built-in list
-below (current as of the 30 Sep 2026 rebalance: BSE in, Wipro out) is used.
+changes are picked up automatically, and a copy is kept in state/ for the days
+both downloads fail. Without any copy, the built-in Nifty 50 list below
+(current as of the 30 Sep 2026 rebalance: BSE in, Wipro out) is used.
 """
 from __future__ import annotations
 
@@ -12,10 +13,17 @@ import logging
 
 log = logging.getLogger("vestora")
 
-CONSTITUENT_URLS = [
-    "https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv",
-    "https://nsearchives.nseindia.com/content/indices/ind_nifty50list.csv",
-]
+def constituent_urls(index: str = "nifty50") -> list[str]:
+    return [
+        f"https://www.niftyindices.com/IndexConstituent/ind_{index}list.csv",
+        f"https://nsearchives.nseindia.com/content/indices/ind_{index}list.csv",
+    ]
+
+
+EXPECTED_COUNT = {"nifty50": (45, 55), "nifty100": (90, 110), "nifty200": (180, 220), "nifty500": (450, 520)}
+
+
+CONSTITUENT_URLS = constituent_urls("nifty50")
 
 BROWSER_HEADERS = {
     "User-Agent": (
@@ -98,6 +106,12 @@ SECTOR_SHORT = {
     "Power": "Power",
     "Construction": "Construction",
     "Services": "Services",
+    "Chemicals": "Chemicals",
+    "Realty": "Realty",
+    "Media Entertainment & Publication": "Media",
+    "Textiles": "Textiles",
+    "Forest Materials": "Paper & Forest",
+    "Diversified": "Diversified",
 }
 
 
@@ -129,19 +143,42 @@ def fallback_constituents() -> list[dict]:
     return [{"symbol": s, "name": n, "sector": sec} for s, n, sec in FALLBACK_NIFTY50]
 
 
-def load_constituents(session=None) -> tuple[list[dict], str]:
-    """Return (constituents, source). Never raises."""
+def load_constituents(session=None, index: str = "nifty50", cache_path=None) -> tuple[list[dict], str]:
+    """Return (constituents, source). Never raises.
+
+    Tries the two NSE downloads, then the last downloaded copy in cache_path,
+    then the built-in Nifty 50 list.
+    """
+    lo, hi = EXPECTED_COUNT.get(index, (1, 100000))
     if session is not None:
-        for url in CONSTITUENT_URLS:
+        for url in constituent_urls(index):
             try:
-                resp = session.get(url, headers=BROWSER_HEADERS, timeout=20)
+                resp = session.get(url, headers=BROWSER_HEADERS, timeout=30)
                 if resp.status_code == 200 and "Symbol" in resp.text[:500]:
                     rows = _parse_csv(resp.text)
-                    if 45 <= len(rows) <= 55:
+                    if lo <= len(rows) <= hi:
                         log.info("Constituents: %d from %s", len(rows), url)
+                        if cache_path:
+                            try:
+                                from pathlib import Path
+                                Path(cache_path).parent.mkdir(parents=True, exist_ok=True)
+                                Path(cache_path).write_text(resp.text, encoding="utf-8")
+                            except Exception as exc:
+                                log.warning("Could not save constituent copy: %s", exc)
                         return rows, url
-                log.warning("Constituent download from %s returned %s", url, resp.status_code)
+                    log.warning("Constituent list from %s had %d rows (expected %d-%d)", url, len(rows), lo, hi)
+                else:
+                    log.warning("Constituent download from %s returned %s", url, resp.status_code)
             except Exception as exc:  # network problems must never stop the run
                 log.warning("Constituent download failed (%s): %s", url, exc)
+    if cache_path:
+        try:
+            from pathlib import Path
+            rows = _parse_csv(Path(cache_path).read_text(encoding="utf-8"))
+            if lo <= len(rows) <= hi:
+                log.warning("Using saved copy of the %s list (%d stocks)", index, len(rows))
+                return rows, f"saved copy ({index})"
+        except Exception:
+            pass
     log.warning("Using built-in Nifty 50 list")
-    return fallback_constituents(), "built-in list (Sep 2026)"
+    return fallback_constituents(), "built-in Nifty 50 list (Sep 2026)"

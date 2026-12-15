@@ -1,4 +1,4 @@
-"""VESTORA ANALYST — Nifty 50 market-breadth analyser.
+"""VESTORA ANALYST — Nifty 500 market-breadth analyser (index set in config.yaml).
 
 Usage
   python run.py                 normal run (downloads data, sends WhatsApp alerts)
@@ -63,12 +63,18 @@ def dashboard_url() -> str:
 def run_once(close, nifty, constituents, state, cfg, fund_fn, *, today: date,
              dry_run: bool, force: bool = False, url: str = "", sources: dict | None = None):
     """One analyser pass. Returns (new_state, dashboard_data, messages)."""
+    universe = (cfg.get("universe") or {}).get("index", "nifty50")
+    if state and state.get("universe", "nifty50") != universe:
+        log.warning("Index changed (%s -> %s): starting the watchlist and alerts fresh.",
+                    state.get("universe", "nifty50"), universe)
+        state = {"fundamentals": state.get("fundamentals") or {}, "alerts_log": state.get("alerts_log") or []}
     res = analyse(close, nifty, constituents, cfg)
     prev_asof = state.get("asof")
     if prev_asof and res["asof"] < prev_asof and not force:
         # data source is behind what we already processed: refresh the dashboard, keep memory as it is
         log.warning("Latest complete data (%s) is older than the last processed session (%s).", res["asof"], prev_asof)
-        res["watchlist"], res["by_sector"] = build_watchlist(res["stocks"], res["sectors"], state.get("watchlist"))
+        res["watchlist"], res["by_sector"] = build_watchlist(res["stocks"], res["sectors"], state.get("watchlist"),
+                                                             cfg["leaders"])
         data = dict(res)
         cache = state.get("fundamentals") or {}
         data["fundamentals"] = {s: cache[s] for s in res["watchlist"] if s in cache}
@@ -83,7 +89,7 @@ def run_once(close, nifty, constituents, state, cfg, fund_fn, *, today: date,
     new_session = force or res["asof"] != prev_asof
     # re-apply watchlist with the previous list so holdings don't flip-flop
     prev_list = state.get("watchlist") if res["asof"] != state.get("asof") else state.get("prev_watchlist")
-    res["watchlist"], res["by_sector"] = build_watchlist(res["stocks"], res["sectors"], prev_list)
+    res["watchlist"], res["by_sector"] = build_watchlist(res["stocks"], res["sectors"], prev_list, cfg["leaders"])
 
     # ---- fundamentals for every watchlist stock (cached) ----
     fc = cfg["fundamentals"]
@@ -140,6 +146,7 @@ def run_once(close, nifty, constituents, state, cfg, fund_fn, *, today: date,
     alerts_log = alerts_log[-80:]
 
     new_state = {
+        "universe": universe,
         "asof": res["asof"],
         "regime": res["market"]["regime"],
         "watchlist": res["watchlist"],
@@ -195,6 +202,7 @@ def main(argv=None) -> int:
     if args.demo:
         from vestora.demo import synthetic_fundamentals, synthetic_prices
         constituents = fallback_constituents()
+        cfg["universe"] = {"index": "nifty50", "name": "Nifty 50", "benchmark_name": "Nifty 50"}
         close, nifty = synthetic_prices(constituents, end=today.isoformat())
         fund_fn = lambda s, sec: synthetic_fundamentals(s, sec, cfg)  # noqa: E731
         sources = {"prices": "SIMULATED DATA (demo mode)", "constituents": "built-in list", "demo": True}
@@ -204,14 +212,21 @@ def main(argv=None) -> int:
         from vestora.fundamentals import fetch_fundamentals, nse_session
         from vestora.market import fetch_prices
         sess = requests.Session()
-        constituents, csrc = load_constituents(sess)
-        close, nifty = fetch_prices([c["symbol"] for c in constituents])
+        uc = cfg.setdefault("universe", {})
+        index = uc.get("index", "nifty50")
+        constituents, csrc = load_constituents(sess, index, ROOT / "state" / f"constituents_{index}.csv")
+        if len(constituents) <= 60 and index != "nifty50":
+            uc.update(index="nifty50", name="Nifty 50")  # the bigger list couldn't be loaded today
+        close, nifty, bench_used = fetch_prices([c["symbol"] for c in constituents],
+                                                benchmark=uc.get("benchmark", "^NSEI"))
+        if bench_used != uc.get("benchmark", "^NSEI"):
+            uc["benchmark_name"] = "Nifty 50"
         close, nifty, notes = trim_incomplete(close, nifty, datetime.now(IST))
         for n in notes:
             log.warning("Price data: %s", n)
         nse = nse_session()
         fund_fn = lambda s, sec: fetch_fundamentals(s, sec, cfg, nse)  # noqa: E731
-        sources = {"prices": "Yahoo Finance (daily, adjusted)", "constituents": csrc,
+        sources = {"prices": "Yahoo Finance (daily, adjusted)", "constituents": csrc, "benchmark": bench_used,
                    "fundamentals": "Yahoo Finance annual reports; promoter pledge from NSE", "demo": False}
         dry = args.dry_run
 

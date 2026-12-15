@@ -250,25 +250,56 @@ def test_callmebot_request(monkeypatch):
 def test_fetch_prices_with_yahoo_shaped_download(monkeypatch):
     cons = fallback_constituents()
     close, nifty = synthetic_prices(cons, end="2026-11-05", days=300)
-    tick = [f"{c['symbol']}.NS" for c in cons] + ["^NSEI"]
     data = pd.concat([close, nifty.rename("NIFTY")], axis=1)
-    data.columns = tick
-    data.loc[:, "TCS.NS"] = np.nan  # one ticker fails in the batch...
-    frame = pd.concat({"Close": data, "Open": data}, axis=1)
-    frame.index = frame.index.tz_localize("Asia/Kolkata")
+    data.columns = [f"{c['symbol']}.NS" for c in cons] + ["^NSEI"]
+    data.index = data.index.tz_localize("Asia/Kolkata")
+    calls = []
 
     def download(tickers, **kw):
-        if tickers == "TCS.NS":  # ...and succeeds on the single retry
-            return pd.DataFrame({"Close": close["TCS"].values}, index=close.index)
-        return frame
+        req = [tickers] if isinstance(tickers, str) else list(tickers)
+        calls.append(req)
+        sub = data[[t for t in req if t in data.columns]].copy()
+        if len(req) > 1 and "TCS.NS" in sub:      # one ticker fails in the batch...
+            sub["TCS.NS"] = np.nan
+        return pd.concat({"Close": sub, "Open": sub}, axis=1)  # ...and works on its own retry
 
     monkeypatch.setitem(sys.modules, "yfinance", types.SimpleNamespace(download=download))
-    from vestora.market import fetch_prices
-    got_close, got_nifty = fetch_prices([c["symbol"] for c in cons])
+    from vestora import market
+    monkeypatch.setattr(market.time, "sleep", lambda s: None)
+    got_close, got_bench, used = market.fetch_prices([c["symbol"] for c in cons], benchmark="^CRSLDX", chunk=20)
     assert got_close.shape[1] == 50 and "TCS" in got_close.columns
     assert got_close["TCS"].iloc[-1] == pytest.approx(close["TCS"].iloc[-1])
-    assert got_nifty.iloc[-1] == pytest.approx(nifty.iloc[-1])
+    assert used == "^NSEI"  # Nifty 500 ticker missing -> falls back to Nifty 50
+    assert got_bench.iloc[-1] == pytest.approx(nifty.iloc[-1])
     assert got_close.index.tz is None
+    assert sum(len(c) > 1 for c in calls) == 3  # 50 tickers in chunks of 20
+
+
+def test_watchlist_caps_per_sector_and_total():
+    from vestora.market import build_watchlist
+    stocks = [{"symbol": f"S{i}", "sector": "A" if i < 8 else "B", "leader": True, "hold_ok": True,
+               "score": 100 - i} for i in range(12)]
+    sectors = [{"name": n, "short": n, "good": True, "hold": True, "status": "Leading", "b50": 80,
+                "above": 1, "n": 1, "members": [s["symbol"] for s in stocks if s["sector"] == n]} for n in "AB"]
+    wl, _ = build_watchlist(stocks, sectors, None, {"max_watchlist": 7, "max_per_sector": 5, "max_holds": 1})
+    assert wl == ["S0", "S1", "S2", "S3", "S4", "S8", "S9"]
+    wl2, _ = build_watchlist(stocks, sectors, ["S5", "S6"], {"max_watchlist": 7, "max_per_sector": 5, "max_holds": 1})
+    assert "S5" in wl2 and "S6" not in wl2 and len(wl2) == 8
+
+
+def test_universe_change_starts_fresh():
+    import run
+    cons = fallback_constituents()
+    close, nifty = synthetic_prices(cons, end="2026-11-05")
+    fund_fn = lambda s, sec: synthetic_fundamentals(s, sec, CFG)  # noqa: E731
+    old = {"universe": "nifty50", "asof": "2026-11-04", "regime": "AVOID", "watchlist": ["TCS"],
+           "constituents": ["TCS"], "alerts_log": [{"date": "2026-11-04", "type": "summary", "title": "x",
+                                                     "text": "x", "sent": False}]}
+    cfg = dict(CFG, universe={"index": "nifty500", "name": "Nifty 500", "benchmark_name": "Nifty 500"})
+    st, data, msgs = run.run_once(close, nifty, cons, old, cfg, fund_fn, today=date(2026, 11, 5), dry_run=True)
+    assert [m["type"] for m in msgs] == ["welcome"]  # no flood of "index changed" / "new stock" alerts
+    assert st["universe"] == "nifty500" and len(st["alerts_log"]) == 2
+    assert "Nifty 500 above 50 DMA" in msgs[0]["text"]
 
 
 def test_run_once_is_idempotent_within_a_session(tmp_path):

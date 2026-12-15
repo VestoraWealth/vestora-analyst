@@ -1,7 +1,7 @@
 <title>Vestora Analyst</title>
-<meta name="claude:search" content="VESTORA ANALYST is a Nifty 50 market-breadth dashboard in espresso and gold. It shows the share of Nifty 50 stocks above their 50 and 200-day moving averages, a swing-trading mode, sector breadth, a watchlist of leading stocks with a fundamentals check, and an alert log. Similar to a market breadth or stock screener dashboard.">
+<meta name="claude:search" content="VESTORA ANALYST is a Nifty 500 market-breadth dashboard in espresso and gold. It shows the share of Nifty 500 stocks above their 50 and 200-day moving averages, a swing-trading mode, sector breadth, a watchlist of leading stocks with a fundamentals check, and an alert log. Similar to a market breadth or stock screener dashboard.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Nifty 50 market breadth, swing-timing mode, sector breadth and watchlist by Vestora Wealth.">
+<meta name="description" content="Nifty 500 market breadth, swing-timing mode, sector breadth and watchlist by Vestora Wealth.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -251,13 +251,13 @@ footer{color:var(--muted); font-size:.78rem; display:flex; justify-content:space
       <img src="__LOGO_DATA_URI__" alt="Vestora Wealth">
       <div>
         <div class="wordmark">VESTORA ANALYST</div>
-        <div class="tagline">Nifty 50 market breadth · swing-trading timing</div>
+        <div class="tagline"><span class="u-name">Nifty 500</span> market breadth · swing-trading timing</div>
       </div>
     </div>
     <div class="stamp" id="stamp"></div>
   </header>
 
-  <div class="demo" id="demo" hidden><b>Preview with simulated prices.</b> Every number on this page is generated test data. Live Nifty 50 data replaces it on the first automatic run.</div>
+  <div class="demo" id="demo" hidden><b>Preview with simulated prices.</b> Every number on this page is generated test data. Live market data replaces it on the first automatic run.</div>
 
   <section class="hero" aria-label="Market summary">
     <div class="panel verdict" id="verdict"></div>
@@ -269,7 +269,7 @@ footer{color:var(--muted); font-size:.78rem; display:flex; justify-content:space
     <div class="panel-head">
       <div>
         <h2 id="h-breadth">When is it a good time to swing trade?</h2>
-        <p class="sub">Nifty 50 shaded by market mode, and the share of Nifty 50 stocks above their 50 and 200-day moving averages.</p>
+        <p class="sub"><span class="b-name">Nifty 500</span> index shaded by market mode, and the share of <span class="u-name">Nifty 500</span> stocks above their 50 and 200-day moving averages.</p>
       </div>
       <div class="seg" role="group" aria-label="Chart range" id="range">
         <button type="button" data-n="63" aria-pressed="false">3M</button>
@@ -278,7 +278,7 @@ footer{color:var(--muted); font-size:.78rem; display:flex; justify-content:space
       </div>
     </div>
     <div class="chart-title">
-      <h3>Nifty 50 · shaded by mode</h3>
+      <h3><span class="b-name">Nifty 500</span> · shaded by mode</h3>
       <div class="legend">
         <span><i class="sw box" style="background:var(--best)"></i>Best / thrust</span>
         <span><i class="sw box" style="background:var(--good)"></i>Good / reversal</span>
@@ -289,7 +289,7 @@ footer{color:var(--muted); font-size:.78rem; display:flex; justify-content:space
     </div>
     <div class="chart" id="c-nifty"></div>
     <div class="chart-title" style="margin-top:14px">
-      <h3>% of Nifty 50 stocks above moving average</h3>
+      <h3>% of <span class="u-name">Nifty 500</span> stocks above moving average</h3>
       <div class="legend">
         <span><i class="sw" style="background:var(--gold)"></i>Above 50 DMA</span>
         <span><i class="sw" style="background:repeating-linear-gradient(90deg,var(--fg-2) 0 4px,transparent 4px 7px)"></i>Above 200 DMA</span>
@@ -305,7 +305,7 @@ footer{color:var(--muted); font-size:.78rem; display:flex; justify-content:space
       <div class="panel-head">
         <div>
           <h2 id="h-sec">Sector breadth</h2>
-          <p class="sub" id="sec-sub">Share of each sector's Nifty 50 stocks above the 50 DMA. Ranked by breadth and 1-month strength vs Nifty.</p>
+          <p class="sub" id="sec-sub">Share of each sector's stocks above the 50 DMA. Ranked by breadth and 1-month strength vs the index.</p>
         </div>
       </div>
       <div class="sec-list" id="sectors"></div>
@@ -334,7 +334,7 @@ footer{color:var(--muted); font-size:.78rem; display:flex; justify-content:space
   <section class="panel" aria-labelledby="h-all">
     <div class="panel-head">
       <div>
-        <h2 id="h-all">All Nifty 50 stocks</h2>
+        <h2 id="h-all">All <span class="u-name">Nifty 500</span> stocks</h2>
         <p class="sub" id="all-sub"></p>
       </div>
       <div class="filters">
@@ -379,6 +379,10 @@ const DATA = "__VESTORA_DATA__";
   "use strict";
   if (typeof DATA !== "object" || !DATA) { document.getElementById("app").insertAdjacentHTML("beforeend", "<p>No data yet.</p>"); return; }
   const D = DATA, M = D.market, S = D.settings || {};
+  const UN = (D.universe && D.universe.name) || "Nifty 50", BN = (D.universe && D.universe.benchmark_name) || "Nifty 50";
+  const UC = (D.universe && D.universe.count) || M.valid50;
+  document.querySelectorAll(".u-name").forEach(e => { e.textContent = UN; });
+  document.querySelectorAll(".b-name").forEach(e => { e.textContent = BN; });
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const nf = (x, d=0) => x == null || isNaN(x) ? "—" : Number(x).toLocaleString("en-IN", {minimumFractionDigits:d, maximumFractionDigits:d});
@@ -436,7 +440,7 @@ const DATA = "__VESTORA_DATA__";
     const ticks = [25, 50, 75].map(p => { const [a1,b1] = pt(p, r - w/2 - 3), [a2,b2] = pt(p, r - w/2 - 9); return `<line x1="${a1}" y1="${b1}" x2="${a2}" y2="${b2}" stroke="var(--muted)" stroke-width="1"/>`; }).join("");
     $("dial").innerHTML = `
       <span class="eyebrow">Stocks above 50 DMA</span>
-      <svg viewBox="-26 0 352 164" role="img" aria-label="${nf(M.b50)}% of Nifty 50 stocks above their 50-day moving average">
+      <svg viewBox="-26 0 352 164" role="img" aria-label="${nf(M.b50)}% of ${esc(UN)} stocks above their 50-day moving average">
         ${segs}${ticks}${labs}
         <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="9" fill="var(--surface)" stroke="var(--gold)" stroke-width="3"/>
         <text class="big" x="${cx}" y="${cy - 22}" text-anchor="middle">${nf(M.b50)}%</text>
@@ -451,9 +455,9 @@ const DATA = "__VESTORA_DATA__";
   /* ---------- KPIs ---------- */
   $("kpis").innerHTML = [
     ["Above 200 DMA", `${nf(M.b200)}%<small>${M.above200} of ${M.valid200} · long-term trend</small>`],
-    ["Nifty 50", `${nf(M.nifty, 0)}<small class="${cls(M.nifty_chg)}">${sg(M.nifty_chg, 2)} today</small>`],
-    ["Nifty vs its 50 DMA", `<span class="${cls(M.nifty_vs50)}">${sg(M.nifty_vs50, 1)}</span><small>50 DMA ${M.nifty_sma_rising ? "rising" : "falling"} · ${nf(M.nifty_sma50, 0)}</small>`],
-    ["Advances / declines", `<span class="up">${M.adv}</span> / <span class="down">${M.dec}</span><small>today, of 50</small>`],
+    [esc(BN), `${nf(M.nifty, 0)}<small class="${cls(M.nifty_chg)}">${sg(M.nifty_chg, 2)} today</small>`],
+    [`${esc(BN)} vs its 50 DMA`, `<span class="${cls(M.nifty_vs50)}">${sg(M.nifty_vs50, 1)}</span><small>50 DMA ${M.nifty_sma_rising ? "rising" : "falling"} · ${nf(M.nifty_sma50, 0)}</small>`],
+    ["Advances / declines", `<span class="up">${M.adv}</span> / <span class="down">${M.dec}</span><small>today, of ${UC}</small>`],
     ["Watchlist", `${(D.watchlist || []).length}<small>stocks qualify today</small>`],
   ].map(([k, val]) => `<div class="kpi"><span class="k">${k}</span><span class="v">${val}</span></div>`).join("");
 
@@ -516,7 +520,7 @@ const DATA = "__VESTORA_DATA__";
     svg += `<line class="xhair" x1="0" x2="0" y1="${mt}" y2="${mt + ih}" visibility="hidden"/>`;
     svg += `<circle class="${kind === "nifty" ? "dot-nifty" : "dot-b50"} hov" r="4.5" cx="0" cy="0" visibility="hidden"/>`;
     svg += `<rect x="${ml}" y="${mt}" width="${iw}" height="${ih}" fill="transparent" class="hit" style="cursor:crosshair"/>`;
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" role="img" aria-label="${kind === "nifty" ? "Nifty 50 index with market mode shading" : "Percent of Nifty 50 stocks above 50 and 200 day moving averages"}">${svg}</svg>`;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" role="img" aria-label="${kind === "nifty" ? esc(BN) + " index with market mode shading" : "Percent of " + esc(UN) + " stocks above 50 and 200 day moving averages"}">${svg}</svg>`;
     return {el, kind, x, y, n0, N, ml, iw};
   }
 
@@ -547,7 +551,7 @@ const DATA = "__VESTORA_DATA__";
     if (i < 0) { tip.classList.remove("on"); return; }
     const gi = charts[0].n0 + i, rg = H.regime[gi], t = toneOf(rg);
     tip.innerHTML = `<div class="d">${esc(dfmt(H.dates[gi], {weekday:"short", day:"2-digit", month:"short", year:"numeric"}))}</div>
-      <div class="r"><span>Nifty 50</span><span>${nf(H.nifty[gi], 0)}</span></div>
+      <div class="r"><span>${esc(BN)}</span><span>${nf(H.nifty[gi], 0)}</span></div>
       <div class="r"><span>Above 50 DMA</span><span>${nf(H.b50[gi])}%</span></div>
       <div class="r"><span>Above 200 DMA</span><span>${nf(H.b200[gi])}%</span></div>
       <div class="m tone-${t}" style="color:var(--tone)">${TONE_GLYPH[t]} ${esc((REG[rg] || {}).label || rg)}</div>`;
@@ -570,7 +574,7 @@ const DATA = "__VESTORA_DATA__";
   /* ---------- sectors ---------- */
   const SEC_TONE = {Leading:"best", Strong:"good", Improving:"good", Mixed:"neutral", Weak:"bad"};
   const minB = (S.sectors && S.sectors.min_breadth_pct) || 50;
-  $("sec-sub").textContent = `Share of each sector's Nifty 50 stocks above the 50 DMA. Gold bars clear the ${minB}% "good breadth" line (dashed).`;
+  $("sec-sub").textContent = `Share of each sector's ${UN} stocks above the 50 DMA. Gold bars clear the ${minB}% "good breadth" line (dashed).`;
   $("sectors").innerHTML = (D.sectors || []).map(s => {
     const sp = (s.spark || []).filter(v => v != null), n = sp.length;
     const pts = sp.map((v, i) => `${(2 + (i / Math.max(1, n - 1)) * 62).toFixed(1)},${(22 - v / 100 * 20).toFixed(1)}`).join(" ");
@@ -609,7 +613,7 @@ const DATA = "__VESTORA_DATA__";
             ${fBadge(sym)}
           </span>
         </button>`; }).join("")}
-    </div>`).join("") + (otherLeaders.length ? `<p class="others">Leaders in sectors below ${minB}% breadth (not on the watchlist): ${otherLeaders.map(o => `<b>${esc(o.s)}</b> (${esc(o.sec)})`).join(", ")}</p>` : "")
+    </div>`).join("") + (otherLeaders.length ? `<p class="others">Leaders in sectors below ${minB}% breadth (not on the watchlist): ${otherLeaders.slice(0, 25).map(o => `<b>${esc(o.s)}</b> (${esc(o.sec)})`).join(", ")}${otherLeaders.length > 25 ? ` and ${otherLeaders.length - 25} more` : ""}</p>` : "")
     : `<p class="empty">No stock qualifies today. That usually means breadth is weak — the watchlist refills as sectors recover.</p>`;
   $("watch").addEventListener("click", (e) => {
     const b = e.target.closest(".stock"); if (!b) return;
@@ -682,7 +686,7 @@ const DATA = "__VESTORA_DATA__";
   const B = S.breadth || {}, L = S.leaders || {}, FU = S.fundamentals || {};
   $("method").innerHTML = `
     <dl>
-      <dt style="color:var(--best)">Best time</dt><dd>${B.best_zone_min}%+ of Nifty 50 stocks above their 50 DMA, breadth not falling, Nifty above its own 50 DMA.</dd>
+      <dt style="color:var(--best)">Best time</dt><dd>${B.best_zone_min}%+ of ${esc(UN)} stocks above their 50 DMA, breadth not falling, ${esc(BN)} above its own 50 DMA.</dd>
       <dt style="color:var(--best)">Breadth thrust</dt><dd>Breadth jumps from ${B.thrust_from}% or less to ${B.thrust_to}%+ within ${B.thrust_window} sessions. Rare and strong.</dd>
       <dt style="color:var(--good)">Good</dt><dd>${B.good_zone_min}%+ and rising over ${B.momentum_days} sessions.</dd>
       <dt style="color:var(--good)">Early reversal</dt><dd>${B.oversold_max}% or less but up ${B.reversal_jump}+ points in ${B.momentum_days} sessions.</dd>
@@ -695,7 +699,8 @@ const DATA = "__VESTORA_DATA__";
     <ul>
       <li>Sector has ${minB}%+ of its stocks above the 50 DMA</li>
       <li>Price above the 50 DMA, 50 DMA above the 200 DMA and rising over ${L.slope_days} sessions</li>
-      <li>Beating Nifty over ${L.rs_lookback_days} sessions, within ${L.max_off_52w_high_pct}% of the 52-week high</li>
+      <li>Beating the ${esc(BN)} over ${L.rs_lookback_days} sessions, within ${L.max_off_52w_high_pct}% of the 52-week high</li>
+      ${L.max_watchlist ? `<li>The strongest ${L.max_watchlist} make the list, at most ${L.max_per_sector} from one sector</li>` : ""}
       <li>Stays listed until it closes ${L.exit_buffer_pct}% below its 50 DMA or sector breadth drops under ${(S.sectors || {}).exit_breadth_pct}%</li>
     </ul>
     <h3>Fundamental check</h3>

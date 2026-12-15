@@ -65,7 +65,7 @@ REGIMES = {
     "AVOID": {
         "label": "AVOID NEW SWINGS",
         "tone": "bad",
-        "advice": "Most Nifty 50 stocks are below their 50 DMA and breadth is falling. "
+        "advice": "Most stocks are below their 50 DMA and breadth is falling. "
                   "Stay light; cash is a position.",
     },
 }
@@ -74,50 +74,74 @@ REGIMES = {
 # ---------------------------------------------------------------------------
 # Data download
 # ---------------------------------------------------------------------------
-def fetch_prices(symbols: list[str], period: str = "2y", retries: int = 3) -> tuple[pd.DataFrame, pd.Series]:
-    """Daily adjusted closes for the given NSE symbols plus the Nifty 50 index.
+def _yf_close(yf, tickers, period):
+    raw = yf.download(tickers, period=period, interval="1d", auto_adjust=True,
+                      progress=False, threads=True, group_by="column")
+    if raw is None or raw.empty:
+        return pd.DataFrame()
+    close = raw["Close"]
+    if isinstance(close, pd.Series):  # a single ticker
+        close = close.to_frame(tickers[0] if isinstance(tickers, list) else tickers)
+    close = close.copy()
+    close.index = pd.to_datetime(close.index).tz_localize(None).normalize()
+    return close
 
-    Returns (close DataFrame indexed by date with NSE symbols as columns, nifty Series).
+
+def fetch_prices(symbols: list[str], period: str = "2y", retries: int = 3,
+                 benchmark: str = NIFTY_TICKER, chunk: int = 100):
+    """Daily adjusted closes for the given NSE symbols plus a benchmark index.
+
+    Downloads in chunks (500 stocks at once upsets Yahoo), retries a few gaps one by one,
+    and falls back to the Nifty 50 index if the benchmark can't be downloaded.
+    Returns (close DataFrame with NSE symbols as columns, benchmark Series, benchmark ticker used).
     """
     import yfinance as yf  # imported here so demo/tests run without it
 
-    tickers = [yahoo_symbol(s) for s in symbols] + [NIFTY_TICKER]
+    tickers = [yahoo_symbol(s) for s in symbols]
     last_exc = None
     for attempt in range(1, retries + 1):
         try:
-            raw = yf.download(
-                tickers, period=period, interval="1d", auto_adjust=True,
-                progress=False, threads=True, group_by="column",
-            )
-            if raw is None or raw.empty:
+            parts = []
+            for i in range(0, len(tickers), chunk):
+                part = _yf_close(yf, tickers[i:i + chunk], period)
+                if not part.empty:
+                    parts.append(part)
+                if len(tickers) > chunk:
+                    time.sleep(2)
+            if not parts:
                 raise RuntimeError("empty download")
-            close = raw["Close"].copy()
-            close.index = pd.to_datetime(close.index).tz_localize(None).normalize()
+            close = pd.concat(parts, axis=1)
+            close = close.loc[:, ~close.columns.duplicated()]
             missing = [t for t in tickers if t not in close.columns or close[t].dropna().empty]
             if missing:
-                log.warning("Retrying %d tickers individually: %s", len(missing), missing)
-                for t in missing:
+                log.warning("Retrying %d tickers individually: %s", min(len(missing), 25), missing[:25])
+                for t in missing[:25]:
                     try:
-                        one = yf.download(t, period=period, interval="1d", auto_adjust=True, progress=False)
-                        if one is not None and not one.empty:
-                            s = one["Close"]
-                            if isinstance(s, pd.DataFrame):
-                                s = s.iloc[:, 0]
-                            s.index = pd.to_datetime(s.index).tz_localize(None).normalize()
-                            close[t] = s
+                        one = _yf_close(yf, t, period)
+                        if not one.empty:
+                            close[t] = one.iloc[:, 0]
                     except Exception as exc:  # keep going with what we have
                         log.warning("  %s failed: %s", t, exc)
-            nifty = close.pop(NIFTY_TICKER) if NIFTY_TICKER in close.columns else None
-            if nifty is None or nifty.dropna().empty:
-                raise RuntimeError("Nifty 50 index data missing")
+            bench, used = None, benchmark
+            for bt in dict.fromkeys([benchmark, NIFTY_TICKER]):
+                try:
+                    b = _yf_close(yf, bt, period)
+                    if not b.empty and not b.iloc[:, 0].dropna().empty:
+                        bench, used = b.iloc[:, 0].sort_index(), bt
+                        break
+                    log.warning("Benchmark %s returned no data", bt)
+                except Exception as exc:
+                    log.warning("Benchmark %s failed: %s", bt, exc)
+            if bench is None:
+                raise RuntimeError("benchmark index data missing")
             close.columns = [c[:-3] if c.endswith(".NS") else c for c in close.columns]
             close = close.sort_index()
             got = [s for s in symbols if s in close.columns and not close[s].dropna().empty]
-            log.info("Prices: %d/%d stocks, %d sessions, last %s",
-                     len(got), len(symbols), len(close), close.index[-1].date())
-            if len(got) < 40:
-                raise RuntimeError(f"only {len(got)} stocks downloaded")
-            return close[got], nifty.sort_index()
+            log.info("Prices: %d/%d stocks, %d sessions, last %s; benchmark %s",
+                     len(got), len(symbols), len(close), close.index[-1].date(), used)
+            if len(got) < max(40, int(0.8 * len(symbols))):
+                raise RuntimeError(f"only {len(got)} of {len(symbols)} stocks downloaded")
+            return close[got], bench, used
         except Exception as exc:
             last_exc = exc
             wait = 20 * attempt
@@ -141,9 +165,14 @@ def trim_incomplete(close: pd.DataFrame, nifty: pd.Series, now_ist=None, min_cov
         if last.date() == now_ist.date() and now_ist.time() < _time(15, 45):
             close = close.iloc[:-1]
             notes.append(f"dropped {last.date()} (market still open at run time)")
-    while len(close) > 1 and close.iloc[-1].notna().mean() < min_coverage:
-        notes.append(f"dropped {close.index[-1].date()} (only {close.iloc[-1].notna().mean():.0%} of stocks priced)")
-        close = close.iloc[:-1]
+    while len(close) > 1:
+        prev_n = int(close.iloc[-2].notna().sum())
+        last_n = int(close.iloc[-1].notna().sum())
+        if prev_n and last_n < min_coverage * prev_n:
+            notes.append(f"dropped {close.index[-1].date()} (only {last_n} of {prev_n} stocks priced)")
+            close = close.iloc[:-1]
+        else:
+            break
     while len(close) > 1:
         a, b = close.iloc[-1], close.iloc[-2]
         both = a.notna() & b.notna()
@@ -211,21 +240,40 @@ def swing_score(b50: float, d5: float, b200: float, nifty_above: bool, nifty_sma
     return float(np.clip(score, 0, 100))
 
 
-def build_watchlist(stocks: list[dict], sectors: list[dict], previous: list[str] | None):
-    """Vestora watchlist = technical leaders inside sectors with good breadth.
+def build_watchlist(stocks: list[dict], sectors: list[dict], previous: list[str] | None, lc: dict | None = None):
+    """Vestora watchlist = the best technical leaders inside sectors with good breadth.
 
-    A stock already on the list stays while it holds its 50 DMA (small buffer) and its
-    sector keeps reasonable breadth, so alerts don't flip-flop on one-day noise.
+    Capped at max_watchlist stocks and max_per_sector per sector (Nifty 500 has far more
+    leaders than anyone can follow). A stock already on the list stays while it holds its
+    50 DMA (small buffer) and its sector keeps reasonable breadth, up to max_holds extra,
+    so alerts don't flip-flop on one-day noise.
     """
+    lc = lc or {}
+    cap = int(lc.get("max_watchlist", 1000))
+    per_sec = int(lc.get("max_per_sector", 1000))
+    max_holds = int(lc.get("max_holds", 1000))
     by_sym = {x["symbol"]: x for x in stocks}
     sec = {x["name"]: x for x in sectors}
-    entries = [x for x in stocks if x["leader"] and sec[x["sector"]]["good"]]
+    candidates = sorted((x for x in stocks if x["leader"] and sec[x["sector"]]["good"]),
+                        key=lambda x: -(x["score"] or 0))
+    entries, count = [], {}
+    for x in candidates:
+        if len(entries) >= cap:
+            break
+        if count.get(x["sector"], 0) >= per_sec:
+            continue
+        entries.append(x)
+        count[x["sector"]] = count.get(x["sector"], 0) + 1
     names = {x["symbol"] for x in entries}
+    holds = []
     for s in previous or []:
         st = by_sym.get(s)
         if st and s not in names and st["hold_ok"] and sec[st["sector"]]["hold"]:
-            entries.append(st)
-            names.add(s)
+            holds.append(st)
+    holds.sort(key=lambda x: -(x["score"] or 0))
+    for st in holds[:max_holds]:
+        entries.append(st)
+        names.add(st["symbol"])
     entries.sort(key=lambda x: -(x["score"] or 0))
     watchlist = [x["symbol"] for x in entries]
     for x in stocks:
@@ -435,7 +483,7 @@ def analyse(close: pd.DataFrame, nifty: pd.Series, constituents: list[dict], cfg
     for i, sct in enumerate(sectors, 1):
         sct["rank"] = i
 
-    watchlist, by_sector = build_watchlist(stocks, sectors, previous=None)
+    watchlist, by_sector = build_watchlist(stocks, sectors, previous=None, lc=lc)
 
     hist_regime_flags = [REGIMES[r]["tone"] for r in regimes]
     market = {
@@ -487,4 +535,9 @@ def analyse(close: pd.DataFrame, nifty: pd.Series, constituents: list[dict], cfg
         "watchlist": watchlist,
         "by_sector": by_sector,
         "regimes": {k: {"label": v["label"], "tone": v["tone"]} for k, v in REGIMES.items()},
+        "universe": {
+            "name": (cfg.get("universe") or {}).get("name", "Nifty 50"),
+            "benchmark_name": (cfg.get("universe") or {}).get("benchmark_name", "Nifty 50"),
+            "count": len(syms),
+        },
     }

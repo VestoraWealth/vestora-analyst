@@ -446,3 +446,10 @@ def test_industry_breadth_in_analysis():
     got = {i["name"]: (i["above"], i["n"]) for i in r["industries"]}
     assert got == {"Alpha": (2, 2), "Beta": (1, 2), "Gamma": (0, 2)}
     assert r["industries"][0]["name"] == "Alpha" and {s["symbol"]: s["industry"] for s in r["stocks"]}["C"] == "Beta"
+
+
+def test_noon_report_text():
+    res, cons = _result()
+    subject, text = notify.noon_report_text(res, "https://x.github.io/v/", "Wed 16 Dec 2026, 12:01 PM IST")
+    assert subject.startswith("VESTORA ANALYST · Noon report · Wed 16 Dec 2026 · ")
+    assert "live prices, not final" in text and "Strongest sectors" in text and "Full report: https://x.github.io/v/" in text

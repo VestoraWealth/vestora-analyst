@@ -87,6 +87,13 @@ alerts:
   daily_summary: true          # one end-of-day summary message
   max_message_chars: 1400
 
+# ---------- Noon report (live mid-session snapshot) ----------
+noon_report:
+  days: [0, 1, 2, 3]           # 0 = Monday ... 3 = Thursday
+  window: ["11:30", "14:00"]   # only sends inside this IST time window (GitHub can start runs late)
+  email: true
+  whatsapp: false
+
 # ---------- Dashboard ----------
 dashboard:
   history_sessions: 250        # how much breadth history to chart (~1 year)

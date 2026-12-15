@@ -186,6 +186,8 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=str(DOCS), help="output folder for the dashboard")
     ap.add_argument("--state", default=str(STATE_FILE), help="state file")
     ap.add_argument("--fragment", default="", help=argparse.SUPPRESS)
+    ap.add_argument("--noon", action="store_true",
+                    help="midday report: live prices, emailed, memory and alerts untouched")
     args = ap.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", stream=sys.stdout)
@@ -199,6 +201,21 @@ def main(argv=None) -> int:
         res = notify.deliver([f"*VESTORA ANALYST* ✅ Test message — your alerts are working.\n{url}".strip()],
                              cfg, subject="VESTORA ANALYST · test message")
         return 0 if res and res[0]["ok"] else 1
+
+    now = datetime.now(IST)
+    noon_flag = ROOT / "state" / "noon_report.json"
+    if args.noon and not args.force:
+        nc = cfg.get("noon_report") or {}
+        days = nc.get("days", [0, 1, 2, 3])  # Monday=0 ... Thursday=3
+        start, end = nc.get("window", ["11:30", "14:00"])
+        hhmm = now.strftime("%H:%M")
+        try:
+            already = json.loads(noon_flag.read_text()).get("sent") == today.isoformat()
+        except Exception:
+            already = False
+        if now.weekday() not in days or not (start <= hhmm <= end) or already:
+            log.info("Noon report skipped (day %s, time %s, already sent today: %s)", now.strftime("%a"), hhmm, already)
+            return 0
 
     if args.demo:
         from vestora.demo import synthetic_fundamentals, synthetic_prices
@@ -224,7 +241,7 @@ def main(argv=None) -> int:
                                                 benchmark=uc.get("benchmark", "^NSEI"))
         if bench_used != uc.get("benchmark", "^NSEI"):
             uc["benchmark_name"] = "Nifty 50"
-        close, nifty, notes = trim_incomplete(close, nifty, datetime.now(IST))
+        close, nifty, notes = trim_incomplete(close, nifty, None if args.noon else datetime.now(IST))
         for n in notes:
             log.warning("Price data: %s", n)
         from vestora import industries as ind
@@ -249,6 +266,39 @@ def main(argv=None) -> int:
         sources = {"prices": "Yahoo Finance (daily, adjusted)", "constituents": csrc, "benchmark": bench_used,
                    "fundamentals": "Yahoo Finance annual reports; promoter pledge from NSE", "demo": False}
         dry = args.dry_run
+
+    if args.noon:
+        res = analyse(close, nifty, constituents, cfg, industry_of=industry_of)
+        if res["asof"] != today.isoformat() and not (args.force or args.demo):
+            log.info("Noon report skipped: no prices for today (%s), market closed?", res["asof"])
+            return 0
+        when = now.strftime("%a %d %b %Y, %I:%M %p IST")
+        data = dict(res)
+        data["generated_at"] = now.strftime("%d %b %Y, %I:%M %p IST")
+        data["snapshot"] = now.strftime("%I:%M %p IST").lstrip("0")
+        data["sources"] = sources
+        data["dashboard_url"] = url
+        data["settings"] = {"breadth": cfg["breadth"], "sectors": cfg["sectors"], "leaders": cfg["leaders"]}
+        dashboard.render(data, Path(args.out))
+        subject, text = notify.noon_report_text(res, url, when)
+        nc = cfg.get("noon_report") or {}
+        sent = False
+        if args.dry_run or args.demo:
+            log.info("[dry run] noon report:\n%s", text)
+        else:
+            if nc.get("email", True):
+                ok, detail = notify.send_email(subject, [text])
+                log.info("Noon report email: %s (%s)", "sent" if ok else "FAILED", detail)
+                sent |= ok
+            if nc.get("whatsapp", False) and os.environ.get("WHATSAPP_PHONE"):
+                cfg_wa = dict(cfg, alerts=dict(cfg["alerts"], email=False))
+                sent |= bool(notify.deliver([text], cfg_wa)[0]["ok"])
+        if sent:
+            noon_flag.write_text(json.dumps({"sent": today.isoformat(), "at": data["generated_at"]}))
+        m = res["market"]
+        log.info("Noon report done. %s | above 50 DMA %s/%s (%.0f%%) | mode %s | sent %s",
+                 when, m["above50"], m["valid50"], m["b50"], m["regime_label"], sent)
+        return 0
 
     if args.replay and args.demo:
         state = {}

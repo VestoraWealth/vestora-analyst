@@ -222,6 +222,38 @@ def compose(events: list[dict], res: dict, fundamentals: dict, cfg: dict,
     return msgs
 
 
+def noon_report_text(res: dict, url: str = "", when: str = "") -> tuple[str, str]:
+    """(subject, text) for the midday report: mode, breadth, sectors and industries."""
+    m = res["market"]
+    secs = res.get("sectors") or []
+    inds = [i for i in (res.get("industries") or []) if i["n"] >= 3]
+    fmt = lambda g: f"{g['short'] if 'short' in g and g['short'] != g['name'] and g['short'] else g['name']} {g['above']}/{g['n']} ({g['b50']:.0f}%)"  # noqa: E731
+    lines = [
+        f"*VESTORA ANALYST — Noon report*",
+        f"{when} · live prices, not final",
+        "",
+        f"{TONE_EMOJI[m['regime_tone']]} Market mode: *{m['regime_label']}*",
+        m["advice"],
+        "",
+        *_breadth_lines(res),
+        f"Advances / declines today: {m['adv']} / {m['dec']}",
+        "",
+        "*Strongest sectors*",
+        *[f"▲ {fmt(s)}" for s in secs[:5]],
+        "*Weakest sectors*",
+        *[f"▼ {fmt(s)}" for s in secs[5:][-3:][::-1]],
+        "",
+        "*Strongest industries*",
+        *[f"▲ {fmt(i)}" for i in inds[:6]],
+        "*Weakest industries*",
+        *[f"▼ {fmt(i)}" for i in inds[6:][-5:][::-1]],
+    ]
+    if url:
+        lines += ["", f"Full report: {url}"]
+    subject = f"VESTORA ANALYST · Noon report · {when.split(',')[0]} · {m['regime_label']}"
+    return subject, "\n".join(lines)
+
+
 # ---------------------------------------------------------------------------
 # Delivery
 # ---------------------------------------------------------------------------

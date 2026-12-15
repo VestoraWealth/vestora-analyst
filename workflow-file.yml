@@ -9,6 +9,8 @@ on:
     - cron: "37 11 * * 1-5"
     - cron: "23 13 * * 1-5"
     - cron: "41 15 * * 1-5"
+    # Noon report, Mon-Thu 12:00 PM IST (06:30 UTC); the script only sends between 11:30 AM and 2 PM IST
+    - cron: "30 6 * * 1-4"
   workflow_dispatch:
     inputs:
       mode:
@@ -21,6 +23,7 @@ on:
           - send-now
           - dry-run
           - debug
+          - noon
 
 permissions:
   contents: write
@@ -64,9 +67,12 @@ jobs:
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
         run: |
-          case "${{ inputs.mode }}" in
+          MODE="${{ inputs.mode }}"
+          if [ "${{ github.event.schedule }}" = "30 6 * * 1-4" ]; then MODE=noon; fi
+          case "$MODE" in
             test-alerts|test-whatsapp) python run.py --test-alerts ;;
             send-now)      python run.py --force ;;
+            noon)          python run.py --noon ;;
             debug)         python -m vestora.debug_pledge TECHM HDFCBANK ADANIENT ICICIBANK ADANIPORTS ;;
             dry-run)       python run.py --dry-run --force ;;
             *)             python run.py ;;

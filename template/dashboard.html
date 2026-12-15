@@ -72,6 +72,7 @@ button,input{font:inherit; color:inherit}
 .tagline{color:var(--muted); font-size:.82rem; margin-top:3px}
 .stamp{display:flex; gap:8px 18px; flex-wrap:wrap; align-items:center; color:var(--fg-2); font-size:.82rem}
 .stamp b{font-family:var(--f-data); font-weight:500; color:var(--fg)}
+.stamp .snap{color:var(--warn); border:1px solid var(--warn); border-radius:999px; padding:3px 10px; background:var(--warn-bg)}
 .demo{border:1px dashed var(--warn); background:var(--warn-bg); color:var(--fg); border-radius:var(--r-sm); padding:10px 14px; font-size:.88rem}
 .demo b{color:var(--warn)}
 
@@ -270,7 +271,9 @@ const DATA = "__VESTORA_DATA__";
   const bySym = Object.fromEntries(stocks.map(s => [s.symbol, s]));
 
   /* ---------- header ---------- */
-  $("stamp").innerHTML = `<span>Data as of <b>${esc(dfmt(D.asof))}</b></span><span>Updated <b>${esc(D.generated_at || "")}</b></span>`;
+  $("stamp").innerHTML = D.snapshot
+    ? `<span class="snap">Live snapshot · <b>${esc(dfmt(D.asof))}, ${esc(D.snapshot)}</b> · not final</span>`
+    : `<span>Data as of <b>${esc(dfmt(D.asof))}</b> close</span><span>Updated <b>${esc(D.generated_at || "")}</b></span>`;
   if (D.sources && D.sources.demo) $("demo").hidden = false;
   $("src").textContent = "Sources: " + [D.sources && D.sources.prices, D.sources && D.sources.fundamentals].filter(Boolean).join(" · ") + (D.sources && D.sources.constituents ? " · Index list: " + D.sources.constituents : "");
 

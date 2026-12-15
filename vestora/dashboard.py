@@ -15,7 +15,7 @@ HEAD = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style></head><body>')
 
 
-PAGE_KEYS = ("asof", "generated_at", "sources", "dashboard_url", "settings", "universe", "regimes",
+PAGE_KEYS = ("asof", "generated_at", "snapshot", "sources", "dashboard_url", "settings", "universe", "regimes",
              "market", "sectors", "industries")
 
 

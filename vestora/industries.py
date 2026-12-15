@@ -40,14 +40,17 @@ _GROUPS = {
     "Batteries": "EXIDEIND ARE&M",
     "Defence": "HAL BEL BDL MAZDOCK COCHINSHIP GRSE DATAPATTNS SOLARINDS ASTRAMICRO PARAS ZENTEC BEML MTARTECH IDEAFORGE",
     "Railways": "IRCTC RVNL IRCON IRFC RAILTEL TITAGARH JWL TEXRAIL RITES CONCOR",
-    "Transformers & Power Equipment": "POWERINDIA TARIL VOLTAMP GET&D CGPOWER BHEL SCHNEIDER APARINDS",
+    "Transformers": "POWERINDIA TARIL VOLTAMP GET&D",
+    "Electrical Equipment": "CGPOWER BHEL SCHNEIDER APARINDS",
+    "NBFC": "JIOFIN",
+    "REITs & InvITs": "EMBASSY BIRET MINDSPACE NXST BAGMANE PGINVIT INDIGRID IRBINVIT",
     "Solar & Wind Equipment": "WAAREEENER PREMIERENE SUZLON INOXWIND VIKRAMSOLR EMMVEE WEBELSOLAR",
     "Wires & Cables": "POLYCAB KEI RRKABEL FINCABLES UNIVCABLES DIACABS",
-    "Electronics Manufacturing (EMS)": "DIXON KAYNES SYRMA AMBER AVALON PGEL CYIENTDLM CENTUM",
+    "Electronics Manufacturing (EMS)": "DIXON KAYNES SYRMA AMBER AVALON PGEL CYIENTDLM CENTUM CPPLUS",
     "Electrical Appliances": "HAVELLS CROMPTON VOLTAS BLUESTARCO WHIRLPOOL VGUARD BAJAJELEC ORIENTELEC SYMPHONY "
                              "IFBIND TTKPRESTIG HAWKINCOOK",
     "Communication Equipment": "HFCL TEJASNET ITI STLTECH",
-    "Tiles & Sanitaryware": "KAJARIA CERA SOMANYCERA",
+    "Tiles & Sanitaryware": "KAJARIACER CERA SOMANYCERA",
     "Paints": "ASIANPAINT BERGEPAINT KANSAINER INDIGOPNTS AKZOINDIA",
     "Plywood & Laminates": "CENTURYPLY GREENPLY GREENPANEL",
     "Plastic Pipes": "ASTRAL SUPREMEIND FINPIPE PRINCEPIPE",
@@ -91,7 +94,7 @@ YAHOO_MAP = {
     "Biotechnology": "Pharma", "Pharmaceutical Retailers": "Pharma",
     "Medical Care Facilities": "Hospitals", "Diagnostics & Research": "Diagnostics",
     "Medical Instruments & Supplies": "Medical Devices", "Medical Devices": "Medical Devices",
-    "Medical Distribution": "Medical Devices", "Health Information Services": "Hospitals",
+    "Medical Distribution": "Medical Devices", "Health Information Services": "Business Services",
     "Information Technology Services": "IT Services",
     "Software - Application": "IT - Products & Platforms", "Software - Infrastructure": "IT - Products & Platforms",
     "Internet Content & Information": "Internet & E-commerce", "Internet Retail": "Internet & E-commerce",
@@ -103,7 +106,7 @@ YAHOO_MAP = {
     "Utilities - Renewable": "Power", "Utilities - Diversified": "Power",
     "Utilities - Regulated Gas": "City Gas", "Utilities - Regulated Water": "Power",
     "Solar": "Solar & Wind Equipment",
-    "Electrical Equipment & Parts": "Transformers & Power Equipment",
+    "Electrical Equipment & Parts": "Electrical Equipment",
     "Electronic Components": "Electronics Manufacturing (EMS)",
     "Electronics & Computer Distribution": "Electronics Manufacturing (EMS)",
     "Scientific & Technical Instruments": "Electronics Manufacturing (EMS)",
@@ -111,7 +114,7 @@ YAHOO_MAP = {
     "Communication Equipment": "Communication Equipment", "Telecom Services": "Telecom",
     "Furnishings, Fixtures & Appliances": "Electrical Appliances", "Consumer Electronics": "Electrical Appliances",
     "Building Materials": "Cement", "Building Products & Equipment": "Building Products",
-    "Specialty Chemicals": "Speciality Chemicals", "Chemicals": "Commodity Chemicals",
+    "Specialty Chemicals": "Speciality Chemicals", "Chemicals": "Chemicals",
     "Agricultural Inputs": "Agro Chemicals",
     "Specialty Industrial Machinery": "Industrial Machinery", "Industrial Distribution": "Industrial Machinery",
     "Tools & Accessories": "Industrial Machinery", "Metal Fabrication": "Industrial Machinery",
@@ -147,11 +150,20 @@ YAHOO_MAP = {
     "Staffing & Employment Services": "Business Services", "Consulting Services": "Business Services",
     "Specialty Business Services": "Business Services", "Education & Training Services": "Business Services",
     "Rental & Leasing Services": "Business Services", "Security & Protection Services": "Business Services",
-    "Personal Services": "Business Services",
+    "Personal Services": "Business Services", "Business Equipment & Supplies": "FMCG",
 }
 
-LARGE_CAP_CR = 100000   # Rs 1 lakh crore
+LARGE_CAP_CR = 150000   # Rs 1.5 lakh crore
 MID_CAP_CR = 25000
+_NIFTY50 = None
+
+
+def _is_nifty50(symbol: str) -> bool:
+    global _NIFTY50
+    if _NIFTY50 is None:
+        from .universe import FALLBACK_NIFTY50
+        _NIFTY50 = {s for s, _, _ in FALLBACK_NIFTY50}
+    return symbol in _NIFTY50
 
 
 def classify(symbol: str, nse_sector: str, info: dict | None, overrides: dict | None = None) -> str:
@@ -164,7 +176,7 @@ def classify(symbol: str, nse_sector: str, info: dict | None, overrides: dict | 
     if group == "IT Services":
         mcap = (info or {}).get("mcap")
         if mcap is None:
-            group = "IT Services - Mid Cap"
+            group = "IT Services - Large Cap" if _is_nifty50(symbol) else "IT Services - Mid Cap"
         elif mcap >= LARGE_CAP_CR:
             group = "IT Services - Large Cap"
         elif mcap >= MID_CAP_CR:

@@ -1,7 +1,24 @@
 {
- "asof": "2026-12-11",
+ "asof": "2026-12-14",
  "regime": "BEST",
  "watchlist": [
+  "KOTAKBANK",
+  "ICICIBANK",
+  "TECHM",
+  "AXISBANK",
+  "ETERNAL",
+  "DRREDDY",
+  "HCLTECH",
+  "INDIGO",
+  "BSE",
+  "HDFCBANK",
+  "SBIN",
+  "ULTRACEMCO",
+  "BHARTIARTL",
+  "APOLLOHOSP",
+  "ADANIPORTS"
+ ],
+ "prev_watchlist": [
   "KOTAKBANK",
   "TECHM",
   "AXISBANK",
@@ -17,21 +34,6 @@
   "ADANIPORTS",
   "BHARTIARTL",
   "APOLLOHOSP"
- ],
- "prev_watchlist": [
-  "DRREDDY",
-  "TECHM",
-  "KOTAKBANK",
-  "ETERNAL",
-  "ICICIBANK",
-  "INDIGO",
-  "AXISBANK",
-  "HCLTECH",
-  "BSE",
-  "ADANIPORTS",
-  "BHARTIARTL",
-  "APOLLOHOSP",
-  "ULTRACEMCO"
  ],
  "constituents": [
   "ADANIENT",
@@ -1523,6 +1525,13 @@
    "type": "summary",
    "title": "Close: BEST TIME FOR SWINGS · 80% above 50 DMA",
    "text": "*VESTORA ANALYST — 11 Dec 2026 close*\n🟢 Mode: *BEST TIME FOR SWINGS* (score 76)\nNifty 50 above 50 DMA: *40/50 (80%)* ▲2 pts in 5 days\nAbove 200 DMA: 36/50 (72%)\nStrong sectors: IT 4/4, Healthcare 5/5, Consumer Services 2/2\nWatchlist (14): TECHM, ICICIBANK, DRREDDY, KOTAKBANK, ETERNAL, AXISBANK, INDIGO, HCLTECH, BSE, HDFCBANK, ULTRACEMCO, ADANIPORTS\nDashboard: https://vestorawealth.github.io/vestora-analyst/",
+   "sent": false
+  },
+  {
+   "date": "2026-12-14",
+   "type": "summary",
+   "title": "Close: BEST TIME FOR SWINGS · 86% above 50 DMA",
+   "text": "*VESTORA ANALYST — 14 Dec 2026 close*\n🟢 Mode: *BEST TIME FOR SWINGS* (score 62)\nNifty 50 above 50 DMA: *43/50 (86%)* ▲0 pts in 5 days\nAbove 200 DMA: 37/50 (74%)\nStrong sectors: Healthcare 5/5, IT 4/4, FMCG 4/4\nWatchlist (15): KOTAKBANK, ICICIBANK, TECHM, AXISBANK, ETERNAL, DRREDDY, HCLTECH, INDIGO, BSE, HDFCBANK, SBIN, ULTRACEMCO\nDashboard: https://vestorawealth.github.io/vestora-analyst/",
    "sent": false
   }
  ],

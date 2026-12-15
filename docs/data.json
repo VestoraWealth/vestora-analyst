@@ -5174,7 +5174,7 @@
     "SCHAEFFLER",
     "TIMKEN"
    ],
-   "sector": "Auto",
+   "sector": "Capital Goods",
    "leaders": [],
    "rank": 16
   },
@@ -6848,7 +6848,7 @@
     "BLS",
     "IKS"
    ],
-   "sector": "Consumer Services",
+   "sector": "IT",
    "leaders": [
     "PWL"
    ],
@@ -25678,7 +25678,7 @@
    "sent": false
   }
  ],
- "generated_at": "15 Dec 2026, 04:46 PM IST",
+ "generated_at": "15 Dec 2026, 05:43 PM IST",
  "sources": {
   "prices": "Yahoo Finance (daily, adjusted)",
   "constituents": "https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv",

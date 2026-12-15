@@ -15,6 +15,18 @@ HEAD = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style></head><body>')
 
 
+PAGE_KEYS = ("asof", "generated_at", "sources", "dashboard_url", "settings", "universe", "regimes",
+             "market", "sectors", "industries")
+
+
+def page_data(data: dict) -> dict:
+    """Only what the dashboard page shows (the full results stay in docs/data.json)."""
+    out = {k: data[k] for k in PAGE_KEYS if k in data}
+    out["sectors"] = [{k: v for k, v in s.items() if k != "members"} for s in data.get("sectors", [])]
+    out["industries"] = [{k: v for k, v in s.items() if k != "members"} for s in data.get("industries", [])]
+    return out
+
+
 def render(data: dict, out_dir: Path, fragment_path: Path | None = None) -> Path:
     """Write docs/index.html (full page for GitHub Pages) and docs/data.json.
 
@@ -23,7 +35,7 @@ def render(data: dict, out_dir: Path, fragment_path: Path | None = None) -> Path
     out_dir.mkdir(parents=True, exist_ok=True)
     html = TEMPLATE.read_text(encoding="utf-8")
     logo = "data:image/png;base64," + base64.b64encode(LOGO.read_bytes()).decode()
-    payload = json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+    payload = json.dumps(page_data(data), separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     html = html.replace("__LOGO_DATA_URI__", logo)
     html = html.replace('"__VESTORA_DATA__"', payload)
     (out_dir / "data.json").write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")

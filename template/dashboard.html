@@ -202,6 +202,13 @@ button,input{font:inherit; color:inherit}
 .others{margin-top:14px; font-size:.8rem; color:var(--muted)}
 .others b{font-family:var(--f-data); color:var(--fg-2); font-weight:500}
 .empty{color:var(--muted); font-size:.9rem; padding:18px 0}
+.ind td{vertical-align:middle}
+.ind .bar{width:140px; display:inline-block; vertical-align:middle; margin-right:8px}
+.ind td.l{text-align:left; white-space:normal; min-width:150px}
+.ind td:nth-child(2), .ind th:nth-child(2){text-align:left}
+.ind .lead{font-family:var(--f-data); font-size:.76rem; color:var(--fg-2); white-space:normal; text-align:left; max-width:260px}
+.ind-tools{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+.co-ind{color:var(--gold-ink); font-size:.76rem; margin-left:8px}
 
 /* ---------- tables ---------- */
 .scroll{overflow-x:auto; margin:0 -18px; padding:0 18px}
@@ -319,6 +326,20 @@ footer{color:var(--muted); font-size:.78rem; display:flex; justify-content:space
       </div>
       <div id="watch"></div>
     </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-ind" id="ind-panel" hidden>
+    <div class="panel-head">
+      <div>
+        <h2 id="h-ind">Industry breadth</h2>
+        <p class="sub" id="ind-sub">Finer groups inside each sector, such as Private vs PSU banks or Pharma vs API &amp; CRAMS. Ranked by breadth and 1-month strength.</p>
+      </div>
+      <div class="ind-tools">
+        <input class="search" id="iq" type="search" placeholder="Search industry or sector" aria-label="Search industries">
+      </div>
+    </div>
+    <div class="scroll"><table class="ind" id="ind"></table></div>
+    <button type="button" class="more" id="ind-more" aria-expanded="false"></button>
   </section>
 
   <section class="panel" aria-labelledby="h-fund">
@@ -600,7 +621,7 @@ const DATA = "__VESTORA_DATA__";
       <div class="wl-head"><h3>${esc(g.short)}</h3><span>${g.above}/${g.n} above 50 DMA · ${nf(g.b50)}% breadth</span></div>
       ${g.picks.map(sym => { const s = bySym[sym]; if (!s) return ""; return `
         <button type="button" class="stock" aria-expanded="false" data-sym="${esc(sym)}">
-          <span><span class="sym">${esc(sym)}</span><span class="co">${esc(s.name)}</span></span>
+          <span><span class="sym">${esc(sym)}</span><span class="co">${esc(s.name)}</span>${s.industry && s.industry !== g.short ? `<span class="co-ind">${esc(s.industry)}</span>` : ""}</span>
           <span class="px">${rupee(s.close)} <span class="${cls(s.chg_1d)}" style="font-weight:400; font-size:.8rem">${sg(s.chg_1d, 1)}</span></span>
           <span class="stats">
             <span>vs 50 DMA <b>${sg(s.vs50)}</b></span>
@@ -627,6 +648,34 @@ const DATA = "__VESTORA_DATA__";
     b.appendChild(det);
   });
 
+  /* ---------- industry breadth ---------- */
+  const IND = D.industries || [];
+  if (IND.length) {
+    $("ind-panel").hidden = false;
+    $("ind-sub").textContent = `${IND.length} industry groups across the ${UN}. Finer than the sector board: for example Private vs PSU banks, Pharma vs API & CRAMS. Ranked by breadth and 1-month strength vs the ${BN}.`;
+    let iq = "", iall = false;
+    const IPAGE = 25;
+    const renderInd = () => {
+      let rows = IND.filter(r => !iq || (r.name + " " + (r.sector || "")).toLowerCase().includes(iq));
+      const total = rows.length;
+      if (!iall && !iq) rows = rows.slice(0, IPAGE);
+      const more = $("ind-more"); more.hidden = !!iq || total <= IPAGE;
+      more.textContent = iall ? "Show fewer" : `Show all ${total} industries`;
+      more.setAttribute("aria-expanded", String(iall));
+      $("ind").innerHTML = `<thead><tr><th>Industry</th><th>Above 50 DMA</th><th>1w</th><th>RS 1M</th><th>Status</th><th style="text-align:left">Leaders</th></tr></thead><tbody>` +
+        rows.map(r => { const d1w = r.b50 != null && r.b50_1w != null ? r.b50 - r.b50_1w : null; return `<tr>
+          <td class="l"><span class="s" style="font-family:var(--f-body)">${esc(r.name)}</span><span class="n">${esc(r.sector || "")} · ${r.n} stocks</span></td>
+          <td><span class="bar ${r.good ? "good" : ""}"><span style="width:${Math.max(1.5, r.b50 || 0)}%"></span><i style="left:${minB}%"></i></span>${r.above}/${r.n} · ${nf(r.b50)}%</td>
+          <td><span class="${cls(d1w)}">${d1w == null ? "—" : sg(d1w, 0, "")}</span></td>
+          <td><span class="${cls(r.rs_1m)}">${sg(r.rs_1m)}</span></td>
+          <td><span class="chip tone-${SEC_TONE[r.status] || "neutral"}">${esc(r.status)}</span></td>
+          <td class="lead">${(r.leaders || []).map(esc).join(", ") || "—"}</td></tr>`; }).join("") + `</tbody>`;
+    };
+    $("iq").addEventListener("input", e => { iq = e.target.value.trim().toLowerCase(); renderInd(); });
+    $("ind-more").addEventListener("click", () => { iall = !iall; renderInd(); });
+    renderInd();
+  }
+
   /* ---------- fundamentals table ---------- */
   const FC = [["debt","Debt / Equity"],["sales","Sales 3Y"],["pledge","Pledge"],["profit","Profitable"],["pgrowth","Profit 3Y"],["piotroski","Piotroski"],["mcap","Market cap"]];
   const wl = D.watchlist || [];
@@ -636,7 +685,7 @@ const DATA = "__VESTORA_DATA__";
     const rules = Object.fromEntries((anyF ? anyF.checks : []).map(c => [c.key, c.rule]));
     $("fund").innerHTML = `<thead><tr><th>Stock</th>${FC.map(([k, l]) => `<th>${l}<small>${esc(rules[k] || "")}</small></th>`).join("")}<th>Result</th></tr></thead><tbody>` +
       wl.map(sym => { const f = F[sym], s = bySym[sym] || {}; const ck = f ? Object.fromEntries(f.checks.map(c => [c.key, c])) : {};
-        return `<tr><td><span class="s">${esc(sym)}</span><span class="n">${esc(s.sector_short || "")}</span></td>` +
+        return `<tr><td><span class="s">${esc(sym)}</span><span class="n">${esc(s.industry || s.sector_short || "")}</span></td>` +
           FC.map(([k]) => { const c = ck[k]; return `<td>${c ? `<span class="st ${c.status}" title="${esc(c.label)}: ${esc(c.display)}">${esc(c.display)}</span>` : "—"}</td>`; }).join("") +
           `<td>${f ? `<span class="ab tone-${VTONE[f.verdict] || "neutral"}">${f.passed}/${f.applicable} · ${esc(f.verdict.replace("*", ""))}${f.to_check ? " · verify" : ""}</span>` : "—"}</td></tr>`; }).join("") + `</tbody>`;
   }
@@ -644,7 +693,7 @@ const DATA = "__VESTORA_DATA__";
   /* ---------- all stocks ---------- */
   const COLS = [
     ["symbol","Stock", s => `<span class="s">${esc(s.symbol)}</span><span class="n">${esc(s.name)}</span>`],
-    ["sector_short","Sector", s => `<span style="font-family:var(--f-body)">${esc(s.sector_short)}</span>`],
+    ["industry","Industry", s => `<span style="font-family:var(--f-body)" title="${esc(s.sector_short)}">${esc(s.industry || s.sector_short)}</span>`],
     ["close","Price", s => rupee(s.close)],
     ["chg_1d","1D", s => `<span class="${cls(s.chg_1d)}">${sg(s.chg_1d)}</span>`],
     ["vs50","vs 50 DMA", s => `<span class="${cls(s.vs50)}">${sg(s.vs50)}</span>`],
@@ -658,13 +707,13 @@ const DATA = "__VESTORA_DATA__";
   const PAGE = 15;
   function renderAll() {
     let rows = stocks.filter(s => filt === "all" || (filt === "above" && s.above50) || (filt === "below" && !s.above50) || (filt === "leaders" && (s.leader || s.in_watchlist)));
-    if (q) rows = rows.filter(s => (s.symbol + " " + s.name + " " + s.sector + " " + s.sector_short).toLowerCase().includes(q));
+    if (q) rows = rows.filter(s => (s.symbol + " " + s.name + " " + s.sector + " " + s.sector_short + " " + (s.industry || "")).toLowerCase().includes(q));
     rows.sort((a, b) => { const x = a[sortK], y = b[sortK]; if (typeof x === "string" || typeof y === "string") return sortDir * String(x).localeCompare(String(y)); return sortDir * ((x == null ? -1e9 : +x) - (y == null ? -1e9 : +y)); });
     const total = rows.length; if (!showAll) rows = rows.slice(0, PAGE);
     const more = $("more"); more.hidden = total <= PAGE; more.textContent = showAll ? "Show fewer" : `Show all ${total} stocks`; more.setAttribute("aria-expanded", String(showAll));
     $("all").innerHTML = `<thead><tr>${COLS.map(([k, l]) => `<th data-k="${k}" ${k === sortK ? `aria-sort="${sortDir > 0 ? "ascending" : "descending"}"` : ""} tabindex="0">${l}</th>`).join("")}</tr></thead><tbody>${rows.map(s => `<tr>${COLS.map(c => `<td>${c[2](s)}</td>`).join("")}</tr>`).join("") || `<tr><td colspan="${COLS.length}" style="color:var(--muted)">No stocks match.</td></tr>`}</tbody>`;
   }
-  $("all").addEventListener("click", (e) => { const th = e.target.closest("th[data-k]"); if (!th) return; const k = th.dataset.k; sortDir = k === sortK ? -sortDir : (k === "symbol" || k === "sector_short" ? 1 : -1); sortK = k; renderAll(); });
+  $("all").addEventListener("click", (e) => { const th = e.target.closest("th[data-k]"); if (!th) return; const k = th.dataset.k; sortDir = k === sortK ? -sortDir : (k === "symbol" || k === "sector_short" || k === "industry" ? 1 : -1); sortK = k; renderAll(); });
   $("all").addEventListener("keydown", (e) => { if (e.key === "Enter") { const th = e.target.closest("th[data-k]"); if (th) th.click(); } });
   $("flt").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; filt = b.dataset.f; $("flt").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderAll(); });
   $("more").addEventListener("click", () => { showAll = !showAll; renderAll(); });

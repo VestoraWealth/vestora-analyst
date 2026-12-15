@@ -31,6 +31,13 @@ sectors:
   min_breadth_pct: 50      # a sector has "good breadth" when this % of its stocks are above the 50 DMA
   exit_breadth_pct: 35     # a watchlist stock is dropped if its sector's breadth falls below this
 
+# ---------- Industry groups (finer than NSE's 20 sectors) ----------
+industries:
+  enabled: true
+  min_members: 2               # show an industry group when it has at least this many stocks
+  max_lookups_per_run: 600     # Yahoo industry lookups per run (each stock is looked up once, then every 45 days)
+  overrides: {}                # fix a stock's group, e.g.  TATAELXSI: IT - Products & Platforms
+
 # ---------- Best stocks (technical leader filter) ----------
 leaders:
   require_above_50dma: true

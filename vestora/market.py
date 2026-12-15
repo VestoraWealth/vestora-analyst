@@ -294,7 +294,8 @@ def build_watchlist(stocks: list[dict], sectors: list[dict], previous: list[str]
 # ---------------------------------------------------------------------------
 # Main analysis
 # ---------------------------------------------------------------------------
-def analyse(close: pd.DataFrame, nifty: pd.Series, constituents: list[dict], cfg: dict) -> dict:
+def analyse(close: pd.DataFrame, nifty: pd.Series, constituents: list[dict], cfg: dict,
+            industry_of: dict | None = None) -> dict:
     bc, lc, sc = cfg["breadth"], cfg["leaders"], cfg["sectors"]
     meta = {c["symbol"]: c for c in constituents}
     syms = [s for s in meta if s in close.columns]
@@ -431,26 +432,21 @@ def analyse(close: pd.DataFrame, nifty: pd.Series, constituents: list[dict], cfg
         })
     by_sym = {x["symbol"]: x for x in stocks}
 
-    # ---------------- sectors ----------------
-    sector_names = sorted({meta[s]["sector"] for s in syms})
-    sectors = []
-    for sec in sector_names:
-        members = [s for s in syms if meta[s]["sector"] == sec]
+    # ---------------- sectors & industry groups ----------------
+    def group_stats(name, members, short):
         a_s = above_s[members]
         v_s = valid_s[members]
-        sec_b50 = (a_s.sum(axis=1) / v_s.sum(axis=1).replace(0, np.nan) * 100)
-        sec_b200 = (above_l[members].sum(axis=1) / valid_l[members].sum(axis=1).replace(0, np.nan) * 100)
+        g_b50 = (a_s.sum(axis=1) / v_s.sum(axis=1).replace(0, np.nan) * 100)
+        g_b200 = (above_l[members].sum(axis=1) / valid_l[members].sum(axis=1).replace(0, np.nan) * 100)
         r1 = float(np.nanmean([ret_1m[m] for m in members]))
         rs1 = r1 - float(n_ret_1m)
-        now = float(sec_b50.iloc[-1]) if sec_b50.iloc[-1] == sec_b50.iloc[-1] else 0.0
-        w1 = sec_b50.iloc[-6] if len(sec_b50) > 6 else np.nan
-        m1 = sec_b50.iloc[-22] if len(sec_b50) > 22 else np.nan
-        # small sectors (1-2 stocks) are shrunk toward the market so they don't top the table on one stock
+        now = float(g_b50.iloc[-1]) if g_b50.iloc[-1] == g_b50.iloc[-1] else 0.0
+        w1 = g_b50.iloc[-6] if len(g_b50) > 6 else np.nan
+        m1 = g_b50.iloc[-22] if len(g_b50) > 22 else np.nan
+        # small groups (1-2 stocks) are shrunk toward the market so they don't top the table on one stock
         n_valid = int(v_s.iloc[-1].sum())
         adj = (int(a_s.iloc[-1].sum()) + m_b50 / 100) / (n_valid + 1) * 100 if n_valid else 0.0
-        sscore = 0.6 * adj + 0.4 * float(np.clip(50 + rs1 * 500, 0, 100))
-        good = now >= sc["min_breadth_pct"]
-        hold = now >= sc.get("exit_breadth_pct", sc["min_breadth_pct"] - 15)
+        gscore = 0.6 * adj + 0.4 * float(np.clip(50 + rs1 * 500, 0, 100))
         if now >= 60 and rs1 >= 0:
             status = "Leading"
         elif now >= 60:
@@ -461,27 +457,51 @@ def analyse(close: pd.DataFrame, nifty: pd.Series, constituents: list[dict], cfg
             status = "Weak"
         else:
             status = "Mixed"
-        sectors.append({
-            "name": sec,
-            "short": short_sector(sec),
+        return {
+            "name": name,
+            "short": short,
             "n": len(members),
             "above": int(above_s[members].iloc[-1].sum()),
             "b50": _r(now, 1),
             "b50_1w": _r(w1, 1),
             "b50_1m": _r(m1, 1),
-            "b200": _r(sec_b200.iloc[-1], 1),
+            "b200": _r(g_b200.iloc[-1], 1),
             "ret_1m": _r(r1 * 100),
             "rs_1m": _r(rs1 * 100),
-            "score": _r(sscore, 1),
-            "good": bool(good),
-            "hold": bool(hold),
+            "score": _r(gscore, 1),
+            "good": bool(now >= sc["min_breadth_pct"]),
+            "hold": bool(now >= sc.get("exit_breadth_pct", sc["min_breadth_pct"] - 15)),
             "status": status,
-            "spark": [_r(v, 0) for v in sec_b50.iloc[-60:].tolist()],
+            "spark": [_r(v, 0) for v in g_b50.iloc[-60:].tolist()],
             "members": sorted(members, key=lambda m: -(by_sym[m]["score"] or 0)),
-        })
+        }
+
+    sector_names = sorted({meta[s]["sector"] for s in syms})
+    sectors = [group_stats(sec, [s for s in syms if meta[s]["sector"] == sec], short_sector(sec))
+               for sec in sector_names]
     sectors.sort(key=lambda x: -x["score"])
     for i, sct in enumerate(sectors, 1):
         sct["rank"] = i
+
+    industries = []
+    if industry_of:
+        for s in syms:
+            by_sym[s]["industry"] = industry_of.get(s) or by_sym[s]["sector_short"]
+        groups = {}
+        for s in syms:
+            groups.setdefault(by_sym[s]["industry"], []).append(s)
+        min_n = int((cfg.get("industries") or {}).get("min_members", 2))
+        for g, members in groups.items():
+            if len(members) < min_n:
+                continue
+            st = group_stats(g, members, g)
+            secs = [by_sym[m]["sector_short"] for m in members]
+            st["sector"] = max(set(secs), key=secs.count)
+            st["leaders"] = [m for m in st["members"] if by_sym[m]["leader"]][:4]
+            industries.append(st)
+        industries.sort(key=lambda x: -x["score"])
+        for i, ind in enumerate(industries, 1):
+            ind["rank"] = i
 
     watchlist, by_sector = build_watchlist(stocks, sectors, previous=None, lc=lc)
 
@@ -531,6 +551,7 @@ def analyse(close: pd.DataFrame, nifty: pd.Series, constituents: list[dict], cfg
         "market": market,
         "history": history,
         "sectors": sectors,
+        "industries": industries,
         "stocks": stocks,
         "watchlist": watchlist,
         "by_sector": by_sector,

@@ -425,3 +425,24 @@ def test_run_once_never_steps_back(tmp_path):
     st, _, _ = run.run_once(close, nifty, cons, {}, CFG, fund_fn, today=today, dry_run=True)
     st2, data, msgs = run.run_once(close.iloc[:-1], nifty.iloc[:-1], cons, st, CFG, fund_fn, today=today, dry_run=True)
     assert msgs == [] and st2 is st and data["asof"] < st["asof"]
+
+
+def test_industry_classification():
+    from vestora.industries import classify
+    assert classify("SBIN", "Financial Services", {"yi": "Banks - Regional"}) == "PSU Banks"
+    assert classify("HDFCBANK", "Financial Services", {"yi": "Banks - Regional"}) == "Private Banks"
+    assert classify("DIVISLAB", "Healthcare", {"yi": "Drug Manufacturers - Specialty & Generic"}) == "Pharma - API & CRAMS"
+    assert classify("SUNPHARMA", "Healthcare", {"yi": "Drug Manufacturers - Specialty & Generic"}) == "Pharma"
+    assert classify("TCS", "Information Technology", {"yi": "Information Technology Services", "mcap": 1100000}) == "IT Services - Large Cap"
+    assert classify("XYZIT", "Information Technology", {"yi": "Information Technology Services", "mcap": 5000}) == "IT Services - Small Cap"
+    assert classify("NEWCO", "Chemicals", None) == "Chemicals"  # unknown -> NSE sector
+    assert classify("MRF", "Automobile and Auto Components", {"yi": "Auto Parts"}, {"MRF": "Premium Tyres"}) == "Premium Tyres"
+
+
+def test_industry_breadth_in_analysis():
+    close, nifty, cons = _toy()
+    ind = {"A": "Alpha", "B": "Alpha", "C": "Beta", "D": "Beta", "E": "Gamma", "F": "Gamma"}
+    r = analyse(close, nifty, cons, CFG, industry_of=ind)
+    got = {i["name"]: (i["above"], i["n"]) for i in r["industries"]}
+    assert got == {"Alpha": (2, 2), "Beta": (1, 2), "Gamma": (0, 2)}
+    assert r["industries"][0]["name"] == "Alpha" and {s["symbol"]: s["industry"] for s in r["stocks"]}["C"] == "Beta"

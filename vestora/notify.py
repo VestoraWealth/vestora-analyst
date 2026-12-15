@@ -97,6 +97,11 @@ def _breadth_lines(res):
     return lines
 
 
+def _top_industries(res, n=4):
+    inds = [i for i in (res.get("industries") or []) if i["n"] >= 4 and i["good"]][:n]
+    return ", ".join(f"{i['name']} {i['above']}/{i['n']}" for i in inds)
+
+
 def _top_sectors(res, n=3):
     secs = [s for s in res["sectors"] if s["good"]][:n] or res["sectors"][:n]
     return ", ".join(f"{s['short']} {s['above']}/{s['n']}" for s in secs)
@@ -148,6 +153,7 @@ def compose(events: list[dict], res: dict, fundamentals: dict, cfg: dict,
                 f"{TONE_EMOJI[m['regime_tone']]} Market mode: *{m['regime_label']}*",
                 *_breadth_lines(res), "",
                 f"Strong sectors: {_top_sectors(res)}",
+                *([f"Strong industries: {_top_industries(res)}"] if _top_industries(res) else []),
                 f"Watchlist ({len(res['watchlist'])}): {_names(res['watchlist'], 12) or 'none yet'}",
             ])
         elif t == "mode_change":
@@ -159,6 +165,7 @@ def compose(events: list[dict], res: dict, fundamentals: dict, cfg: dict,
                 *_breadth_lines(res), "",
                 m["advice"], "",
                 f"Top sectors: {_top_sectors(res)}",
+                *([f"Strong industries: {_top_industries(res)}"] if _top_industries(res) else []),
             ])
         elif t == "thrust":
             add(t, "Breadth thrust", [
@@ -199,6 +206,7 @@ def compose(events: list[dict], res: dict, fundamentals: dict, cfg: dict,
             f"{TONE_EMOJI[m['regime_tone']]} Mode: *{m['regime_label']}* (score {m['score']:.0f})",
             *_breadth_lines(res)[:2],
             f"Strong sectors: {_top_sectors(res)}",
+            *([f"Strong industries: {_top_industries(res)}"] if _top_industries(res) else []),
             f"Watchlist ({len(res['watchlist'])}): {_names(res['watchlist'], 12) or 'none'}",
         ]
         if dashboard_url:

@@ -61,14 +61,15 @@ def dashboard_url() -> str:
 
 
 def run_once(close, nifty, constituents, state, cfg, fund_fn, *, today: date,
-             dry_run: bool, force: bool = False, url: str = "", sources: dict | None = None):
+             dry_run: bool, force: bool = False, url: str = "", sources: dict | None = None,
+             industry_of: dict | None = None):
     """One analyser pass. Returns (new_state, dashboard_data, messages)."""
     universe = (cfg.get("universe") or {}).get("index", "nifty50")
     if state and state.get("universe", "nifty50") != universe:
         log.warning("Index changed (%s -> %s): starting the watchlist and alerts fresh.",
                     state.get("universe", "nifty50"), universe)
         state = {"fundamentals": state.get("fundamentals") or {}, "alerts_log": state.get("alerts_log") or []}
-    res = analyse(close, nifty, constituents, cfg)
+    res = analyse(close, nifty, constituents, cfg, industry_of=industry_of)
     prev_asof = state.get("asof")
     if prev_asof and res["asof"] < prev_asof and not force:
         # data source is behind what we already processed: refresh the dashboard, keep memory as it is
@@ -206,6 +207,8 @@ def main(argv=None) -> int:
         close, nifty = synthetic_prices(constituents, end=today.isoformat())
         fund_fn = lambda s, sec: synthetic_fundamentals(s, sec, cfg)  # noqa: E731
         sources = {"prices": "SIMULATED DATA (demo mode)", "constituents": "built-in list", "demo": True}
+        from vestora import industries as ind
+        industry_of = ind.build_map(constituents, {})
         dry = True
     else:
         import requests
@@ -224,6 +227,23 @@ def main(argv=None) -> int:
         close, nifty, notes = trim_incomplete(close, nifty, datetime.now(IST))
         for n in notes:
             log.warning("Price data: %s", n)
+        from vestora import industries as ind
+        ind_path = ROOT / "state" / "industries.json"
+        try:
+            ind_cache = json.loads(ind_path.read_text(encoding="utf-8"))
+        except Exception:
+            ind_cache = {}
+        icfg = cfg.get("industries") or {}
+        if icfg.get("enabled", True):
+            try:
+                ind_cache = ind.refresh_cache([c["symbol"] for c in constituents], ind_cache, today,
+                                              max_new=int(icfg.get("max_lookups_per_run", 600)))
+                ind_path.write_text(json.dumps(ind_cache, indent=0, sort_keys=True), encoding="utf-8")
+            except Exception as exc:
+                log.warning("Industry lookup skipped: %s", exc)
+            industry_of = ind.build_map(constituents, ind_cache, icfg.get("overrides") or {})
+        else:
+            industry_of = None
         nse = nse_session()
         fund_fn = lambda s, sec: fetch_fundamentals(s, sec, cfg, nse)  # noqa: E731
         sources = {"prices": "Yahoo Finance (daily, adjusted)", "constituents": csrc, "benchmark": bench_used,
@@ -234,10 +254,11 @@ def main(argv=None) -> int:
         state = {}
         for back in range(args.replay, 0, -1):
             state, _, _ = run_once(close.iloc[:-back], nifty.iloc[:-back], constituents, state, cfg, fund_fn,
-                                   today=today, dry_run=True, url=url, sources=sources)
+                                   today=today, dry_run=True, url=url, sources=sources, industry_of=industry_of)
 
     new_state, data, messages = run_once(close, nifty, constituents, state, cfg, fund_fn, today=today,
-                                         dry_run=dry, force=args.force, url=url, sources=sources)
+                                         dry_run=dry, force=args.force, url=url, sources=sources,
+                                         industry_of=industry_of)
     out = dashboard.render(data, Path(args.out), Path(args.fragment) if args.fragment else None)
     save_state(new_state, state_path)
     m = data["market"]

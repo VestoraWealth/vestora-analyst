@@ -170,11 +170,6 @@ th[aria-sort="ascending"]::after{content:" ▲"} th[aria-sort="descending"]::aft
 .ab{font-family:var(--f-body); font-size:.74rem; font-weight:600; padding:2px 8px; border-radius:999px; background:var(--tone-bg); color:var(--tone)}
 
 /* ---------- alerts & method ---------- */
-.method dl{display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px 14px; margin:0; font-size:.86rem}
-.method dt{font-weight:600}
-.method dd{margin:0; color:var(--fg-2)}
-.method h3{font-size:.9rem; margin:18px 0 8px}
-.method ul{margin:0; padding-left:18px; color:var(--fg-2); font-size:.86rem; display:grid; gap:4px}
 footer{color:var(--muted); font-size:.78rem; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; padding-top:8px; border-top:1px solid var(--line)}
 footer span{min-width:0; overflow-wrap:anywhere}
 @media (prefers-reduced-motion: reduce){ *{transition:none!important; animation:none!important} }
@@ -242,11 +237,6 @@ footer span{min-width:0; overflow-wrap:anywhere}
     </div>
     <div class="scroll"><table class="ind stack" id="ind"></table></div>
     <button type="button" class="more" id="ind-more" aria-expanded="false"></button>
-  </section>
-
-  <section class="panel method" aria-labelledby="h-method">
-    <div class="panel-head"><div><h2 id="h-method">How the analyser decides</h2></div></div>
-    <div id="method"></div>
   </section>
 
   <footer>
@@ -387,24 +377,6 @@ const DATA = "__VESTORA_DATA__";
     renderInd();
   }
 
-  /* ---------- method ---------- */
-  const B = S.breadth || {};
-  $("method").innerHTML = `
-    <dl>
-      <dt style="color:var(--best)">Best time</dt><dd>${B.best_zone_min}%+ of ${esc(UN)} stocks above their 50 DMA, breadth not falling, ${esc(BN)} above its own 50 DMA.</dd>
-      <dt style="color:var(--best)">Breadth thrust</dt><dd>Breadth jumps from ${B.thrust_from}% or less to ${B.thrust_to}%+ within ${B.thrust_window} sessions. Rare and strong.</dd>
-      <dt style="color:var(--good)">Good</dt><dd>${B.good_zone_min}%+ and rising over ${B.momentum_days} sessions.</dd>
-      <dt style="color:var(--good)">Early reversal</dt><dd>${B.oversold_max}% or less but up ${B.reversal_jump}+ points in ${B.momentum_days} sessions.</dd>
-      <dt style="color:var(--warn)">Overheated</dt><dd>${B.overheated_min}%+ above the 50 DMA. Don't chase.</dd>
-      <dt style="color:var(--warn)">Fading</dt><dd>${B.good_zone_min}%+ but down 5+ points in ${B.momentum_days} sessions.</dd>
-      <dt style="color:var(--bad)">Avoid</dt><dd>Below ${B.weak_zone_max}% and falling.</dd>
-    </dl>
-    <p class="sub" style="margin-top:10px">A new mode must hold for two sessions before it's confirmed and alerted, so one noisy day doesn't flip it.</p>
-    <h3>Sector and industry breadth</h3>
-    <ul>
-      <li>Each group shows the share of its stocks above the 50 DMA; gold bars clear the ${minB}% "good breadth" line</li>
-      <li>Ranked by that breadth and by 1-month strength against the ${esc(BN)}; groups of one or two stocks are weighted toward the market</li>
-    </ul>`;
 })();
 </script>
 <script>

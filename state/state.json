@@ -1,91 +1,541 @@
 {
- "asof": "2026-12-14",
- "regime": "BEST",
+ "universe": "nifty500",
+ "asof": "2026-12-15",
+ "regime": "NEUTRAL",
  "watchlist": [
-  "KOTAKBANK",
-  "ICICIBANK",
+  "LTTS",
+  "INDHOTEL",
   "TECHM",
-  "AXISBANK",
-  "ETERNAL",
-  "DRREDDY",
-  "HCLTECH",
-  "INDIGO",
-  "BSE",
-  "HDFCBANK",
-  "SBIN",
-  "ULTRACEMCO",
-  "BHARTIARTL",
-  "APOLLOHOSP",
-  "ADANIPORTS"
- ],
- "prev_watchlist": [
-  "KOTAKBANK",
-  "TECHM",
-  "AXISBANK",
-  "ETERNAL",
-  "INDIGO",
+  "DLF",
+  "MANKIND",
   "ICICIBANK",
-  "DRREDDY",
+  "KOTAKBANK",
+  "MARICO",
+  "ACUTAAS",
+  "GROWW",
+  "PHOENIXLTD",
+  "AXISBANK",
+  "MCX",
+  "FORCEMOT",
+  "LAURUSLABS",
+  "DIVISLAB",
+  "NAVINFLUOR",
   "HCLTECH",
-  "SBIN",
-  "BSE",
-  "HDFCBANK",
-  "ULTRACEMCO",
-  "ADANIPORTS",
-  "BHARTIARTL",
-  "APOLLOHOSP"
+  "AUROPHARMA",
+  "PERSISTENT",
+  "WELSPUNLIV",
+  "ABDL",
+  "MEESHO",
+  "ATHERENERG",
+  "SANSERA",
+  "COFORGE",
+  "ITCHOTELS",
+  "EICHERMOT",
+  "AETHER",
+  "SONACOMS"
  ],
+ "prev_watchlist": null,
  "constituents": [
+  "360ONE",
+  "ABB",
+  "ACC",
+  "ACMESOLAR",
+  "AIAENG",
+  "APLAPOLLO",
+  "AUBANK",
+  "AWL",
+  "AADHARHFC",
+  "AARTIIND",
+  "AAVAS",
+  "ABBOTINDIA",
+  "ACE",
+  "ACUTAAS",
+  "ADANIENSOL",
   "ADANIENT",
+  "ADANIGREEN",
   "ADANIPORTS",
+  "ADANIPOWER",
+  "ATGL",
+  "ABCAPITAL",
+  "ABREL",
+  "ABSLAMC",
+  "CPPLUS",
+  "AEGISLOG",
+  "AEGISVOPAK",
+  "AETHER",
+  "AFCONS",
+  "AFFLE",
+  "AJANTPHARM",
+  "ALKEM",
+  "ABDL",
+  "ARE&M",
+  "AMBER",
+  "AMBUJACEM",
+  "ANANDRATHI",
+  "ANANTRAJ",
+  "ANGELONE",
+  "ANTHEM",
+  "ANURAS",
+  "APARINDS",
   "APOLLOHOSP",
+  "APOLLOTYRE",
+  "APTUS",
+  "ASAHIINDIA",
+  "ASHOKLEY",
   "ASIANPAINT",
+  "ASTERDM",
+  "ASTRAL",
+  "ATHERENERG",
+  "ATUL",
+  "AUROPHARMA",
+  "AIIL",
+  "AVANTIFEED",
+  "DMART",
   "AXISBANK",
+  "AZAD",
+  "BEML",
+  "BLS",
   "BSE",
+  "BAGMANE",
   "BAJAJ-AUTO",
   "BAJFINANCE",
   "BAJAJFINSV",
+  "BAJAJHLDNG",
+  "BAJAJHFL",
+  "BALKRISIND",
+  "BALRAMCHIN",
+  "BANDHANBNK",
+  "BANKBARODA",
+  "BANKINDIA",
+  "MAHABANK",
+  "BATAINDIA",
+  "BELRISE",
+  "BERGEPAINT",
+  "BHARATCOAL",
+  "BDL",
   "BEL",
+  "BHARATFORG",
+  "BHEL",
+  "BPCL",
   "BHARTIARTL",
+  "BHARTIHEXA",
+  "GROWW",
+  "BIOCON",
+  "BSOFT",
+  "BBOX",
+  "BLUESTARCO",
+  "BOSCHLTD",
+  "FIRSTCRY",
+  "BRIGADE",
+  "BRITANNIA",
+  "BIRET",
+  "CCL",
+  "CESC",
+  "CGPOWER",
+  "CIEINDIA",
+  "CRISIL",
+  "CANFINHOME",
+  "CANBK",
+  "CANHLIFE",
+  "CAPLIPOINT",
+  "CGCL",
+  "CARBORUNIV",
+  "CARTRADE",
+  "CASTROLIND",
+  "CEATLTD",
+  "CEMPRO",
+  "CENTRALBK",
+  "CDSL",
+  "CMPDI",
+  "CHAMBLFERT",
+  "CHENNPETRO",
+  "CHOICEIN",
+  "CHOLAHLDNG",
+  "CHOLAFIN",
   "CIPLA",
+  "CUB",
+  "CLEANMAX",
+  "CLEAN",
   "COALINDIA",
+  "COCHINSHIP",
+  "COFORGE",
+  "COHANCE",
+  "COLPAL",
+  "CAMS",
+  "CONCORDBIO",
+  "CONCOR",
+  "COROMANDEL",
+  "CRAFTSMAN",
+  "CREDITACC",
+  "CROMPTON",
+  "CUMMINSIND",
+  "CUPID",
+  "CYIENT",
+  "DLF",
+  "DOMS",
+  "DABUR",
+  "DALBHARAT",
+  "DATAPATTNS",
+  "DEEPAKFERT",
+  "DEEPAKNTR",
+  "DELHIVERY",
+  "DEVYANI",
+  "DIVISLAB",
+  "DIXON",
+  "LALPATHLAB",
   "DRREDDY",
+  "EIDPARRY",
+  "EIHOTEL",
+  "EMBASSY",
   "EICHERMOT",
+  "ELECON",
+  "ELGIEQUIP",
+  "EMAMILTD",
+  "EMCURE",
+  "EMMVEE",
+  "ENDURANCE",
+  "ENGINERSIN",
+  "ESCORTS",
   "ETERNAL",
+  "EXIDEIND",
+  "NYKAA",
+  "FEDERALBNK",
+  "FACT",
+  "FINCABLES",
+  "FSL",
+  "FIVESTAR",
+  "FORCEMOT",
+  "FORTIS",
+  "FRACTAL",
+  "GAIL",
+  "GVT&D",
+  "GMRAIRPORT",
+  "GABRIEL",
+  "GALLANTT",
+  "GRSE",
+  "GICRE",
+  "GILLETTE",
+  "GLAND",
+  "GLAXO",
+  "GLENMARK",
+  "MEDANTA",
+  "GPIL",
+  "GODFRYPHLP",
+  "GODREJCP",
+  "GODREJIND",
+  "GODREJPROP",
+  "GRANULES",
+  "GRAPHITE",
   "GRASIM",
+  "GRAVITA",
+  "GESHIP",
+  "FLUOROCHEM",
+  "GMDCLTD",
+  "HBLENGINE",
   "HCLTECH",
+  "HDBFS",
+  "HDFCAMC",
   "HDFCBANK",
   "HDFCLIFE",
+  "HEGAM",
+  "HFCL",
+  "HAVELLS",
+  "HEROMOTOCO",
+  "HEXT",
+  "HSCL",
   "HINDALCO",
+  "HAL",
+  "HINDCOPPER",
+  "HINDPETRO",
   "HINDUNILVR",
+  "HINDZINC",
+  "POWERINDIA",
+  "HOMEFIRST",
+  "HONASA",
+  "HONAUT",
+  "HUDCO",
+  "HYUNDAI",
   "ICICIBANK",
+  "ICICILIFE",
+  "ICICIGI",
+  "ICICIAMC",
+  "IDBI",
+  "IDFCFIRSTB",
+  "IFCI",
+  "IIFL",
+  "INOXINDIA",
+  "IRB",
+  "IRCON",
+  "ITCHOTELS",
   "ITC",
+  "ITI",
+  "INDIACEM",
+  "INDIAMART",
+  "INDIANB",
+  "IEX",
+  "INDHOTEL",
+  "IOC",
+  "IOB",
+  "IRCTC",
+  "IRFC",
+  "IREDA",
+  "IGL",
+  "INDUSTOWER",
+  "INDUSINDBK",
+  "NAUKRI",
   "INFY",
+  "INOXWIND",
+  "INTELLECT",
   "INDIGO",
+  "IGIL",
+  "IKS",
+  "IPCALAB",
+  "JKCEMENT",
+  "JBMA",
+  "JKTYRE",
+  "JMFINANCIL",
+  "JSWCEMENT",
+  "JSWENERGY",
+  "JSWINFRA",
   "JSWSTEEL",
+  "JAINREC",
+  "JPPOWER",
+  "J&KBANK",
+  "JINDALSAW",
+  "JSL",
+  "JINDALSTEL",
   "JIOFIN",
+  "JUBLFOOD",
+  "JUBLINGREA",
+  "JWL",
+  "JYOTICNC",
+  "KPRMILL",
+  "KEI",
+  "KPITTECH",
+  "KSB",
+  "KAJARIACER",
+  "KPIL",
+  "KALYANKJIL",
+  "KARURVYSYA",
+  "KAYNES",
+  "KEC",
+  "KFINTECH",
+  "KIRLOSBROS",
+  "KIRLOSENG",
   "KOTAKBANK",
+  "KIMS",
+  "LTF",
+  "LTTS",
+  "LGEINDIA",
+  "LICHSGFIN",
+  "LTFOODS",
+  "LTM",
   "LT",
+  "LAURUSLABS",
+  "LEMONTREE",
+  "LENSKART",
+  "LICI",
+  "LINDEINDIA",
+  "LLOYDSME",
+  "LODHA",
+  "LUPIN",
+  "MMTC",
+  "MRF",
+  "MTARTECH",
+  "MGL",
+  "M&MFIN",
   "M&M",
+  "MANAPPURAM",
+  "MRPL",
+  "MANKIND",
+  "MARICO",
   "MARUTI",
+  "MFSL",
   "MAXHEALTH",
+  "MAZDOCK",
+  "MEESHO",
+  "MINDACORP",
+  "MSUMI",
+  "MOTILALOFS",
+  "MPHASIS",
+  "MCX",
+  "MUTHOOTFIN",
+  "NATCOPHARM",
+  "NBCC",
+  "NCC",
+  "NHPC",
+  "NLCINDIA",
+  "NMDC",
+  "NSLNISP",
+  "NTPCGREEN",
   "NTPC",
+  "NH",
+  "NATIONALUM",
+  "NAVA",
+  "NAVINFLUOR",
   "NESTLEIND",
+  "NETWEB",
+  "NEULANDLAB",
+  "NAM-INDIA",
+  "NUVAMA",
+  "NUVOCO",
+  "OBEROIRLTY",
   "ONGC",
+  "OIL",
+  "OLAELEC",
+  "OLECTRA",
+  "PAYTM",
+  "ONESOURCE",
+  "OFSS",
+  "POLICYBZR",
+  "PCBL",
+  "PGEL",
+  "PIIND",
+  "PNBHOUSING",
+  "PTCIL",
+  "PVRINOX",
+  "PAGEIND",
+  "PARADEEP",
+  "PATANJALI",
+  "PERSISTENT",
+  "PETRONET",
+  "PHOENIXLTD",
+  "PWL",
+  "PIDILITIND",
+  "PINELABS",
+  "PIRAMALFIN",
+  "PPLPHARMA",
+  "POLYMED",
+  "POLYCAB",
+  "POONAWALLA",
+  "PFC",
   "POWERGRID",
+  "PREMIERENE",
+  "PRESTIGE",
+  "PFOCUS",
+  "PRIVISCL",
+  "PNB",
+  "RRKABEL",
+  "RBLBANK",
+  "RECLTD",
+  "RHIM",
+  "RITES",
+  "RADICO",
+  "RVNL",
+  "RAILTEL",
+  "RAINBOW",
+  "RKFORGE",
+  "REDINGTON",
   "RELIANCE",
+  "RPOWER",
+  "RUBICON",
+  "SBICARD",
   "SBILIFE",
+  "SJVN",
+  "SHRIPISTON",
+  "SRF",
+  "SAGILITY",
+  "SAILIFE",
+  "SAMMAANCAP",
+  "MOTHERSON",
+  "SANSERA",
+  "SARDAEN",
+  "SCHAEFFLER",
+  "SCHNEIDER",
+  "SCI",
+  "SHREECEM",
   "SHRIRAMFIN",
+  "SHYAMMETL",
+  "ENRIN",
+  "SIEMENS",
+  "SIGNATURE",
+  "SOBHA",
+  "SOLARINDS",
+  "SONACOMS",
+  "STARHEALTH",
   "SBIN",
+  "SAIL",
+  "STLTECH",
+  "SUMICHEM",
   "SUNPHARMA",
+  "SUNTV",
+  "SUNDARMFIN",
+  "SUPREMEIND",
+  "SUZLON",
+  "SWANCORP",
+  "SWIGGY",
+  "SYNGENE",
+  "SYRMA",
+  "TBOTEK",
+  "TDPOWERSYS",
+  "TVSMOTOR",
+  "TATACAP",
+  "TATACHEM",
+  "TATACOMM",
   "TCS",
   "TATACONSUM",
+  "TATAELXSI",
+  "TATAINVEST",
+  "TMCV",
   "TMPV",
+  "TATAPOWER",
   "TATASTEEL",
+  "TATATECH",
+  "TTML",
   "TECHM",
+  "TECHNOE",
+  "TEGA",
+  "TEJASNET",
+  "TENNIND",
+  "THANGAMAYL",
+  "NIACL",
+  "RAMCOCEM",
+  "THERMAX",
+  "TIMKEN",
+  "TITAGARH",
   "TITAN",
+  "TORNTPHARM",
+  "TORNTPOWER",
+  "TARIL",
   "TRENT",
-  "ULTRACEMCO"
+  "TRIDENT",
+  "TRITURBINE",
+  "TIINDIA",
+  "UCOBANK",
+  "UNOMINDA",
+  "UPL",
+  "UTIAMC",
+  "ULTRACEMCO",
+  "UNIONBANK",
+  "UBL",
+  "UNITDSPR",
+  "URBANCO",
+  "USHAMART",
+  "VTL",
+  "VBL",
+  "VAML",
+  "VISL",
+  "VEDL",
+  "VOGL",
+  "VEDPOWER",
+  "VIJAYA",
+  "VMM",
+  "IDEA",
+  "VOLTAS",
+  "WAAREEENER",
+  "WELCORP",
+  "WELSPUNLIV",
+  "WHIRLPOOL",
+  "WIPRO",
+  "WOCKPHARMA",
+  "YESBANK",
+  "ZFCVINDIA",
+  "ZEEL",
+  "ZENTEC",
+  "ZENSARTECH",
+  "ZYDUSLIFE",
+  "ZYDUSWELL",
+  "ECLERX"
  ],
  "fundamentals": {
   "KOTAKBANK": {
@@ -1272,6 +1722,1981 @@
    "pledge_source": "NSE pledge disclosures",
    "checked": "2026-12-12",
    "v": 2
+  },
+  "LTTS": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.09,
+     "display": "0.09",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 7.6,
+     "display": "7.6%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 1279.0,
+     "display": "₹1,279 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 1.8,
+     "display": "1.8%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 6,
+     "display": "6/9",
+     "status": "pass",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 47489.0,
+     "display": "₹47,489 Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 4,
+   "failed": 2,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "PARTIAL",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": false,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": true,
+    "Current ratio improving": true,
+    "No new shares issued": false,
+    "Gross margin improving": false,
+    "Asset turnover improving": true
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
+  },
+  "INDHOTEL": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.22,
+     "display": "0.22",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 18.6,
+     "display": "18.6%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 2084.0,
+     "display": "₹2,084 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 27.6,
+     "display": "27.6%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 6,
+     "display": "6/9",
+     "status": "pass",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 129732.0,
+     "display": "₹1.30 L Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 6,
+   "failed": 0,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "STRONG*",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": false,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": true,
+    "Current ratio improving": true,
+    "No new shares issued": true,
+    "Gross margin improving": false,
+    "Asset turnover improving": false
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
+  },
+  "DLF": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.01,
+     "display": "0.01",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 11.3,
+     "display": "11.3%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 4415.0,
+     "display": "₹4,415 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 29.4,
+     "display": "29.4%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 5,
+     "display": "5/9",
+     "status": "fail",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 200562.0,
+     "display": "₹2.01 L Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 4,
+   "failed": 2,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "PARTIAL",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": false,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": true,
+    "Current ratio improving": false,
+    "No new shares issued": true,
+    "Gross margin improving": false,
+    "Asset turnover improving": false
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
+  },
+  "MANKIND": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.39,
+     "display": "0.39",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 17.7,
+     "display": "17.7%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 1913.0,
+     "display": "₹1,913 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 14.3,
+     "display": "14.3%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 6,
+     "display": "6/9",
+     "status": "pass",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 116576.0,
+     "display": "₹1.17 L Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 5,
+   "failed": 1,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "PARTIAL",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": false,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": true,
+    "Current ratio improving": false,
+    "No new shares issued": true,
+    "Gross margin improving": true,
+    "Asset turnover improving": false
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
+  },
+  "MARICO": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.13,
+     "display": "0.13",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 11.8,
+     "display": "11.8%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 1762.0,
+     "display": "₹1,762 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 10.6,
+     "display": "10.6%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 4,
+     "display": "4/8 (adj.)",
+     "status": "fail",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 123967.0,
+     "display": "₹1.24 L Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 3,
+   "failed": 3,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "WEAK",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": false,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": null,
+    "Current ratio improving": false,
+    "No new shares issued": false,
+    "Gross margin improving": false,
+    "Asset turnover improving": true
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
+  },
+  "ACUTAAS": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.02,
+     "display": "0.02",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 29.4,
+     "display": "29.4%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 356.0,
+     "display": "₹356 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 62.3,
+     "display": "62.3%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 5,
+     "display": "5/8 (adj.)",
+     "status": "fail",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 34302.0,
+     "display": "₹34,302 Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 5,
+   "failed": 1,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "PARTIAL",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": true,
+    "Cash flow above net profit": false,
+    "Long-term debt ratio falling": null,
+    "Current ratio improving": false,
+    "No new shares issued": true,
+    "Gross margin improving": true,
+    "Asset turnover improving": false
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
+  },
+  "GROWW": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": null,
+     "display": "N/A (lender)",
+     "status": "na",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": null,
+     "display": "no data",
+     "status": "check",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 2083.0,
+     "display": "₹2,083 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": null,
+     "display": "no data",
+     "status": "check",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 1,
+     "display": "1/5 (adj.)",
+     "status": "fail",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 145448.0,
+     "display": "₹1.45 L Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 2,
+   "failed": 1,
+   "to_check": 3,
+   "applicable": 6,
+   "verdict": "PARTIAL",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": false,
+    "Return on assets improving": null,
+    "Cash flow above net profit": false,
+    "Long-term debt ratio falling": null,
+    "Current ratio improving": null,
+    "No new shares issued": false,
+    "Gross margin improving": false,
+    "Asset turnover improving": null
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
+  },
+  "PHOENIXLTD": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.48,
+     "display": "0.48",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 18.4,
+     "display": "18.4%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 1224.0,
+     "display": "₹1,224 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": -2.9,
+     "display": "-2.9%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 7,
+     "display": "7/9",
+     "status": "pass",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 82447.0,
+     "display": "₹82,447 Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 5,
+   "failed": 1,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "PARTIAL",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": true,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": false,
+    "Current ratio improving": true,
+    "No new shares issued": true,
+    "Gross margin improving": false,
+    "Asset turnover improving": true
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
+  },
+  "MCX": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": null,
+     "display": "N/A (lender)",
+     "status": "na",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 67.9,
+     "display": "67.9%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 1332.0,
+     "display": "₹1,332 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 107.5,
+     "display": "107.5%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 7,
+     "display": "7/9",
+     "status": "pass",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": null,
+     "display": "no data",
+     "status": "check",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 4,
+   "failed": 0,
+   "to_check": 2,
+   "applicable": 6,
+   "verdict": "STRONG*",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": true,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": false,
+    "Current ratio improving": false,
+    "No new shares issued": true,
+    "Gross margin improving": true,
+    "Asset turnover improving": true
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
+  },
+  "FORCEMOT": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.0,
+     "display": "0.00",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 21.7,
+     "display": "21.7%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 1212.0,
+     "display": "₹1,212 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 108.5,
+     "display": "108.5%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 8,
+     "display": "8/9",
+     "status": "pass",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 33922.0,
+     "display": "₹33,922 Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 6,
+   "failed": 0,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "STRONG*",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": true,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": true,
+    "Current ratio improving": true,
+    "No new shares issued": true,
+    "Gross margin improving": true,
+    "Asset turnover improving": false
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
+  },
+  "LAURUSLABS": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.48,
+     "display": "0.48",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 3.8,
+     "display": "3.8%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 889.0,
+     "display": "₹889 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 4.0,
+     "display": "4.0%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 8,
+     "display": "8/9",
+     "status": "pass",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 152719.0,
+     "display": "₹1.53 L Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 4,
+   "failed": 2,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "PARTIAL",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": true,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": true,
+    "Current ratio improving": true,
+    "No new shares issued": false,
+    "Gross margin improving": true,
+    "Asset turnover improving": true
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
+  },
+  "DIVISLAB": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.0,
+     "display": "0.00",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 11.0,
+     "display": "11.0%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 2568.0,
+     "display": "₹2,568 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 12.1,
+     "display": "12.1%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 6,
+     "display": "6/9",
+     "status": "pass",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 342985.0,
+     "display": "₹3.43 L Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 4,
+   "failed": 2,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "PARTIAL",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": true,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": false,
+    "Current ratio improving": false,
+    "No new shares issued": true,
+    "Gross margin improving": true,
+    "Asset turnover improving": false
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
+  },
+  "NAVINFLUOR": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.32,
+     "display": "0.32",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 16.5,
+     "display": "16.5%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 664.0,
+     "display": "₹664 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 20.9,
+     "display": "20.9%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 8,
+     "display": "8/9",
+     "status": "pass",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 60448.0,
+     "display": "₹60,448 Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 6,
+   "failed": 0,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "STRONG*",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": true,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": true,
+    "Current ratio improving": true,
+    "No new shares issued": false,
+    "Gross margin improving": true,
+    "Asset turnover improving": true
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
+  },
+  "AUROPHARMA": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.21,
+     "display": "0.21",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 10.7,
+     "display": "10.7%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 3505.0,
+     "display": "₹3,505 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 22.1,
+     "display": "22.1%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 6,
+     "display": "6/9",
+     "status": "pass",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 110306.0,
+     "display": "₹1.10 L Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 5,
+   "failed": 1,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "PARTIAL",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": false,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": true,
+    "Current ratio improving": false,
+    "No new shares issued": true,
+    "Gross margin improving": true,
+    "Asset turnover improving": false
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
+  },
+  "PERSISTENT": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.06,
+     "display": "0.06",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 20.9,
+     "display": "20.9%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 1865.0,
+     "display": "₹1,865 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 26.5,
+     "display": "26.5%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 5,
+     "display": "5/8 (adj.)",
+     "status": "fail",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 105446.0,
+     "display": "₹1.05 L Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 5,
+   "failed": 1,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "PARTIAL",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": true,
+    "Cash flow above net profit": false,
+    "Long-term debt ratio falling": null,
+    "Current ratio improving": true,
+    "No new shares issued": false,
+    "Gross margin improving": true,
+    "Asset turnover improving": false
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
+  },
+  "WELSPUNLIV": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.47,
+     "display": "0.47",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 5.7,
+     "display": "5.7%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 204.0,
+     "display": "₹204 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 0.9,
+     "display": "0.9%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 4,
+     "display": "4/9",
+     "status": "fail",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 27405.0,
+     "display": "₹27,405 Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 3,
+   "failed": 3,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "WEAK",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": false,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": true,
+    "Current ratio improving": false,
+    "No new shares issued": false,
+    "Gross margin improving": false,
+    "Asset turnover improving": false
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
+  },
+  "ABDL": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.69,
+     "display": "0.69",
+     "status": "fail",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 7.4,
+     "display": "7.4%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 228.0,
+     "display": "₹228 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 422.6,
+     "display": "422.6%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 5,
+     "display": "5/9",
+     "status": "fail",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 22332.0,
+     "display": "₹22,332 Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 3,
+   "failed": 3,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "WEAK",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": false,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": false,
+    "Current ratio improving": false,
+    "No new shares issued": true,
+    "Gross margin improving": true,
+    "Asset turnover improving": false
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
+  },
+  "MEESHO": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.01,
+     "display": "0.01",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 30.1,
+     "display": "30.1%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": -1358.0,
+     "display": "Loss ₹1,358 Cr",
+     "status": "fail",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": null,
+     "display": "loss in latest year",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 4,
+     "display": "4/8 (adj.)",
+     "status": "fail",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 120012.0,
+     "display": "₹1.20 L Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 3,
+   "failed": 3,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "WEAK",
+   "piotroski_tests": {
+    "Return on assets positive": false,
+    "Operating cash flow positive": false,
+    "Return on assets improving": true,
+    "Cash flow above net profit": false,
+    "Long-term debt ratio falling": true,
+    "Current ratio improving": true,
+    "No new shares issued": false,
+    "Gross margin improving": null,
+    "Asset turnover improving": true
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
+  },
+  "ATHERENERG": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.26,
+     "display": "0.26",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 27.2,
+     "display": "27.2%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": -517.0,
+     "display": "Loss ₹517 Cr",
+     "status": "fail",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": null,
+     "display": "loss in latest year",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 5,
+     "display": "5/9",
+     "status": "fail",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 81899.0,
+     "display": "₹81,899 Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 3,
+   "failed": 3,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "WEAK",
+   "piotroski_tests": {
+    "Return on assets positive": false,
+    "Operating cash flow positive": true,
+    "Return on assets improving": true,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": false,
+    "Current ratio improving": true,
+    "No new shares issued": false,
+    "Gross margin improving": true,
+    "Asset turnover improving": false
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
+  },
+  "SANSERA": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.19,
+     "display": "0.19",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 14.8,
+     "display": "14.8%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 324.0,
+     "display": "₹324 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 30.4,
+     "display": "30.4%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 6,
+     "display": "6/9",
+     "status": "pass",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 33803.0,
+     "display": "₹33,803 Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 5,
+   "failed": 1,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "PARTIAL",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": true,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": true,
+    "Current ratio improving": false,
+    "No new shares issued": false,
+    "Gross margin improving": true,
+    "Asset turnover improving": false
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
+  },
+  "COFORGE": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.08,
+     "display": "0.08",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 26.9,
+     "display": "26.9%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 1556.0,
+     "display": "₹1,556 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 30.9,
+     "display": "30.9%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 5,
+     "display": "5/9",
+     "status": "fail",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 101317.0,
+     "display": "₹1.01 L Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 5,
+   "failed": 1,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "PARTIAL",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": true,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": false,
+    "Current ratio improving": false,
+    "No new shares issued": false,
+    "Gross margin improving": true,
+    "Asset turnover improving": false
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
+  },
+  "ITCHOTELS": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.01,
+     "display": "0.01",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": null,
+     "display": "no data",
+     "status": "check",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 817.0,
+     "display": "₹817 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": null,
+     "display": "no data",
+     "status": "check",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 8,
+     "display": "8/9",
+     "status": "pass",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 41910.0,
+     "display": "₹41,910 Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 4,
+   "failed": 0,
+   "to_check": 3,
+   "applicable": 7,
+   "verdict": "STRONG*",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": true,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": true,
+    "Current ratio improving": false,
+    "No new shares issued": true,
+    "Gross margin improving": true,
+    "Asset turnover improving": true
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
+  },
+  "EICHERMOT": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.02,
+     "display": "0.02",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 17.5,
+     "display": "17.5%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 5515.0,
+     "display": "₹5,515 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 23.7,
+     "display": "23.7%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 6,
+     "display": "6/9",
+     "status": "pass",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 232267.0,
+     "display": "₹2.32 L Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 6,
+   "failed": 0,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "STRONG*",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": false,
+    "Cash flow above net profit": false,
+    "Long-term debt ratio falling": true,
+    "Current ratio improving": true,
+    "No new shares issued": true,
+    "Gross margin improving": false,
+    "Asset turnover improving": true
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
+  },
+  "AETHER": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.19,
+     "display": "0.19",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 20.2,
+     "display": "20.2%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 219.0,
+     "display": "₹219 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 18.9,
+     "display": "18.9%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 6,
+     "display": "6/8 (adj.)",
+     "status": "pass",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 25088.0,
+     "display": "₹25,088 Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 6,
+   "failed": 0,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "STRONG*",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": true,
+    "Cash flow above net profit": false,
+    "Long-term debt ratio falling": null,
+    "Current ratio improving": false,
+    "No new shares issued": true,
+    "Gross margin improving": true,
+    "Asset turnover improving": true
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
+  },
+  "SONACOMS": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.07,
+     "display": "0.07",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 18.8,
+     "display": "18.8%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 640.0,
+     "display": "₹640 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 17.4,
+     "display": "17.4%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 5,
+     "display": "5/9",
+     "status": "fail",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 62524.0,
+     "display": "₹62,524 Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 5,
+   "failed": 1,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "PARTIAL",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": false,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": true,
+    "Current ratio improving": false,
+    "No new shares issued": true,
+    "Gross margin improving": false,
+    "Asset turnover improving": false
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-15",
+   "v": 2
   }
  },
  "alerts_log": [
@@ -1533,23 +3958,45 @@
    "title": "Close: BEST TIME FOR SWINGS · 86% above 50 DMA",
    "text": "*VESTORA ANALYST — 14 Dec 2026 close*\n🟢 Mode: *BEST TIME FOR SWINGS* (score 62)\nNifty 50 above 50 DMA: *43/50 (86%)* ▲0 pts in 5 days\nAbove 200 DMA: 37/50 (74%)\nStrong sectors: Healthcare 5/5, IT 4/4, FMCG 4/4\nWatchlist (15): KOTAKBANK, ICICIBANK, TECHM, AXISBANK, ETERNAL, DRREDDY, HCLTECH, INDIGO, BSE, HDFCBANK, SBIN, ULTRACEMCO\nDashboard: https://vestorawealth.github.io/vestora-analyst/",
    "sent": false
+  },
+  {
+   "date": "2026-12-15",
+   "type": "welcome",
+   "title": "Analyser started",
+   "text": "*VESTORA ANALYST* · 15 Dec 2026\n✅ Analyser is live. You'll get alerts here.\n\n⚪ Market mode: *NEUTRAL — WAIT*\nNifty 500 above 50 DMA: *292/499 (58%)* ▼3 pts in 5 days\nAbove 200 DMA: 242/493 (49%)\nSwing score: *61/100*\nNifty 500: 24,200 (-0.09%), above 50 DMA\n\nStrong sectors: Healthcare 39/44, Textiles 4/5, Auto 33/40\nWatchlist (30): LTTS, INDHOTEL, TECHM, DLF, MANKIND, ICICIBANK, KOTAKBANK, MARICO, ACUTAAS, GROWW, PHOENIXLTD, AXISBANK and 18 more\n\nDashboard: https://vestorawealth.github.io/vestora-analyst/",
+   "sent": false
   }
  ],
  "first_seen": {
-  "KOTAKBANK": "2026-11-06",
-  "ADANIPORTS": "2026-11-06",
-  "ETERNAL": "2026-11-06",
-  "TECHM": "2026-11-06",
-  "HCLTECH": "2026-11-06",
-  "ICICIBANK": "2026-11-06",
-  "BHARTIARTL": "2026-11-11",
-  "INDIGO": "2026-11-12",
-  "DRREDDY": "2026-11-18",
-  "BSE": "2026-11-25",
-  "APOLLOHOSP": "2026-11-25",
-  "ULTRACEMCO": "2026-12-01",
-  "AXISBANK": "2026-12-04",
-  "HDFCBANK": "2026-12-11",
-  "SBIN": "2026-12-11"
+  "LTTS": "2026-12-15",
+  "INDHOTEL": "2026-12-15",
+  "TECHM": "2026-12-15",
+  "DLF": "2026-12-15",
+  "MANKIND": "2026-12-15",
+  "ICICIBANK": "2026-12-15",
+  "KOTAKBANK": "2026-12-15",
+  "MARICO": "2026-12-15",
+  "ACUTAAS": "2026-12-15",
+  "GROWW": "2026-12-15",
+  "PHOENIXLTD": "2026-12-15",
+  "AXISBANK": "2026-12-15",
+  "MCX": "2026-12-15",
+  "FORCEMOT": "2026-12-15",
+  "LAURUSLABS": "2026-12-15",
+  "DIVISLAB": "2026-12-15",
+  "NAVINFLUOR": "2026-12-15",
+  "HCLTECH": "2026-12-15",
+  "AUROPHARMA": "2026-12-15",
+  "PERSISTENT": "2026-12-15",
+  "WELSPUNLIV": "2026-12-15",
+  "ABDL": "2026-12-15",
+  "MEESHO": "2026-12-15",
+  "ATHERENERG": "2026-12-15",
+  "SANSERA": "2026-12-15",
+  "COFORGE": "2026-12-15",
+  "ITCHOTELS": "2026-12-15",
+  "EICHERMOT": "2026-12-15",
+  "AETHER": "2026-12-15",
+  "SONACOMS": "2026-12-15"
  }
 }

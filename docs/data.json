@@ -5916,7 +5916,7 @@
     "SAGILITY",
     "IKS"
    ],
-   "sector": "IT",
+   "sector": "Consumer Services",
    "leaders": [
     "PWL"
    ],
@@ -26511,10 +26511,10 @@
    "sent": false
   }
  ],
- "generated_at": "17 Dec 2026, 10:09 PM IST",
+ "generated_at": "17 Dec 2026, 10:50 PM IST",
  "sources": {
   "prices": "Yahoo Finance (daily, adjusted)",
-  "constituents": "https://nsearchives.nseindia.com/content/indices/ind_nifty500list.csv",
+  "constituents": "https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv",
   "benchmark": "^CRSLDX",
   "fundamentals": "Yahoo Finance annual reports; promoter pledge from NSE",
   "demo": false

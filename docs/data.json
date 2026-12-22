@@ -5077,7 +5077,7 @@
     "REDINGTON",
     "ECLERX"
    ],
-   "sector": "IT",
+   "sector": "Services",
    "leaders": [
     "BBOX",
     "FSL"
@@ -26487,7 +26487,7 @@
    "sent": false
   }
  ],
- "generated_at": "22 Dec 2026, 11:06 PM IST",
+ "generated_at": "22 Dec 2026, 11:44 PM IST",
  "sources": {
   "prices": "Yahoo Finance (daily, adjusted)",
   "constituents": "https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv",

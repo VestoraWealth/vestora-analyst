@@ -1,8 +1,50 @@
 {
  "universe": "nifty500",
- "asof": "2026-12-22",
+ "asof": "2026-12-23",
  "regime": "NEUTRAL",
  "watchlist": [
+  "LTTS",
+  "GROWW",
+  "COFORGE",
+  "ITCHOTELS",
+  "ANGELONE",
+  "MCX",
+  "SONACOMS",
+  "KOTAKBANK",
+  "ICICIBANK",
+  "PHOENIXLTD",
+  "FORCEMOT",
+  "360ONE",
+  "ASAHIINDIA",
+  "WELSPUNLIV",
+  "MEESHO",
+  "CUPID",
+  "LAURUSLABS",
+  "TECHM",
+  "DLF",
+  "SAILIFE",
+  "INDHOTEL",
+  "BOSCHLTD",
+  "GLENMARK",
+  "ACUTAAS",
+  "DIVISLAB",
+  "ANURAS",
+  "EICHERMOT",
+  "NAVINFLUOR",
+  "IGIL",
+  "KPRMILL",
+  "FLUOROCHEM",
+  "ETERNAL",
+  "EIHOTEL",
+  "AETHER",
+  "PRESTIGE",
+  "INDIGO",
+  "LODHA",
+  "PRIVISCL",
+  "FSL",
+  "GESHIP"
+ ],
+ "prev_watchlist": [
   "COFORGE",
   "TECHM",
   "KOTAKBANK",
@@ -43,48 +85,6 @@
   "ANURAS",
   "HONASA",
   "KPRMILL"
- ],
- "prev_watchlist": [
-  "LTTS",
-  "ACUTAAS",
-  "ITCHOTELS",
-  "TECHM",
-  "INDHOTEL",
-  "KOTAKBANK",
-  "SONACOMS",
-  "PNB",
-  "MANKIND",
-  "DLF",
-  "MEESHO",
-  "MARICO",
-  "360ONE",
-  "NAVINFLUOR",
-  "ATHERENERG",
-  "ICICIBANK",
-  "NYKAA",
-  "PERSISTENT",
-  "ASAHIINDIA",
-  "PPLPHARMA",
-  "CYIENT",
-  "AUROPHARMA",
-  "ANGELONE",
-  "FORCEMOT",
-  "WELSPUNLIV",
-  "EMCURE",
-  "COFORGE",
-  "GROWW",
-  "GLENMARK",
-  "DIVISLAB",
-  "DRREDDY",
-  "RKFORGE",
-  "SAILIFE",
-  "MCX",
-  "KALYANKJIL",
-  "LAURUSLABS",
-  "ETERNAL",
-  "KPRMILL",
-  "PHOENIXLTD",
-  "UNOMINDA"
  ],
  "constituents": [
   "360ONE",
@@ -1155,8 +1155,8 @@
     {
      "key": "sales",
      "label": "Sales growth (3Y CAGR)",
-     "value": 15.6,
-     "display": "15.6%",
+     "value": 16.0,
+     "display": "16.0%",
      "status": "pass",
      "rule": "15%+"
     },
@@ -1195,8 +1195,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 225041.0,
-     "display": "₹2.25 L Cr",
+     "value": 209284.0,
+     "display": "₹2.09 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -1218,7 +1218,7 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-12",
+   "checked": "2026-12-23",
    "v": 2
   },
   "DRREDDY": {
@@ -3565,8 +3565,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 232267.0,
-     "display": "₹2.32 L Cr",
+     "value": 230730.0,
+     "display": "₹2.31 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -3588,7 +3588,7 @@
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-15",
+   "checked": "2026-12-23",
    "v": 2
   },
   "AETHER": {
@@ -3604,8 +3604,8 @@
     {
      "key": "sales",
      "label": "Sales growth (3Y CAGR)",
-     "value": 20.2,
-     "display": "20.2%",
+     "value": 21.2,
+     "display": "21.2%",
      "status": "pass",
      "rule": "15%+"
     },
@@ -3636,25 +3636,25 @@
     {
      "key": "piotroski",
      "label": "Piotroski score",
-     "value": 6,
-     "display": "6/8 (adj.)",
-     "status": "pass",
+     "value": 5,
+     "display": "5/8 (adj.)",
+     "status": "fail",
      "rule": "6+ of 9"
     },
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 25088.0,
-     "display": "₹25,088 Cr",
+     "value": 26745.0,
+     "display": "₹26,745 Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
    ],
-   "passed": 6,
-   "failed": 0,
+   "passed": 5,
+   "failed": 1,
    "to_check": 1,
    "applicable": 7,
-   "verdict": "STRONG*",
+   "verdict": "PARTIAL",
    "piotroski_tests": {
     "Return on assets positive": true,
     "Operating cash flow positive": true,
@@ -3663,11 +3663,11 @@
     "Long-term debt ratio falling": null,
     "Current ratio improving": false,
     "No new shares issued": true,
-    "Gross margin improving": true,
+    "Gross margin improving": false,
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-15",
+   "checked": "2026-12-23",
    "v": 2
   },
   "SONACOMS": {
@@ -5170,16 +5170,720 @@
    "pledge_source": "NSE pledge disclosures",
    "checked": "2026-12-22",
    "v": 2
+  },
+  "BOSCHLTD": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.01,
+     "display": "0.01",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 10.3,
+     "display": "10.3%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 2773.0,
+     "display": "₹2,773 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 24.8,
+     "display": "24.8%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 5,
+     "display": "5/9",
+     "status": "fail",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 192904.0,
+     "display": "₹1.93 L Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 4,
+   "failed": 2,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "PARTIAL",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": true,
+    "Cash flow above net profit": false,
+    "Long-term debt ratio falling": false,
+    "Current ratio improving": true,
+    "No new shares issued": true,
+    "Gross margin improving": false,
+    "Asset turnover improving": false
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-23",
+   "v": 2
+  },
+  "IGIL": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.1,
+     "display": "0.10",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 29.0,
+     "display": "29.0%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 427.0,
+     "display": "₹427 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 20.9,
+     "display": "20.9%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 6,
+     "display": "6/8 (adj.)",
+     "status": "pass",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 20504.0,
+     "display": "₹20,504 Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 6,
+   "failed": 0,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "STRONG*",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": false,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": null,
+    "Current ratio improving": true,
+    "No new shares issued": true,
+    "Gross margin improving": true,
+    "Asset turnover improving": false
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-23",
+   "v": 2
+  },
+  "FLUOROCHEM": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.29,
+     "display": "0.29",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": -4.2,
+     "display": "-4.2%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 577.0,
+     "display": "₹577 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": -24.3,
+     "display": "-24.3%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 5,
+     "display": "5/9",
+     "status": "fail",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 61672.0,
+     "display": "₹61,672 Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 3,
+   "failed": 3,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "WEAK",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": false,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": false,
+    "Current ratio improving": true,
+    "No new shares issued": true,
+    "Gross margin improving": false,
+    "Asset turnover improving": false
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-23",
+   "v": 2
+  },
+  "EIHOTEL": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.05,
+     "display": "0.05",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 13.3,
+     "display": "13.3%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 628.0,
+     "display": "₹628 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 25.9,
+     "display": "25.9%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 4,
+     "display": "4/8 (adj.)",
+     "status": "fail",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 21963.0,
+     "display": "₹21,963 Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 4,
+   "failed": 2,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "PARTIAL",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": false,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": null,
+    "Current ratio improving": false,
+    "No new shares issued": true,
+    "Gross margin improving": false,
+    "Asset turnover improving": false
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-23",
+   "v": 2
+  },
+  "PRESTIGE": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 1.09,
+     "display": "1.09",
+     "status": "fail",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 15.1,
+     "display": "15.1%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 1196.0,
+     "display": "₹1,196 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 8.3,
+     "display": "8.3%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 6,
+     "display": "6/9",
+     "status": "pass",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 72251.0,
+     "display": "₹72,251 Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 4,
+   "failed": 2,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "PARTIAL",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": true,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": false,
+    "Current ratio improving": false,
+    "No new shares issued": true,
+    "Gross margin improving": false,
+    "Asset turnover improving": true
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-23",
+   "v": 2
+  },
+  "LODHA": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.42,
+     "display": "0.42",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 20.8,
+     "display": "20.8%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 3428.0,
+     "display": "₹3,428 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 91.7,
+     "display": "91.7%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 5,
+     "display": "5/9",
+     "status": "fail",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 124707.0,
+     "display": "₹1.25 L Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 5,
+   "failed": 1,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "PARTIAL",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": true,
+    "Cash flow above net profit": false,
+    "Long-term debt ratio falling": false,
+    "Current ratio improving": true,
+    "No new shares issued": false,
+    "Gross margin improving": false,
+    "Asset turnover improving": true
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-23",
+   "v": 2
+  },
+  "PRIVISCL": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.72,
+     "display": "0.72",
+     "status": "fail",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 16.8,
+     "display": "16.8%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 328.0,
+     "display": "₹328 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 145.2,
+     "display": "145.2%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 9,
+     "display": "9/9",
+     "status": "pass",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 16228.0,
+     "display": "₹16,228 Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 5,
+   "failed": 1,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "PARTIAL",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": true,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": true,
+    "Current ratio improving": true,
+    "No new shares issued": true,
+    "Gross margin improving": true,
+    "Asset turnover improving": true
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-23",
+   "v": 2
+  },
+  "FSL": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.67,
+     "display": "0.67",
+     "status": "fail",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 16.6,
+     "display": "16.6%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 674.0,
+     "display": "₹674 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 9.5,
+     "display": "9.5%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 5,
+     "display": "5/9",
+     "status": "fail",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 20788.0,
+     "display": "₹20,788 Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 3,
+   "failed": 3,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "WEAK",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": false,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": true,
+    "Current ratio improving": false,
+    "No new shares issued": false,
+    "Gross margin improving": true,
+    "Asset turnover improving": false
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-23",
+   "v": 2
+  },
+  "GESHIP": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.06,
+     "display": "0.06",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": -1.7,
+     "display": "-1.7%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 2943.0,
+     "display": "₹2,943 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 4.5,
+     "display": "4.5%",
+     "status": "fail",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 7,
+     "display": "7/9",
+     "status": "pass",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 21297.0,
+     "display": "₹21,297 Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 4,
+   "failed": 2,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "PARTIAL",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": true,
+    "Cash flow above net profit": false,
+    "Long-term debt ratio falling": true,
+    "Current ratio improving": true,
+    "No new shares issued": true,
+    "Gross margin improving": true,
+    "Asset turnover improving": false
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-23",
+   "v": 2
   }
  },
  "alerts_log": [
-  {
-   "date": "2026-11-06",
-   "type": "welcome",
-   "title": "Analyser started",
-   "text": "*VESTORA ANALYST* · 06 Nov 2026\n✅ Analyser is live. You'll get alerts here.\n\n🟢 Market mode: *BREADTH THRUST*\nNifty 50 above 50 DMA: *44/50 (88%)* ▲52 pts in 5 days\nAbove 200 DMA: 30/50 (60%)\nSwing score: *63/100*\nNifty: 25,030 (+2.01%), above 50 DMA\n\nStrong sectors: IT 4/4, Telecom 1/1, Cement & Materials 2/2\nWatchlist (7): KOTAKBANK, ADANIPORTS, ETERNAL, TECHM, JSWSTEEL, HCLTECH, ICICIBANK\n\nDashboard: https://vestorawealth.github.io/vestora-analyst/",
-   "sent": false
-  },
   {
    "date": "2026-11-09",
    "type": "summary",
@@ -5634,6 +6338,111 @@
    "title": "Close: NEUTRAL — WAIT · 47% above 50 DMA",
    "text": "*VESTORA ANALYST — 22 Dec 2026 close*\n⚪ Mode: *NEUTRAL — WAIT* (score 51)\nNifty 500 above 50 DMA: *234/499 (47%)* ▼11 pts in 5 days\nAbove 200 DMA: 217/493 (44%)\nStrong sectors: Healthcare 37/44, Realty 10/13, Consumer Services 14/23\nStrong industries: Pharma - API & CRAMS 10/10, Defence 10/11, Hospitals 8/8, Pharma 17/23\nWatchlist (40): COFORGE, TECHM, KOTAKBANK, ANGELONE, ITCHOTELS, MCX, MEESHO, GROWW, ETERNAL, SANSERA, INDHOTEL, DLF and 28 more\nDashboard: https://vestorawealth.github.io/vestora-analyst/",
    "sent": false
+  },
+  {
+   "date": "2026-12-23",
+   "type": "new_stock",
+   "title": "New in watchlist: SAILIFE",
+   "text": "*VESTORA ANALYST* · 23 Dec 2026\n⭐ *New stock in watchlist: SAILIFE*\nSai Life Sciences Ltd. · Healthcare\n₹2,218 | +25.7% vs 50 DMA | RS +33.5% vs Nifty (3M) | 0.0% off 52W high\n_extended — wait for pullback_\n\nFundamentals: *6/7 passed* — STRONG*\n✅ Debt / Equity: 0.12\n✅ Sales growth (3Y CAGR): 21.3%\n⚠️ Promoter pledge: verify on NSE\n✅ Profitable: ₹349 Cr profit\n✅ Profit growth (3Y CAGR): 226.9%\n✅ Piotroski score: 6/9\n✅ Market cap: ₹45,830 Cr\n\nMarket mode: NEUTRAL — WAIT",
+   "sent": false
+  },
+  {
+   "date": "2026-12-23",
+   "type": "new_stock",
+   "title": "New in watchlist: BOSCHLTD",
+   "text": "*VESTORA ANALYST* · 23 Dec 2026\n⭐ *New stock in watchlist: BOSCHLTD*\nBosch Ltd. · Auto\n₹3,270 | +28.3% vs 50 DMA | RS +33.0% vs Nifty (3M) | 0.0% off 52W high\n_extended — wait for pullback_\n\nFundamentals: *4/7 passed* — PARTIAL\n✅ Debt / Equity: 0.01\n❌ Sales growth (3Y CAGR): 10.3%\n⚠️ Promoter pledge: verify on NSE\n✅ Profitable: ₹2,773 Cr profit\n✅ Profit growth (3Y CAGR): 24.8%\n❌ Piotroski score: 5/9\n✅ Market cap: ₹1.93 L Cr\n\nMarket mode: NEUTRAL — WAIT",
+   "sent": false
+  },
+  {
+   "date": "2026-12-23",
+   "type": "new_stock",
+   "title": "New in watchlist: EICHERMOT",
+   "text": "*VESTORA ANALYST* · 23 Dec 2026\n⭐ *New stock in watchlist: EICHERMOT*\nEicher Motors Ltd. · Auto\n₹8,404 | +8.0% vs 50 DMA | RS +7.4% vs Nifty (3M) | 0.7% off 52W high\n\nFundamentals: *6/7 passed* — STRONG*\n✅ Debt / Equity: 0.02\n✅ Sales growth (3Y CAGR): 17.5%\n⚠️ Promoter pledge: verify on NSE\n✅ Profitable: ₹5,515 Cr profit\n✅ Profit growth (3Y CAGR): 23.7%\n✅ Piotroski score: 6/9\n✅ Market cap: ₹2.31 L Cr\n\nMarket mode: NEUTRAL — WAIT",
+   "sent": false
+  },
+  {
+   "date": "2026-12-23",
+   "type": "new_stock",
+   "title": "New in watchlist: IGIL",
+   "text": "*VESTORA ANALYST* · 23 Dec 2026\n⭐ *New stock in watchlist: IGIL*\nInternational Gemological Institute Ltd. · Services\n₹474.45 | +12.2% vs 50 DMA | RS +42.1% vs Nifty (3M) | 5.1% off 52W high\n_extended — wait for pullback_\n\nFundamentals: *6/7 passed* — STRONG*\n✅ Debt / Equity: 0.10\n✅ Sales growth (3Y CAGR): 29.0%\n⚠️ Promoter pledge: verify on NSE\n✅ Profitable: ₹427 Cr profit\n✅ Profit growth (3Y CAGR): 20.9%\n✅ Piotroski score: 6/8 (adj.)\n✅ Market cap: ₹20,504 Cr\n\nMarket mode: NEUTRAL — WAIT",
+   "sent": false
+  },
+  {
+   "date": "2026-12-23",
+   "type": "new_stock",
+   "title": "New in watchlist: FLUOROCHEM",
+   "text": "*VESTORA ANALYST* · 23 Dec 2026\n⭐ *New stock in watchlist: FLUOROCHEM*\nGujarat Fluorochemicals Ltd. · Chemicals\n₹5,614 | +15.4% vs 50 DMA | RS +18.7% vs Nifty (3M) | 0.9% off 52W high\n_extended — wait for pullback_\n\nFundamentals: *3/7 passed* — WEAK\n✅ Debt / Equity: 0.29\n❌ Sales growth (3Y CAGR): -4.2%\n⚠️ Promoter pledge: verify on NSE\n✅ Profitable: ₹577 Cr profit\n❌ Profit growth (3Y CAGR): -24.3%\n❌ Piotroski score: 5/9\n✅ Market cap: ₹61,672 Cr\n\nMarket mode: NEUTRAL — WAIT",
+   "sent": false
+  },
+  {
+   "date": "2026-12-23",
+   "type": "new_stock",
+   "title": "New in watchlist: EIHOTEL",
+   "text": "*VESTORA ANALYST* · 23 Dec 2026\n⭐ *New stock in watchlist: EIHOTEL*\nEIH Ltd. · Consumer Services\n₹351.20 | +8.1% vs 50 DMA | RS +9.2% vs Nifty (3M) | 6.3% off 52W high\n\nFundamentals: *4/7 passed* — PARTIAL\n✅ Debt / Equity: 0.05\n❌ Sales growth (3Y CAGR): 13.3%\n⚠️ Promoter pledge: verify on NSE\n✅ Profitable: ₹628 Cr profit\n✅ Profit growth (3Y CAGR): 25.9%\n❌ Piotroski score: 4/8 (adj.)\n✅ Market cap: ₹21,963 Cr\n\nMarket mode: NEUTRAL — WAIT",
+   "sent": false
+  },
+  {
+   "date": "2026-12-23",
+   "type": "new_stock",
+   "title": "New in watchlist: AETHER",
+   "text": "*VESTORA ANALYST* · 23 Dec 2026\n⭐ *New stock in watchlist: AETHER*\nAether Industries Ltd. · Chemicals\n₹2,014 | +17.1% vs 50 DMA | RS +18.4% vs Nifty (3M) | 0.8% off 52W high\n_extended — wait for pullback_\n\nFundamentals: *5/7 passed* — PARTIAL\n✅ Debt / Equity: 0.19\n✅ Sales growth (3Y CAGR): 21.2%\n⚠️ Promoter pledge: verify on NSE\n✅ Profitable: ₹219 Cr profit\n✅ Profit growth (3Y CAGR): 18.9%\n❌ Piotroski score: 5/8 (adj.)\n✅ Market cap: ₹26,745 Cr\n\nMarket mode: NEUTRAL — WAIT",
+   "sent": false
+  },
+  {
+   "date": "2026-12-23",
+   "type": "new_stock",
+   "title": "New in watchlist: PRESTIGE",
+   "text": "*VESTORA ANALYST* · 23 Dec 2026\n⭐ *New stock in watchlist: PRESTIGE*\nPrestige Estates Projects Ltd. · Realty\n₹1,677 | +2.9% vs 50 DMA | RS +9.3% vs Nifty (3M) | 11.3% off 52W high\n\nFundamentals: *4/7 passed* — PARTIAL\n❌ Debt / Equity: 1.09\n✅ Sales growth (3Y CAGR): 15.1%\n⚠️ Promoter pledge: verify on NSE\n✅ Profitable: ₹1,196 Cr profit\n❌ Profit growth (3Y CAGR): 8.3%\n✅ Piotroski score: 6/9\n✅ Market cap: ₹72,251 Cr\n\nMarket mode: NEUTRAL — WAIT",
+   "sent": false
+  },
+  {
+   "date": "2026-12-23",
+   "type": "new_stock",
+   "title": "New in watchlist: INDIGO",
+   "text": "*VESTORA ANALYST* · 23 Dec 2026\n⭐ *New stock in watchlist: INDIGO*\nInterGlobe Aviation Ltd. · Services\n₹5,412 | +1.9% vs 50 DMA | RS +5.1% vs Nifty (3M) | 7.0% off 52W high\n\nFundamentals: *2/7 passed* — WEAK\n❌ Debt / Equity: 11.15\n✅ Sales growth (3Y CAGR): 16.0%\n⚠️ Promoter pledge: verify on NSE\n❌ Profitable: Loss ₹2,392 Cr\n❌ Profit growth (3Y CAGR): loss in latest year\n❌ Piotroski score: 5/8 (adj.)\n✅ Market cap: ₹2.09 L Cr\n\nMarket mode: NEUTRAL — WAIT",
+   "sent": false
+  },
+  {
+   "date": "2026-12-23",
+   "type": "new_stock",
+   "title": "New in watchlist: LODHA",
+   "text": "*VESTORA ANALYST* · 23 Dec 2026\n⭐ *New stock in watchlist: LODHA*\nLodha Developers Ltd. · Realty\n₹1,248 | +7.6% vs 50 DMA | RS +5.2% vs Nifty (3M) | 4.9% off 52W high\n\nFundamentals: *5/7 passed* — PARTIAL\n✅ Debt / Equity: 0.42\n✅ Sales growth (3Y CAGR): 20.8%\n⚠️ Promoter pledge: verify on NSE\n✅ Profitable: ₹3,428 Cr profit\n✅ Profit growth (3Y CAGR): 91.7%\n❌ Piotroski score: 5/9\n✅ Market cap: ₹1.25 L Cr\n\nMarket mode: NEUTRAL — WAIT",
+   "sent": false
+  },
+  {
+   "date": "2026-12-23",
+   "type": "new_stock",
+   "title": "New in watchlist: PRIVISCL",
+   "text": "*VESTORA ANALYST* · 23 Dec 2026\n⭐ *New stock in watchlist: PRIVISCL*\nPrivi Speciality Chemicals Ltd. · Chemicals\n₹4,154 | +16.0% vs 50 DMA | RS +13.6% vs Nifty (3M) | 0.6% off 52W high\n_extended — wait for pullback_\n\nFundamentals: *5/7 passed* — PARTIAL\n❌ Debt / Equity: 0.72\n✅ Sales growth (3Y CAGR): 16.8%\n⚠️ Promoter pledge: verify on NSE\n✅ Profitable: ₹328 Cr profit\n✅ Profit growth (3Y CAGR): 145.2%\n✅ Piotroski score: 9/9\n✅ Market cap: ₹16,228 Cr\n\nMarket mode: NEUTRAL — WAIT",
+   "sent": false
+  },
+  {
+   "date": "2026-12-23",
+   "type": "new_stock",
+   "title": "New in watchlist: FSL",
+   "text": "*VESTORA ANALYST* · 23 Dec 2026\n⭐ *New stock in watchlist: FSL*\nFirstsource Solutions Ltd. · Services\n₹300.45 | +3.6% vs 50 DMA | RS +7.0% vs Nifty (3M) | 13.8% off 52W high\n\nFundamentals: *3/7 passed* — WEAK\n❌ Debt / Equity: 0.67\n✅ Sales growth (3Y CAGR): 16.6%\n⚠️ Promoter pledge: verify on NSE\n✅ Profitable: ₹674 Cr profit\n❌ Profit growth (3Y CAGR): 9.5%\n❌ Piotroski score: 5/9\n✅ Market cap: ₹20,788 Cr\n\nMarket mode: NEUTRAL — WAIT",
+   "sent": false
+  },
+  {
+   "date": "2026-12-23",
+   "type": "new_stock",
+   "title": "New in watchlist: GESHIP",
+   "text": "*VESTORA ANALYST* · 23 Dec 2026\n⭐ *New stock in watchlist: GESHIP*\nGreat Eastern Shipping Co. Ltd. · Services\n₹1,604 | +3.4% vs 50 DMA | RS +4.7% vs Nifty (3M) | 7.0% off 52W high\n_fresh 50 DMA breakout_\n\nFundamentals: *4/7 passed* — PARTIAL\n✅ Debt / Equity: 0.06\n❌ Sales growth (3Y CAGR): -1.7%\n⚠️ Promoter pledge: verify on NSE\n✅ Profitable: ₹2,943 Cr profit\n❌ Profit growth (3Y CAGR): 4.5%\n✅ Piotroski score: 7/9\n✅ Market cap: ₹21,297 Cr\n\nMarket mode: NEUTRAL — WAIT",
+   "sent": false
+  },
+  {
+   "date": "2026-12-23",
+   "type": "exits",
+   "title": "Dropped: SANSERA, MARICO, CYIENT, MANKIND, BBOX, PERSISTENT, PPLPHARMA, PNB, ATHERENERG, AUROPHARMA, NYKAA, ABDL, HONASA",
+   "text": "*VESTORA ANALYST* · 23 Dec 2026\n↘️ Dropped from watchlist: *SANSERA, MARICO, CYIENT, MANKIND, BBOX, PERSISTENT, PPLPHARMA, PNB, ATHERENERG, AUROPHARMA, NYKAA, ABDL, HONASA*\n(no longer meets the 50 DMA / strength / sector-breadth rules)",
+   "sent": false
+  },
+  {
+   "date": "2026-12-23",
+   "type": "summary",
+   "title": "Close: NEUTRAL — WAIT · 47% above 50 DMA",
+   "text": "*VESTORA ANALYST — 23 Dec 2026 close*\n⚪ Mode: *NEUTRAL — WAIT* (score 53)\nNifty 500 above 50 DMA: *233/499 (47%)* ▼8 pts in 5 days\nAbove 200 DMA: 226/494 (46%)\nStrong sectors: Healthcare 38/44, Auto 29/40, Consumer Services 14/23\nStrong industries: Pharma - API & CRAMS 10/10, Defence 10/11, Auto Ancillary 15/17, Hospitals 8/8\nWatchlist (40): LTTS, GROWW, COFORGE, ITCHOTELS, ANGELONE, MCX, SONACOMS, KOTAKBANK, ICICIBANK, PHOENIXLTD, FORCEMOT, 360ONE and 28 more\nDashboard: https://vestorawealth.github.io/vestora-analyst/",
+   "sent": false
   }
  ],
  "first_seen": {
@@ -5641,10 +6450,8 @@
   "INDHOTEL": "2026-12-15",
   "TECHM": "2026-12-15",
   "DLF": "2026-12-15",
-  "MANKIND": "2026-12-15",
   "ICICIBANK": "2026-12-15",
   "KOTAKBANK": "2026-12-15",
-  "MARICO": "2026-12-15",
   "ACUTAAS": "2026-12-15",
   "GROWW": "2026-12-15",
   "PHOENIXLTD": "2026-12-15",
@@ -5653,29 +6460,31 @@
   "LAURUSLABS": "2026-12-15",
   "DIVISLAB": "2026-12-15",
   "NAVINFLUOR": "2026-12-15",
-  "AUROPHARMA": "2026-12-15",
-  "PERSISTENT": "2026-12-15",
   "WELSPUNLIV": "2026-12-15",
   "MEESHO": "2026-12-15",
-  "ATHERENERG": "2026-12-15",
   "COFORGE": "2026-12-15",
   "ITCHOTELS": "2026-12-15",
   "SONACOMS": "2026-12-15",
   "360ONE": "2026-12-17",
   "ASAHIINDIA": "2026-12-17",
-  "PNB": "2026-12-17",
   "GLENMARK": "2026-12-17",
   "ETERNAL": "2026-12-17",
-  "CYIENT": "2026-12-17",
   "KPRMILL": "2026-12-17",
-  "NYKAA": "2026-12-18",
-  "PPLPHARMA": "2026-12-18",
   "ANGELONE": "2026-12-18",
-  "SANSERA": "2026-12-22",
   "CUPID": "2026-12-22",
-  "BBOX": "2026-12-22",
-  "ABDL": "2026-12-22",
   "ANURAS": "2026-12-22",
-  "HONASA": "2026-12-22"
+  "SAILIFE": "2026-12-23",
+  "BOSCHLTD": "2026-12-23",
+  "EICHERMOT": "2026-12-23",
+  "IGIL": "2026-12-23",
+  "FLUOROCHEM": "2026-12-23",
+  "EIHOTEL": "2026-12-23",
+  "AETHER": "2026-12-23",
+  "PRESTIGE": "2026-12-23",
+  "INDIGO": "2026-12-23",
+  "LODHA": "2026-12-23",
+  "PRIVISCL": "2026-12-23",
+  "FSL": "2026-12-23",
+  "GESHIP": "2026-12-23"
  }
 }

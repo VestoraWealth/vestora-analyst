@@ -4622,7 +4622,7 @@
     "REDINGTON",
     "ECLERX"
    ],
-   "sector": "IT",
+   "sector": "Services",
    "leaders": [
     "BBOX",
     "FSL"
@@ -6486,7 +6486,7 @@
     "AMBER",
     "KAYNES"
    ],
-   "sector": "Capital Goods",
+   "sector": "Consumer Durables",
    "leaders": [
     "CPPLUS"
    ],
@@ -26494,7 +26494,7 @@
    "sent": false
   }
  ],
- "generated_at": "23 Dec 2026, 10:53 PM IST",
+ "generated_at": "23 Dec 2026, 11:40 PM IST",
  "sources": {
   "prices": "Yahoo Finance (daily, adjusted)",
   "constituents": "https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv",

@@ -5537,7 +5537,7 @@
     "SAGILITY",
     "IKS"
    ],
-   "sector": "Consumer Services",
+   "sector": "IT",
    "leaders": [
     "PWL"
    ],
@@ -6751,7 +6751,7 @@
     "NETWEB",
     "KAYNES"
    ],
-   "sector": "Capital Goods",
+   "sector": "Consumer Durables",
    "leaders": [
     "CPPLUS"
    ],
@@ -26084,7 +26084,7 @@
    "sent": false
   }
  ],
- "generated_at": "26 Dec 2026, 12:53 AM IST",
+ "generated_at": "26 Dec 2026, 02:21 AM IST",
  "sources": {
   "prices": "Yahoo Finance (daily, adjusted)",
   "constituents": "https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv",

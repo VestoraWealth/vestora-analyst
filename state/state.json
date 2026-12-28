@@ -637,8 +637,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 519400.0,
-     "display": "₹5.19 L Cr",
+     "value": 514176.0,
+     "display": "₹5.14 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -660,7 +660,7 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-22",
+   "checked": "2026-12-29",
    "v": 2
   },
   "ADANIPORTS": {
@@ -795,8 +795,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 369801.0,
-     "display": "₹3.70 L Cr",
+     "value": 379704.0,
+     "display": "₹3.80 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -818,7 +818,7 @@
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-22",
+   "checked": "2026-12-29",
    "v": 2
   },
   "TECHM": {
@@ -1032,8 +1032,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 1167496.0,
-     "display": "₹11.67 L Cr",
+     "value": 1183052.0,
+     "display": "₹11.83 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -1055,7 +1055,7 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-22",
+   "checked": "2026-12-29",
    "v": 2
   },
   "BHARTIARTL": {
@@ -1901,7 +1901,7 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 127518.0,
+     "value": 128144.0,
      "display": "₹1.28 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
@@ -1924,7 +1924,7 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-22",
+   "checked": "2026-12-29",
    "v": 2
   },
   "DLF": {
@@ -1980,8 +1980,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 195822.0,
-     "display": "₹1.96 L Cr",
+     "value": 193074.0,
+     "display": "₹1.93 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -2003,7 +2003,7 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-22",
+   "checked": "2026-12-29",
    "v": 2
   },
   "MANKIND": {
@@ -2217,8 +2217,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 35664.0,
-     "display": "₹35,664 Cr",
+     "value": 36762.0,
+     "display": "₹36,762 Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -2240,7 +2240,7 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-22",
+   "checked": "2026-12-29",
    "v": 2
   },
   "GROWW": {
@@ -2296,7 +2296,7 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 149205.0,
+     "value": 148722.0,
      "display": "₹1.49 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
@@ -2319,7 +2319,7 @@
     "Asset turnover improving": null
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-22",
+   "checked": "2026-12-29",
    "v": 2
   },
   "PHOENIXLTD": {
@@ -2375,8 +2375,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 80018.0,
-     "display": "₹80,018 Cr",
+     "value": 85312.0,
+     "display": "₹85,312 Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -2398,7 +2398,7 @@
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-22",
+   "checked": "2026-12-29",
    "v": 2
   },
   "MCX": {
@@ -2477,7 +2477,7 @@
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-22",
+   "checked": "2026-12-29",
    "v": 2
   },
   "FORCEMOT": {
@@ -2533,8 +2533,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 34219.0,
-     "display": "₹34,219 Cr",
+     "value": 35082.0,
+     "display": "₹35,082 Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -2556,7 +2556,7 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-22",
+   "checked": "2026-12-29",
    "v": 2
   },
   "LAURUSLABS": {
@@ -2612,8 +2612,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 145376.0,
-     "display": "₹1.45 L Cr",
+     "value": 153449.0,
+     "display": "₹1.53 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -2635,7 +2635,7 @@
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-22",
+   "checked": "2026-12-29",
    "v": 2
   },
   "DIVISLAB": {
@@ -2691,8 +2691,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 334490.0,
-     "display": "₹3.34 L Cr",
+     "value": 343888.0,
+     "display": "₹3.44 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -2714,7 +2714,7 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-22",
+   "checked": "2026-12-29",
    "v": 2
   },
   "NAVINFLUOR": {
@@ -2770,8 +2770,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 60243.0,
-     "display": "₹60,243 Cr",
+     "value": 61126.0,
+     "display": "₹61,126 Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -2793,7 +2793,7 @@
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-22",
+   "checked": "2026-12-29",
    "v": 2
   },
   "AUROPHARMA": {
@@ -3007,8 +3007,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 25923.0,
-     "display": "₹25,923 Cr",
+     "value": 24948.0,
+     "display": "₹24,948 Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -3030,7 +3030,7 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-22",
+   "checked": "2026-12-29",
    "v": 2
   },
   "ABDL": {
@@ -3165,8 +3165,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 125378.0,
-     "display": "₹1.25 L Cr",
+     "value": 124359.0,
+     "display": "₹1.24 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -3188,7 +3188,7 @@
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-22",
+   "checked": "2026-12-29",
    "v": 2
   },
   "ATHERENERG": {
@@ -3244,8 +3244,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 87621.0,
-     "display": "₹87,621 Cr",
+     "value": 85833.0,
+     "display": "₹85,833 Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -3267,7 +3267,7 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-22",
+   "checked": "2026-12-29",
    "v": 2
   },
   "SANSERA": {
@@ -3481,8 +3481,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 41789.0,
-     "display": "₹41,789 Cr",
+     "value": 40987.0,
+     "display": "₹40,987 Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -3504,7 +3504,7 @@
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-22",
+   "checked": "2026-12-29",
    "v": 2
   },
   "EICHERMOT": {
@@ -3718,8 +3718,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 61647.0,
-     "display": "₹61,647 Cr",
+     "value": 62899.0,
+     "display": "₹62,899 Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -3741,7 +3741,7 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-22",
+   "checked": "2026-12-29",
    "v": 2
   },
   "UNOMINDA": {
@@ -4903,8 +4903,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 54176.0,
-     "display": "₹54,176 Cr",
+     "value": 50243.0,
+     "display": "₹50,243 Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -4926,7 +4926,7 @@
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-22",
+   "checked": "2026-12-29",
    "v": 2
   },
   "BBOX": {
@@ -5061,8 +5061,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 15375.0,
-     "display": "₹15,375 Cr",
+     "value": 15028.0,
+     "display": "₹15,028 Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -5084,7 +5084,7 @@
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-22",
+   "checked": "2026-12-29",
    "v": 2
   },
   "HONASA": {

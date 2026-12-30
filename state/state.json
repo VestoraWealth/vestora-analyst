@@ -19,14 +19,14 @@
   "DIVISLAB",
   "SANSERA",
   "EICHERMOT",
-  "UNOMINDA",
   "SAILIFE",
+  "UNOMINDA",
   "GLENMARK",
-  "ASAHIINDIA",
   "LAURUSLABS",
+  "ASAHIINDIA",
   "ATHERENERG",
-  "FLUOROCHEM",
   "DLF",
+  "FLUOROCHEM",
   "ACUTAAS",
   "WELSPUNLIV",
   "EIHOTEL",
@@ -221,6 +221,7 @@
   "DEEPAKNTR",
   "DELHIVERY",
   "DEVYANI",
+  "DHOOTTRANS",
   "DIVISLAB",
   "DIXON",
   "LALPATHLAB",
@@ -278,7 +279,6 @@
   "HDFCAMC",
   "HDFCBANK",
   "HDFCLIFE",
-  "HEGAM",
   "HFCL",
   "HAVELLS",
   "HEROMOTOCO",
@@ -3555,8 +3555,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 230730.0,
-     "display": "₹2.31 L Cr",
+     "value": 229590.0,
+     "display": "₹2.30 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -3578,7 +3578,7 @@
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "v": 2
   },
   "AETHER": {
@@ -3634,8 +3634,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 26745.0,
-     "display": "₹26,745 Cr",
+     "value": 28544.0,
+     "display": "₹28,544 Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -3657,7 +3657,7 @@
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "v": 2
   },
   "SONACOMS": {
@@ -3871,8 +3871,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 53535.0,
-     "display": "₹53,535 Cr",
+     "value": 54850.0,
+     "display": "₹54,850 Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -3894,7 +3894,7 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-24",
+   "checked": "2026-12-31",
    "v": 2
   },
   "ASAHIINDIA": {
@@ -3950,8 +3950,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 29138.0,
-     "display": "₹29,138 Cr",
+     "value": 28955.0,
+     "display": "₹28,955 Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -3973,7 +3973,7 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-24",
+   "checked": "2026-12-31",
    "v": 2
   },
   "PNB": {
@@ -4108,8 +4108,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 47844.0,
-     "display": "₹47,844 Cr",
+     "value": 47406.0,
+     "display": "₹47,406 Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -4131,7 +4131,7 @@
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-24",
+   "checked": "2026-12-31",
    "v": 2
   },
   "GLENMARK": {
@@ -4187,8 +4187,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 92931.0,
-     "display": "₹92,931 Cr",
+     "value": 96309.0,
+     "display": "₹96,309 Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -4210,7 +4210,7 @@
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-24",
+   "checked": "2026-12-31",
    "v": 2
   },
   "RKFORGE": {
@@ -4424,8 +4424,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 42192.0,
-     "display": "₹42,192 Cr",
+     "value": 41986.0,
+     "display": "₹41,986 Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -4447,7 +4447,7 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-24",
+   "checked": "2026-12-31",
    "v": 2
   },
   "NYKAA": {
@@ -5293,8 +5293,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 20504.0,
-     "display": "₹20,504 Cr",
+     "value": 19218.0,
+     "display": "₹19,218 Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -5316,7 +5316,7 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "v": 2
   },
   "FLUOROCHEM": {
@@ -5372,8 +5372,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 61672.0,
-     "display": "₹61,672 Cr",
+     "value": 61576.0,
+     "display": "₹61,576 Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -5395,7 +5395,7 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "v": 2
   },
   "EIHOTEL": {
@@ -5451,8 +5451,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 21963.0,
-     "display": "₹21,963 Cr",
+     "value": 21481.0,
+     "display": "₹21,481 Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -5474,7 +5474,7 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "v": 2
   },
   "PRESTIGE": {
@@ -5530,8 +5530,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 72251.0,
-     "display": "₹72,251 Cr",
+     "value": 70407.0,
+     "display": "₹70,407 Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -5553,7 +5553,7 @@
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "v": 2
   },
   "LODHA": {
@@ -5688,8 +5688,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 16228.0,
-     "display": "₹16,228 Cr",
+     "value": 15891.0,
+     "display": "₹15,891 Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -5711,7 +5711,7 @@
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "v": 2
   },
   "FSL": {
@@ -5925,8 +5925,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 23001.0,
-     "display": "₹23,001 Cr",
+     "value": 22062.0,
+     "display": "₹22,062 Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -5948,7 +5948,7 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-24",
+   "checked": "2026-12-31",
    "v": 2
   }
  },

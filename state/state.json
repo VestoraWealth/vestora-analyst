@@ -1,8 +1,39 @@
 {
  "universe": "nifty500",
- "asof": "2026-12-29",
+ "asof": "2026-12-31",
  "regime": "NEUTRAL",
  "watchlist": [
+  "PPLPHARMA",
+  "INDHOTEL",
+  "ATHERENERG",
+  "ANGELONE",
+  "PHOENIXLTD",
+  "ITCHOTELS",
+  "MEESHO",
+  "ACUTAAS",
+  "360ONE",
+  "IGIL",
+  "KOTAKBANK",
+  "FLUOROCHEM",
+  "NAVINFLUOR",
+  "LAURUSLABS",
+  "ANTHEM",
+  "UNOMINDA",
+  "EICHERMOT",
+  "FORCEMOT",
+  "ICICIBANK",
+  "MANKIND",
+  "DLF",
+  "GLENMARK",
+  "NYKAA",
+  "DIVISLAB",
+  "ASAHIINDIA",
+  "COHANCE",
+  "EIHOTEL",
+  "LODHA",
+  "PRESTIGE"
+ ],
+ "prev_watchlist": [
   "GROWW",
   "PPLPHARMA",
   "ETERNAL",
@@ -38,43 +69,6 @@
   "PRIVISCL",
   "ANURAS",
   "PRESTIGE"
- ],
- "prev_watchlist": [
-  "IGIL",
-  "GROWW",
-  "ETERNAL",
-  "ANGELONE",
-  "ITCHOTELS",
-  "ICICIBANK",
-  "KOTAKBANK",
-  "PHOENIXLTD",
-  "SONACOMS",
-  "MCX",
-  "INDHOTEL",
-  "LAURUSLABS",
-  "FORCEMOT",
-  "SAILIFE",
-  "ACUTAAS",
-  "NAVINFLUOR",
-  "CUPID",
-  "DIVISLAB",
-  "COHANCE",
-  "GLENMARK",
-  "DLF",
-  "ATHERENERG",
-  "360ONE",
-  "ASAHIINDIA",
-  "EICHERMOT",
-  "WELSPUNLIV",
-  "EIHOTEL",
-  "MEESHO",
-  "FLUOROCHEM",
-  "KPRMILL",
-  "AETHER",
-  "ANURAS",
-  "PRIVISCL",
-  "PRESTIGE",
-  "BOSCHLTD"
  ],
  "constituents": [
   "360ONE",
@@ -2054,8 +2048,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 115523.0,
-     "display": "₹1.16 L Cr",
+     "value": 117584.0,
+     "display": "₹1.18 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -2077,7 +2071,7 @@
     "Asset turnover improving": false
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-22",
+   "checked": "2026-12-31",
    "v": 2
   },
   "MARICO": {
@@ -4503,7 +4497,7 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 110326.0,
+     "value": 110498.0,
      "display": "₹1.10 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
@@ -4525,8 +4519,8 @@
     "Gross margin improving": true,
     "Asset turnover improving": true
    },
-   "pledge_source": "NSE returned 403",
-   "checked": "2026-12-18",
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-31",
    "v": 2
   },
   "PPLPHARMA": {
@@ -5609,8 +5603,8 @@
     {
      "key": "mcap",
      "label": "Market cap",
-     "value": 124707.0,
-     "display": "₹1.25 L Cr",
+     "value": 127904.0,
+     "display": "₹1.28 L Cr",
      "status": "pass",
      "rule": "above ₹10,000 Cr"
     }
@@ -5632,7 +5626,7 @@
     "Asset turnover improving": true
    },
    "pledge_source": "NSE pledge disclosures",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "v": 2
   },
   "PRIVISCL": {
@@ -5950,51 +5944,88 @@
    "pledge_source": "NSE pledge disclosures",
    "checked": "2026-12-31",
    "v": 2
+  },
+  "ANTHEM": {
+   "checks": [
+    {
+     "key": "debt",
+     "label": "Debt / Equity",
+     "value": 0.02,
+     "display": "0.02",
+     "status": "pass",
+     "rule": "below 0.5"
+    },
+    {
+     "key": "sales",
+     "label": "Sales growth (3Y CAGR)",
+     "value": 23.3,
+     "display": "23.3%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "pledge",
+     "label": "Promoter pledge",
+     "value": null,
+     "display": "verify on NSE",
+     "status": "check",
+     "rule": "0%"
+    },
+    {
+     "key": "profit",
+     "label": "Profitable",
+     "value": 592.0,
+     "display": "₹592 Cr profit",
+     "status": "pass",
+     "rule": "net profit > 0"
+    },
+    {
+     "key": "pgrowth",
+     "label": "Profit growth (3Y CAGR)",
+     "value": 15.4,
+     "display": "15.4%",
+     "status": "pass",
+     "rule": "15%+"
+    },
+    {
+     "key": "piotroski",
+     "label": "Piotroski score",
+     "value": 8,
+     "display": "8/9",
+     "status": "pass",
+     "rule": "6+ of 9"
+    },
+    {
+     "key": "mcap",
+     "label": "Market cap",
+     "value": 59955.0,
+     "display": "₹59,955 Cr",
+     "status": "pass",
+     "rule": "above ₹10,000 Cr"
+    }
+   ],
+   "passed": 6,
+   "failed": 0,
+   "to_check": 1,
+   "applicable": 7,
+   "verdict": "STRONG*",
+   "piotroski_tests": {
+    "Return on assets positive": true,
+    "Operating cash flow positive": true,
+    "Return on assets improving": true,
+    "Cash flow above net profit": true,
+    "Long-term debt ratio falling": true,
+    "Current ratio improving": true,
+    "No new shares issued": true,
+    "Gross margin improving": true,
+    "Asset turnover improving": false
+   },
+   "pledge_source": "NSE pledge disclosures",
+   "checked": "2026-12-31",
+   "v": 2
   }
  },
  "alerts_log": [
-  {
-   "date": "2026-11-18",
-   "type": "new_stock",
-   "title": "New in watchlist: DRREDDY",
-   "text": "*VESTORA ANALYST* · 18 Nov 2026\n⭐ *New stock in watchlist: DRREDDY*\nDr. Reddy's Laboratories Ltd. · Healthcare\n₹1,398 | +11.4% vs 50 DMA | RS +13.4% vs Nifty (3M) | 0.0% off 52W high\n\nFundamentals: *3/7 passed* — WEAK\n✅ Debt / Equity: 0.21\n❌ Sales growth (3Y CAGR): 11.0%\n❌ Promoter pledge: 0.59%\n✅ Profitable: ₹4,285 Cr profit\n❌ Profit growth (3Y CAGR): -1.7%\n❌ Piotroski score: 4/9\n✅ Market cap: ₹1.17 L Cr\n\nMarket mode: OVERHEATED — DON'T CHASE",
-   "sent": false
-  },
-  {
-   "date": "2026-11-18",
-   "type": "exits",
-   "title": "Dropped: JSWSTEEL",
-   "text": "*VESTORA ANALYST* · 18 Nov 2026\n↘️ Dropped from watchlist: *JSWSTEEL*\n(no longer meets the 50 DMA / strength / sector-breadth rules)",
-   "sent": false
-  },
-  {
-   "date": "2026-11-18",
-   "type": "summary",
-   "title": "Close: OVERHEATED — DON'T CHASE · 82% above 50 DMA",
-   "text": "*VESTORA ANALYST — 18 Nov 2026 close*\n🟠 Mode: *OVERHEATED — DON'T CHASE* (score 67)\nNifty 50 above 50 DMA: *41/50 (82%)* ▼12 pts in 5 days\nAbove 200 DMA: 34/50 (68%)\nStrong sectors: Construction 1/1, Services 2/2, Healthcare 5/5\nWatchlist (9): DRREDDY, ETERNAL, ADANIPORTS, KOTAKBANK, TECHM, ICICIBANK, BHARTIARTL, INDIGO, HCLTECH\nDashboard: https://vestorawealth.github.io/vestora-analyst/",
-   "sent": false
-  },
-  {
-   "date": "2026-11-19",
-   "type": "summary",
-   "title": "Close: OVERHEATED — DON'T CHASE · 92% above 50 DMA",
-   "text": "*VESTORA ANALYST — 19 Nov 2026 close*\n🟠 Mode: *OVERHEATED — DON'T CHASE* (score 61)\nNifty 50 above 50 DMA: *46/50 (92%)* ▼4 pts in 5 days\nAbove 200 DMA: 34/50 (68%)\nStrong sectors: Construction 1/1, Healthcare 5/5, Telecom 1/1\nWatchlist (9): DRREDDY, ADANIPORTS, ETERNAL, KOTAKBANK, ICICIBANK, BHARTIARTL, TECHM, INDIGO, HCLTECH\nDashboard: https://vestorawealth.github.io/vestora-analyst/",
-   "sent": false
-  },
-  {
-   "date": "2026-11-20",
-   "type": "summary",
-   "title": "Close: OVERHEATED — DON'T CHASE · 88% above 50 DMA",
-   "text": "*VESTORA ANALYST — 20 Nov 2026 close*\n🟠 Mode: *OVERHEATED — DON'T CHASE* (score 63)\nNifty 50 above 50 DMA: *44/50 (88%)* ▲0 pts in 5 days\nAbove 200 DMA: 36/50 (72%)\nStrong sectors: Healthcare 5/5, Consumer Services 2/2, Financials 12/12\nWatchlist (9): DRREDDY, ADANIPORTS, KOTAKBANK, ETERNAL, ICICIBANK, BHARTIARTL, TECHM, INDIGO, HCLTECH\nDashboard: https://vestorawealth.github.io/vestora-analyst/",
-   "sent": false
-  },
-  {
-   "date": "2026-11-23",
-   "type": "summary",
-   "title": "Close: OVERHEATED — DON'T CHASE · 84% above 50 DMA",
-   "text": "*VESTORA ANALYST — 23 Nov 2026 close*\n🟠 Mode: *OVERHEATED — DON'T CHASE* (score 74)\nNifty 50 above 50 DMA: *42/50 (84%)* ▼4 pts in 5 days\nAbove 200 DMA: 36/50 (72%)\nStrong sectors: Consumer Services 2/2, Healthcare 5/5, Services 2/2\nWatchlist (9): DRREDDY, ADANIPORTS, TECHM, BHARTIARTL, ICICIBANK, KOTAKBANK, ETERNAL, INDIGO, HCLTECH\nDashboard: https://vestorawealth.github.io/vestora-analyst/",
-   "sent": false
-  },
   {
    "date": "2026-11-25",
    "type": "new_stock",
@@ -6512,6 +6543,48 @@
    "title": "Close: NEUTRAL — WAIT · 42% above 50 DMA",
    "text": "*VESTORA ANALYST — 29 Dec 2026 close*\n⚪ Mode: *NEUTRAL — WAIT* (score 50)\nNifty 500 above 50 DMA: *210/499 (42%)* ▼9 pts in 5 days\nAbove 200 DMA: 206/494 (42%)\nStrong sectors: Healthcare 38/44, Auto 26/40, Diversified 1/1\nStrong industries: Pharma - API & CRAMS 10/10, Auto Ancillary 15/17, Hospitals 8/8, Pharma 18/23\nWatchlist (35): GROWW, PPLPHARMA, ETERNAL, SONACOMS, INDHOTEL, ANGELONE, 360ONE, PHOENIXLTD, IGIL, KOTAKBANK, ICICIBANK, ITCHOTELS and 23 more\nDashboard: https://vestorawealth.github.io/vestora-analyst/",
    "sent": false
+  },
+  {
+   "date": "2026-12-31",
+   "type": "new_stock",
+   "title": "New in watchlist: ANTHEM",
+   "text": "*VESTORA ANALYST* · 31 Dec 2026\n⭐ *New stock in watchlist: ANTHEM*\nAnthem Biosciences Ltd. · Healthcare\n₹1,064 | +10.5% vs 50 DMA | RS +18.6% vs Nifty (3M) | 3.5% off 52W high\n\nFundamentals: *6/7 passed* — STRONG*\n✅ Debt / Equity: 0.02\n✅ Sales growth (3Y CAGR): 23.3%\n⚠️ Promoter pledge: verify on NSE\n✅ Profitable: ₹592 Cr profit\n✅ Profit growth (3Y CAGR): 15.4%\n✅ Piotroski score: 8/9\n✅ Market cap: ₹59,955 Cr\n\nMarket mode: NEUTRAL — WAIT",
+   "sent": false
+  },
+  {
+   "date": "2026-12-31",
+   "type": "new_stock",
+   "title": "New in watchlist: MANKIND",
+   "text": "*VESTORA ANALYST* · 31 Dec 2026\n⭐ *New stock in watchlist: MANKIND*\nMankind Pharma Ltd. · Healthcare\n₹2,846 | +7.5% vs 50 DMA | RS +10.5% vs Nifty (3M) | 0.0% off 52W high\n\nFundamentals: *5/7 passed* — PARTIAL\n✅ Debt / Equity: 0.39\n✅ Sales growth (3Y CAGR): 17.7%\n⚠️ Promoter pledge: verify on NSE\n✅ Profitable: ₹1,913 Cr profit\n❌ Profit growth (3Y CAGR): 14.3%\n✅ Piotroski score: 6/9\n✅ Market cap: ₹1.18 L Cr\n\nMarket mode: NEUTRAL — WAIT",
+   "sent": false
+  },
+  {
+   "date": "2026-12-31",
+   "type": "new_stock",
+   "title": "New in watchlist: NYKAA",
+   "text": "*VESTORA ANALYST* · 31 Dec 2026\n⭐ *New stock in watchlist: NYKAA*\nFSN E-Commerce Ventures Ltd. · Consumer Services\n₹385.60 | +6.9% vs 50 DMA | RS +12.1% vs Nifty (3M) | 0.0% off 52W high\n\nFundamentals: *5/7 passed* — PARTIAL\n❌ Debt / Equity: 0.86\n✅ Sales growth (3Y CAGR): 24.9%\n⚠️ Promoter pledge: verify on NSE\n✅ Profitable: ₹199 Cr profit\n✅ Profit growth (3Y CAGR): 118.0%\n✅ Piotroski score: 7/9\n✅ Market cap: ₹1.10 L Cr\n\nMarket mode: NEUTRAL — WAIT",
+   "sent": false
+  },
+  {
+   "date": "2026-12-31",
+   "type": "new_stock",
+   "title": "New in watchlist: LODHA",
+   "text": "*VESTORA ANALYST* · 31 Dec 2026\n⭐ *New stock in watchlist: LODHA*\nLodha Developers Ltd. · Realty\n₹1,280 | +9.0% vs 50 DMA | RS +8.2% vs Nifty (3M) | 2.4% off 52W high\n\nFundamentals: *5/7 passed* — PARTIAL\n✅ Debt / Equity: 0.42\n✅ Sales growth (3Y CAGR): 20.8%\n⚠️ Promoter pledge: verify on NSE\n✅ Profitable: ₹3,428 Cr profit\n✅ Profit growth (3Y CAGR): 91.7%\n❌ Piotroski score: 5/9\n✅ Market cap: ₹1.28 L Cr\n\nMarket mode: NEUTRAL — WAIT",
+   "sent": false
+  },
+  {
+   "date": "2026-12-31",
+   "type": "exits",
+   "title": "Dropped: GROWW, ETERNAL, SONACOMS, SANSERA, SAILIFE, WELSPUNLIV, AETHER, KPRMILL, PRIVISCL, ANURAS",
+   "text": "*VESTORA ANALYST* · 31 Dec 2026\n↘️ Dropped from watchlist: *GROWW, ETERNAL, SONACOMS, SANSERA, SAILIFE, WELSPUNLIV, AETHER, KPRMILL, PRIVISCL, ANURAS*\n(no longer meets the 50 DMA / strength / sector-breadth rules)",
+   "sent": false
+  },
+  {
+   "date": "2026-12-31",
+   "type": "summary",
+   "title": "Close: NEUTRAL — WAIT · 42% above 50 DMA",
+   "text": "*VESTORA ANALYST — 31 Dec 2026 close*\n⚪ Mode: *NEUTRAL — WAIT* (score 52)\nNifty 500 above 50 DMA: *207/499 (42%)* ▼5 pts in 5 days\nAbove 200 DMA: 207/493 (42%)\nStrong sectors: Healthcare 37/44, Auto 26/41, Consumer Services 14/23\nStrong industries: Hospitals 8/8, Pharma - API & CRAMS 9/10, Auto Ancillary 15/18, Pharma 17/23\nWatchlist (29): PPLPHARMA, INDHOTEL, ATHERENERG, ANGELONE, PHOENIXLTD, ITCHOTELS, MEESHO, ACUTAAS, 360ONE, IGIL, KOTAKBANK, FLUOROCHEM and 17 more\nDashboard: https://vestorawealth.github.io/vestora-analyst/",
+   "sent": false
   }
  ],
  "first_seen": {
@@ -6520,35 +6593,29 @@
   "ICICIBANK": "2026-12-15",
   "KOTAKBANK": "2026-12-15",
   "ACUTAAS": "2026-12-15",
-  "GROWW": "2026-12-15",
   "PHOENIXLTD": "2026-12-15",
   "FORCEMOT": "2026-12-15",
   "LAURUSLABS": "2026-12-15",
   "DIVISLAB": "2026-12-15",
   "NAVINFLUOR": "2026-12-15",
-  "WELSPUNLIV": "2026-12-15",
   "MEESHO": "2026-12-15",
   "ITCHOTELS": "2026-12-15",
-  "SONACOMS": "2026-12-15",
   "360ONE": "2026-12-17",
   "ASAHIINDIA": "2026-12-17",
   "GLENMARK": "2026-12-17",
-  "ETERNAL": "2026-12-17",
-  "KPRMILL": "2026-12-17",
   "ANGELONE": "2026-12-18",
-  "ANURAS": "2026-12-22",
-  "SAILIFE": "2026-12-23",
   "EICHERMOT": "2026-12-23",
   "IGIL": "2026-12-23",
   "FLUOROCHEM": "2026-12-23",
   "EIHOTEL": "2026-12-23",
-  "AETHER": "2026-12-23",
   "PRESTIGE": "2026-12-23",
-  "PRIVISCL": "2026-12-23",
   "COHANCE": "2026-12-24",
   "ATHERENERG": "2026-12-24",
   "PPLPHARMA": "2026-12-29",
-  "SANSERA": "2026-12-29",
-  "UNOMINDA": "2026-12-29"
+  "UNOMINDA": "2026-12-29",
+  "ANTHEM": "2026-12-31",
+  "MANKIND": "2026-12-31",
+  "NYKAA": "2026-12-31",
+  "LODHA": "2026-12-31"
  }
 }

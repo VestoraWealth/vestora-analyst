@@ -4889,7 +4889,7 @@
     "ECLERX",
     "REDINGTON"
    ],
-   "sector": "Services",
+   "sector": "IT",
    "leaders": [
     "BBOX"
    ],
@@ -5171,7 +5171,7 @@
     "SAGILITY",
     "IKS"
    ],
-   "sector": "Consumer Services",
+   "sector": "IT",
    "leaders": [
     "PWL"
    ],
@@ -5258,7 +5258,7 @@
     "TIMKEN",
     "SCHAEFFLER"
    ],
-   "sector": "Auto",
+   "sector": "Capital Goods",
    "leaders": [],
    "rank": 17
   },
@@ -25593,7 +25593,7 @@
    "sent": false
   }
  ],
- "generated_at": "01 Jan 2027, 12:29 AM IST",
+ "generated_at": "01 Jan 2027, 02:07 AM IST",
  "sources": {
   "prices": "Yahoo Finance (daily, adjusted)",
   "constituents": "https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv",

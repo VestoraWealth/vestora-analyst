@@ -4506,7 +4506,7 @@
     "TIMKEN",
     "SCHAEFFLER"
    ],
-   "sector": "Auto",
+   "sector": "Capital Goods",
    "leaders": [],
    "rank": 9
   },
@@ -5077,7 +5077,7 @@
     "SAGILITY",
     "IKS"
    ],
-   "sector": "IT",
+   "sector": "Consumer Services",
    "leaders": [
     "PWL"
    ],
@@ -5168,7 +5168,7 @@
     "ECLERX",
     "REDINGTON"
    ],
-   "sector": "IT",
+   "sector": "Services",
    "leaders": [
     "BBOX"
    ],
@@ -7954,7 +7954,7 @@
     "NETWEB",
     "KAYNES"
    ],
-   "sector": "Consumer Durables",
+   "sector": "Capital Goods",
    "leaders": [
     "CPPLUS"
    ],
@@ -25605,7 +25605,7 @@
    "sent": false
   }
  ],
- "generated_at": "02 Jan 2027, 02:26 AM IST",
+ "generated_at": "02 Jan 2027, 03:20 AM IST",
  "sources": {
   "prices": "Yahoo Finance (daily, adjusted)",
   "constituents": "https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv",
